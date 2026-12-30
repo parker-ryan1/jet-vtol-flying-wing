@@ -1,0 +1,77 @@
+{
+ "title": "Rail bolts, side gust",
+ "format": "4.156",
+ "target": 2,
+ "body": "plane.belly_rail",
+ "inputs": [
+  "21.55 kg"
+ ],
+ "partMaterial": "7075-T6",
+ "madeFor": {
+  "loads": "source=dh3p3a13974846829;axis=y;parts=05ddk,1,1 0e5qy,1,0 0ox9h,2,0 19wbm,1,0 1j768,1,0 1k9y3,1,0 1pntu,2,0 1pv51,2,0 1t3z7,1,0 22d3g,1,0 236b8,1,0 23o2y,1,0 249og,1,0 29g3b,1,0 2ex46,1,0 2yk2m,2,2 34l8o,2,0 3bm74,1,0 3r5tn,1,0 3srdi,1,0 3u80w,1,0 4se0q,1,0 4vyfw,2,0 57e2w,7,7 58uz6,2,0 5o9op,1,0 669pt,1,0 68wia,2,0 6n80j,1,0 6uhmx,1,0 6vlh4,1,0 6zflx,6,0 7578l,1,0 787uy,1,0 78qkb,1,0 7emi6,1,0 7l53x,2,2 7rxul,1,0 81vbv,1,0 82h70,2,0 8d0e7,1,0 8jxms,2,0 8prdd,1,1 8r6hu,6,0 8xy9n,1,0 96odt,2,0 97gi7,2,0 9okvp,2,0 9s5ea,1,0 9yao9,1,0 a4g0o,1,0 aefku,1,0 agi5c,1,0 akqji,2,0 aqmjy,1,0 awc7i,1,0 b0gvb,1,0 btxus,4,0 byr8u,1,0 c1ogq,1,0 cdwlw,1,0 ceulf,1,0 cnugh,1,0 cz51n,2,0 czdxp,1,0 czqwd,1,1 dao1p,2,0 dd8in,1,0 ddcgb,2,0 djza7,4,0 dtane,1,0 e0ahp,1,0 e0k66,6,0 e4dqw,1,0 egi57,1,0 eqeh1,1,0 f0mad,1,0 f3g1m,1,0 f4xs9,1,0 favhf,2,0 fd3m7,1,0 fiv9j,1,0 fmins,2,0 fmwyd,2,0 g1lfp,1,0 g7b8l,2,0 gciy1,1,0 gujs7,1,0 gyhtx,4,0 gz1pb,2,0 h1mui,1,0 hk6ij,2,0 hkofn,1,1 htvj4,1,0 hv4l3,1,0 i5k1j,1,0 i7r7o,1,0 iow3f,1,0 iv1p3,2,0 j0loz,2,0 jbsjb,1,0 jdnte,1,0 jff6g,1,0 jociw,1,0 keat7,6,0 knkjo,1,0 ky0ay,1,0 l64zo,1,0 l6lmv,4,0 lag5g,1,0 lfbi6,1,1 ms2jt,2,0 mzxwt,6,0 n4c00,1,0 nd8ys,1,0 ngilr,2,0 ni80m,8,0 njg1h,1,0 nlsti,1,0 obs9t,1,1 ofjm7,1,1 on99l,1,0 oxrg4,1,0 oxzdc,1,0 p4rmq,1,0 patgr,1,0 pktrq,2,0 pla8a,1,0 ps2ll,1,0 puum4,2,0 pwmtv,1,0 q0n7t,1,0 q0zsn,2,2 q7e9v,1,0 qgcrc,1,0 qtfzf,1,0 qxvay,1,0 rgn7f,2,0 rk67z,1,0 rm3re,4,0 rmuxz,1,0 rnq99,1,0 s0osz,1,0 s23fn,1,0 s4li0,1,0 sbwaa,3,0 sd6xh,2,0 skv43,4,0 so56d,3,1 t4pfu,1,0 t9llz,2,0 tci8a,1,0 tflb6,1,0 tnv6k,2,0 tor5v,1,0 tpnm9,1,0 tr0js,1,0 u7uqz,2,0 uq8pf,1,0 us9jj,1,0 v5evq,2,0 v9aop,2,0 vebaq,1,1 vhbyr,1,0 vit34,1,0 vm1pf,1,1 vo0nm,1,0 vqxrv,2,0 w3n83,6,0 wfwp9,1,0 whl4b,1,0 wkb8u,2,0 wzfwc,1,0 x6hyp,2,0 xervp,1,0 xk6vw,1,0 xyiuw,4,0 y6n89,2,0 ycikb,1,0 ypvas,6,0 z97rw,1,0 zb3qk,1,1 zcitk,1,0 zhnxp,1,0 zm4dk,2,0 zmz6o,2,0 zqwmv,2,0 ztqcu,2,0;05ddk:contact=-20,20,0,20 140,636,452,636 -166,-88,-114.5,-88;2yk2m:contact=-20,20,-10,-10,10,10 140,636,342.3,365.3,349.7,372.7 -166,-88,-118.2,-118.2,-110.7,-110.7;57e2w:contact=-20,20,-4.3,-4.3,-4.3,-4.3,-4.3,-4.3,-4.2,4.3,4.3,4.3,4.3,4.3,4.3,4.3 140,636,298.8,322.8,429.8,447.8,465.8,606.8,620.8,307.3,331.3,438.3,456.2,474.3,615.3,629.3 -166,-88,-109,-109,-109,-109,-109,-109,-109,-88,-88,-88,-88,-88,-88,-88;7l53x:contact=-20,20,-20,2,-2,20 140,636,337,337,376,376 -166,-88,-120,-120,-107,-107;8prdd:contact=-20,20,0,20 140,636,264,452 -166,-88,-108.9,-88;czqwd:contact=-20,20,-20,20 140,636,140,140 -166,-88,-166,-108;hkofn:contact=-20,20,-20,0 140,636,264,452 -166,-88,-108.9,-88;lfbi6:contact=-20,20,-20,20 140,636,221.4,276.5 -166,-88,-88,-88;obs9t:contact=-20,20,0,20 140,636,140,264 -166,-88,-94.9,-88;ofjm7:contact=-20,20,-20,20 140,636,140,636 -166,-88,-166,-138;q0zsn:contact=-20,20,-17,5,-5,17 140,636,144,144,156,156 -166,-88,-166,-166,-166,-166;so56d:contact=-20,20,-4,4 140,636,206,214 -166,-88,-166,-161.6;vebaq:contact=-20,20,-20,0 140,636,452,636 -166,-88,-114.5,-88;vm1pf:contact=-20,20,-20,0 140,636,140,264 -166,-88,-94.9,-88;zb3qk:contact=-20,20,-6,6 140,636,264.5,636 -166,-88,-88,-88;hkofn:material=LW-PLA-HT;8prdd:material=LW-PLA-HT;57e2w:material=Alloy steel 12.9;vebaq:material=LW-PLA-HT;05ddk:material=LW-PLA-HT;21.55 kg @  @ 21550=21550;ofjm7:layout=2060000,0,0,1230,-234,40,496,78;#=q3f985",
+  "touches": "0=1;0:hkofn=0.91;0:8prdd=0.91;0:57e2w=1;1=1;1:hkofn=0.91;1:8prdd=0.91;1:57e2w=1;2=1;2:hkofn=0.91;2:8prdd=0.91;2:57e2w=1;3=1;3:hkofn=0.82;3:8prdd=0.81;3:vebaq=0.82;3:05ddk=0.82;3:57e2w=1;4=1;4:vebaq=0.91;4:05ddk=0.91;4:57e2w=1;5=1;5:vebaq=0.92;5:05ddk=0.91;5:57e2w=1;6=1;6:vebaq=0.92;6:05ddk=0.91;6:57e2w=1;7=1;7:ofjm7=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=dh3p3a13974846829;axis=y;solid=285669501;strength=1972152198;up=[0,1,0];asked=1630138016;seconds=16",
+  "edges": "y1n1rv=none"
+ },
+ "partBox": [
+  [-20,140,-166],
+  [20,636,-88]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "clamps": [
+  {
+   "name": "Bolt 1",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,300.35,-104] to [2.65,305.65,-88] 0t7z-jbrx-314-dvco-1ko1-@m5fj"
+   ]
+  },
+  {
+   "name": "Bolt 2",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,324.35,-104] to [2.65,329.65,-88] 0t7z-m4wa-314-0o93-1ko1-@bpx4"
+   ]
+  },
+  {
+   "name": "Bolt 3",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,431.35,-104] to [2.65,436.65,-88] 0t7z-9l87-314-r4b4-zvx4-@tv5p"
+   ]
+  },
+  {
+   "name": "Bolt 4",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,449.35,-104] to [2.65,454.65,-88] 0t7z-stz8-314-zvx4-1ko1-@d9b2"
+   ]
+  },
+  {
+   "name": "Bolt 5",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,467.35,-104] to [2.65,472.65,-88] 0t7z-ph4h-314-r4b4-1ko1-@7vo3"
+   ]
+  },
+  {
+   "name": "Bolt 6",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,608.35,-104] to [2.65,613.65,-88] 0t7z-jwji-314-bynb-zvx4-@tnmk"
+   ]
+  },
+  {
+   "name": "Bolt 7",
+   "faces": [
+    "bolt_holes hole [0,0,-1] from [-2.65,622.35,-104] to [2.65,627.65,-88] 0t7z-z2ff-314-2rxq-zvx4-@kkht"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Track side push",
+   "faces": [
+    "web flat [1,0,0] from [2,140,-163] to [2,298.86,-88] 0t7z-v1uj-61-y8hl-hkcu-@9vde"
+   ],
+   "spot": ["2 mm","146 mm","-150 mm"],
+   "force": ["-150 N",0,0]
+  }
+ ]
+}

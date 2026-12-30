@@ -1,0 +1,17 @@
+partdown 2
+part "Wing spar tube" {
+  material "Carbon fibre" (density: 0.00155 g/mm3, modulus: 70000 MPa, yield: 500 MPa)
+  bought
+  designation "25/22 mm roll-wrapped carbon tube, cut to {length} mm, with a tube that slides snugly inside it (about 22 mm outside, 18 mm inside), {sleeve} mm long"
+  color "#1d2024"
+  param length: length = 700 in 600..720 "Cut length"
+  let run = length * 0.97664
+  let fall = length * 0.21489
+  tube_wall = tube(along: [[93, 256.543, 0], [93 + run, 256.543 - fall, 0]], d: 25, wall: 1.5)
+  // why: a second tube glued inside the first part of the spar, where a 4 g pull-up bends it most
+  param sleeve: length = 230 in 180..300 "Inner sleeve length"
+  let s_run = sleeve * 0.97664
+  let s_fall = sleeve * 0.21489
+  inner_sleeve = tube(along: [[93, 256.543, 0], [93 + s_run, 256.543 - s_fall, 0]], d: 22.2, wall: 2.1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

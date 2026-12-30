@@ -1,0 +1,16 @@
+partdown 3
+part "Fuel shutoff valve, spring-shut" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "2/2 solenoid valve, normally closed, 12 V DC, FKM seal, G1/8, 3 mm orifice or larger, such as Buerkert 7011"
+  mass 120 g
+  color "#3f7fb5"
+  // why: a spring shuts it. It is open only while the safety receiver powers it, so a cut wire, a flat supply or a lost signal shuts the fuel off
+  // rough: overall size only
+  sketch body_plan on xy(-88.5 mm) { body = rect(20 mm, 21 mm, center: [-18 mm, 728 mm]) }
+  body = extrude(body_plan, 21 mm)
+  sketch coil_plan on xy(-88.2 mm) { coil = rect(20 mm, 27 mm, center: [-18 mm, 752 mm], corner: 2 mm) }
+  coil = extrude(coil_plan, 22 mm)
+  ports = tube(along: [[-36 mm, 726 mm, -78 mm], [0, 726 mm, -78 mm]], d: 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

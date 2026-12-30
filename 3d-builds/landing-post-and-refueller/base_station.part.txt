@@ -1,0 +1,17 @@
+partdown 3
+part "Position base station" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 1900 g
+  designation "Holybro H-RTK F9P Base with tripod and 915 MHz telemetry radio"
+  color "#25404f"
+  // rough: overall size only. It stays still and sends corrections, so the plane knows its place to about 2 cm in open sky
+  pole = tube(along: [[1500 mm, 0, -9000 mm], [1500 mm, 1500 mm, -9000 mm]], d: 25 mm)
+  frame top = place(origin: [1500 mm, 1500 mm, -9000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch puck_plan on top { puck = circle(d: 135 mm) }
+  puck = extrude(puck_plan, 60 mm)
+  leg_1 = tube(along: [[1500 mm, 1000 mm, -9000 mm], [1950 mm, 0, -9000 mm]], d: 18 mm)
+  leg_2 = tube(along: [[1500 mm, 1000 mm, -9000 mm], [1275 mm, 0, -8610 mm]], d: 18 mm)
+  leg_3 = tube(along: [[1500 mm, 1000 mm, -9000 mm], [1275 mm, 0, -9390 mm]], d: 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

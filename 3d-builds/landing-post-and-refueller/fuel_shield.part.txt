@@ -1,0 +1,35 @@
+partdown 3
+part "Fuel shield" {
+  material "304 stainless"
+  made by laser then bend then weld
+  color "#c3c8cd"
+  // why: two steel walls with an air gap stand between the jet and the fuel. The sides wrap back past the tank, and the roof keeps the sun off. The roof stops short at the back, so you can see and reach the filler
+  // why: the back is open, so heat and vapour can leave
+  frame u1_at = place(origin: [0 mm, 770 mm, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch u1_side on u1_at { wall = polygon([[-400 mm, 985 mm], [400 mm, 985 mm], [400 mm, 1370 mm], [398.5 mm, 1370 mm], [398.5 mm, 986.5 mm], [-398.5 mm, 986.5 mm], [-398.5 mm, 1370 mm], [-400 mm, 1370 mm]]) }
+  wall_1 = extrude(u1_side, 760 mm)
+  frame u2_at = place(origin: [0 mm, 790 mm, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch u2_side on u2_at { wall = polygon([[-375 mm, 1010 mm], [375 mm, 1010 mm], [375 mm, 1370 mm], [373.5 mm, 1370 mm], [373.5 mm, 1011.5 mm], [-373.5 mm, 1011.5 mm], [-373.5 mm, 1370 mm], [-375 mm, 1370 mm]]) }
+  wall_2 = extrude(u2_side, 720 mm)
+  frame roof_at = place(origin: [0.0 mm, 1530 mm, -1137.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch roof_plan on roof_at { outline = rect(800 mm, 305 mm) }
+  roof = extrude(roof_plan, 1.5 mm)
+  sketch tie_plan on xy(-1010.5 mm) { ties = repeat(circle(d: 20 mm), at: [[-340 mm, 850 mm], [340 mm, 850 mm], [-340 mm, 1460 mm], [340 mm, 1460 mm]]) }
+  ties = extrude(tie_plan, 25 mm)
+  // why: four spacer tubes, welded to both walls, let the bolts pull the shield tight to the post without crushing the air gap
+  sketch spacer_plan on xy(-1011.5 mm) { spacers = repeat(circle(d: 22 mm), at: [[-40 mm, 1480 mm], [40 mm, 1480 mm], [-35 mm, 905 mm], [35 mm, 905 mm]]) }
+  spacers = extrude(spacer_plan, 56.5 mm)
+  // why: 1.5 mm sheet alone would bend like paper round four bolts in a 30 m/s wind. Two box bars across the air gap carry the push to the bolts
+  sketch bar_side on yz(-350 mm) { bars = repeat(rect(40 mm, 12 mm) - rect(36 mm, 8 mm), at: [[905 mm, -992.5 mm], [1480 mm, -992.5 mm]]) }
+  bars = extrude(bar_side, 700 mm)
+  sketch bolt_plan on xy(-1015 mm) { bolts = repeat(circle(d: 8.5 mm), at: [[-40 mm, 1480 mm], [40 mm, 1480 mm], [-35 mm, 905 mm], [35 mm, 905 mm]]) }
+  bolt_holes = cut(bolt_plan, depth: 70 mm, from: -70 mm)
+  // The stop button's box screws on here
+  stop_screw_1 = cut(along: [[390 mm, 1175 mm, -1330 mm], [410 mm, 1175 mm, -1330 mm]], d: 5.5 mm)
+  stop_screw_2 = cut(along: [[390 mm, 1225 mm, -1330 mm], [410 mm, 1225 mm, -1330 mm]], d: 5.5 mm)
+  // The two fuel pipes and the overflow pipe leave through the roof
+  frame top = place(origin: [0, 1540 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch way_plan on top { ways = repeat(circle(d: 22 mm), at: [[205 mm, 1090 mm], [255 mm, 1090 mm], [-290 mm, 1150 mm], [-60 mm, 1250 mm]]) }
+  ways = cut(way_plan, depth: 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

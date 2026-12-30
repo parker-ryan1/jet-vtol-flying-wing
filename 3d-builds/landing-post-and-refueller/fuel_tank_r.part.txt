@@ -1,0 +1,14 @@
+partdown 3
+part "Fuel tank right" {
+  material "6061-T6"
+  made by laser then bend then weld
+  color "#b9bfc6"
+  shape = import("fuel_tank_r.step")
+  // why: the vent port sits in the front upper corner, so fuel only reaches it when the tank is almost full, level or nose-up
+  vent_hole = cut(along: [[178 mm, 534 mm, 45 mm], [178 mm, 534 mm, 55 mm]], d: 9 mm)
+  // Filled from below
+  fill_hole = cut(along: [[106 mm, 356 mm, -45 mm], [106 mm, 356 mm, -55 mm]], d: 9 mm)
+  frame vent_port = place(origin: [178 mm, 534 mm, 51 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fill_port = place(origin: [106 mm, 356 mm, -51 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

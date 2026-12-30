@@ -1,0 +1,17 @@
+partdown 3
+part "Tail fairing left" {
+  material "PPS-CF" (density: 0.00126 g/mm3, modulus: 6000 MPa, yield: 60 MPa)
+  made by print(walls: 3, infill: 8)
+  mass 165 g
+  color "#d9dde0"
+  // why: the stated weight is the hollow print
+  // why: PPS-CF, because this is the hottest print on the plane. It holds its shape to about 260 C. Don't swap it for nylon
+  // why: it carries the body's curve on past the old blunt rear face, so the air closes behind the plane and pulls back less
+  // Ready-cut from the one smooth outer skin, so the joints show no step or bend
+  shape = import("tail_fairing_l_shape.step")
+  frame screw_1 = place(origin: [-34.067 mm, -20 mm, 64.071 mm], z: [-0.469437, 0.012143, 0.882882], x: [0.882948, -0.000000, 0.469472])
+  frame screw_2 = place(origin: [-34.067 mm, -20 mm, -64.071 mm], z: [-0.469437, 0.012143, -0.882882], x: [-0.882948, 0.000000, 0.469472])
+  frame screw_3 = place(origin: [-72.648 mm, -26 mm, 0 mm], z: [-0.999876, 0.015730, 0.000000], x: [0.000000, -0.000000, 1.000000])
+  frame screw_4 = place(origin: [-82.118 mm, -100 mm, 0 mm], z: [-0.973348, 0.229334, 0.000000], x: [0.000000, -0.000000, 1.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

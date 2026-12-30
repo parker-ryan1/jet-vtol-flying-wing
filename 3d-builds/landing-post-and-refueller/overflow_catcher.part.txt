@@ -1,0 +1,18 @@
+partdown 3
+part "Overflow catcher" {
+  material "304 stainless"
+  made by bend then weld
+  color "#9aa1a8"
+  // why: swings in under the wing vent together with the fuel probes, so nobody has to reach up. It drains to the bottle on the post
+  // why: when it is back, it hangs 70 mm clear of the wing and the elevons
+  sketch strut_side on yz(56 mm) { strut = rect(256 mm, 14 mm, center: [1946 mm, -377 mm]) }
+  strut = extrude(strut_side, 6 mm)
+  pipe = tube(along: [[50 mm, 1826 mm, -377 mm], [760 mm, 1848 mm, -377 mm], [760 mm, 1858 mm, -184 mm]], d: 16 mm, wall: 1.5 mm, bend: 40 mm)
+  sketch cup_side on yz(715 mm) { cup = polygon([[1894 mm, -123 mm], [1893 mm, -125 mm], [1854 mm, -129 mm], [1854 mm, -183 mm], [1904 mm, -187 mm], [1904 mm, -189 mm], [1852 mm, -185 mm], [1852 mm, -127 mm]]) }
+  cup = extrude(cup_side, 90 mm)
+  sketch end_side on yz(713 mm) { end = polygon([[1894 mm, -123 mm], [1904 mm, -189 mm], [1852 mm, -185 mm], [1852 mm, -127 mm]]) }
+  end_1 = extrude(end_side, 2 mm)
+  end_2 = extrude(end_side, 2 mm, from: 92 mm)
+  drain = cut(along: [[760 mm, 1859 mm, -190 mm], [760 mm, 1859 mm, -180 mm]], d: 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,27 @@
+partdown 3
+part "Nose right" {
+  material "LW-PLA-HT" (density: 8.2364e-05 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  color "#eef0f1"
+  // why: the stated weight or density is the printed core, one layer of glass and epoxy, and 7.5% more for overlaps, carbon strip and joint glue
+  shape = import("center_front.step")
+  // why: the battery now lifts straight out through its own hatch in the top skin
+  sketch pack_side on yz(88 mm) { opening = polygon([[645 mm, 89.0 mm], [657 mm, 89.0 mm], [799 mm, 42.0 mm], [811 mm, 42.0 mm], [811 mm, 140 mm], [645 mm, 140 mm]]) }
+  pack_opening = cut(pack_side, depth: 25.2 mm, from: -25.2 mm)
+  sketch pack_plan on xy(-31 mm) { room = rect(25.1 mm, 142 mm, center: [100.60 mm, 728 mm]) }
+  pack_room = cut(pack_plan, depth: 121 mm, from: -121 mm)
+  hatch_tap_1 = cut(along: [[100.6 mm, 651 mm, 92 mm], [100.6 mm, 651 mm, 79 mm]], d: 4 mm)
+  hatch_tap_2 = cut(along: [[100.6 mm, 805 mm, 45 mm], [100.6 mm, 805 mm, 33 mm]], d: 4 mm)
+  // The satellite receiver slides in beside the battery
+  sketch rtk_plan on xy(-19 mm) { room = rect(24 mm, 56 mm, center: [124.5 mm, 716 mm]) }
+  rtk_room = cut(rtk_plan, depth: 38 mm, from: -38 mm)
+  // The precise-position antenna, pointing at the sky while the plane hovers
+  sketch antenna_plan on yz(51.5 mm) { room = polygon([[690.2 mm, -86 mm], [692.5 mm, -86 mm], [692.5 mm, -56.6 mm], [754 mm, -56.6 mm], [754 mm, -80 mm], [765 mm, -80 mm], [765 mm, -130 mm], [690.2 mm, -130 mm]]) }
+  antenna_room = cut(antenna_plan, depth: 29.3 mm, from: -29.3 mm)
+  antenna_tap = cut(along: [[66 mm, 759.5 mm, -84 mm], [66 mm, 759.5 mm, -70 mm]], d: 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Room for the end stop of the battery tray
+  sketch stop_plan on xy(-31 mm) { stop_room = rect(25.10 mm, 9 mm, center: [100.6 mm, 653.5 mm]) }
+  stop_room = cut(stop_plan, depth: 68 mm, from: -68 mm)
+}

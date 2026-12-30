@@ -1,0 +1,9 @@
+partdown 3
+part "Elevon hinge pin" {
+  material "304 stainless"
+  made by saw
+  color "#d5d9dd"
+  sketch end on xy(-8.4 mm) { rod = circle(d: 3 mm) }
+  rod = extrude(end, 14.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

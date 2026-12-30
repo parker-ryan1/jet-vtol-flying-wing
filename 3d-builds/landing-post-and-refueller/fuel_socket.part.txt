@@ -1,0 +1,15 @@
+partdown 3
+part "Fuel socket" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 80 g
+  designation "Dry-break fuel socket, 10 mm bore, kerosene-rated seals"
+  color "#d98a2b"
+  // rough: dry-break socket. It stays shut until a probe is fully in
+  sketch block on yz(-15 mm) { block = polygon([[348 mm, -134.4 mm], [328 mm, -117.6 mm], [333 mm, -110.4 mm], [368.1 mm, -110.4 mm]]) }
+  body = extrude(block, 30 mm)
+  frame mouth = place(origin: [0, 338 mm, -126 mm], z: [0, -0.643, -0.766], x: [1, 0, 0])
+  sketch bore_plan on mouth { bore = circle(d: 15 mm) }
+  bore_hole = cut(bore_plan, depth: 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

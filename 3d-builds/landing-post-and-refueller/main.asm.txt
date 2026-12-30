@@ -1,0 +1,7 @@
+partdown 3
+assembly "Jet VTOL with catch mast and refuel stand" {
+  use station = assembly("station.asm")
+  use plane = assembly("plane.asm")
+  // The belly rail only stands on the shuttle. The track guides it, and nothing locks it, so the plane slides up and out of the top.
+  joint lift_off = prismatic(station.shuttle.seat, plane.spar_frame.stand, same_way: true, limit: 0..6000 mm)
+}

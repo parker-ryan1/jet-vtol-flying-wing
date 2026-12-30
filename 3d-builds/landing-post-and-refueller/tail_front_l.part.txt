@@ -1,0 +1,16 @@
+partdown 3
+part "Tail front left" {
+  material "LW-PLA-HT" (density: 8.7140e-05 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  color "#eef0f1"
+  // why: the stated weight or density is the printed core, one layer of glass and epoxy, and 7.5% more for overlaps, carbon strip and joint glue
+  shape = import("c1l.step")
+  // Slots for the feet of the belly rail, with room for sealant
+  sketch rail_slot_plan on xy(-88.5 mm) { slots = rect(12.4 mm, 33 mm, center: [0, 248.5 mm]) }
+  rail_slots = cut(rail_slot_plan, depth: 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the keel's feet pass through here to reach the metal frame
+  sketch keel_slot_plan on xy(-88.2 mm) { slots = rect(12 mm, 34 mm, center: [0, 247 mm]) }
+  keel_slots = cut(keel_slot_plan, depth: 40 mm)
+}

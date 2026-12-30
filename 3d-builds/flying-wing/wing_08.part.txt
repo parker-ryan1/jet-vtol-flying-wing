@@ -1,0 +1,12 @@
+partdown 2
+part "Wing piece 8" {
+  material "LW-PLA-HT" (density: 0.0007 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  color "#eef0f1"
+  shape = import("w5.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the roll fan's ring drops into this seat from below, since a closed groove could never take it
+  sketch seat_plan on xy(13.5) { outline = circle(d: 92, center: [930, 40]) }
+  fan_seat = cut(seat_plan, depth: 40)
+}

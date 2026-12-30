@@ -1,0 +1,10 @@
+partdown 3
+part "Grounding tab" {
+  material "304 stainless"
+  made by laser
+  color "#e8c547"
+  // why: bare metal on bare metal. The mast's spring pin touches it before the fuel probes arrive, and wires join it to both tanks, the rail and the engine mount
+  sketch tab_plan on xy(-107 mm) { tab = rect(35 mm, 16 mm, center: [84.5 mm, 345 mm], corner: 2 mm) - circle(d: 4.3 mm, center: [72 mm, 345 mm]) - circle(d: 4.3 mm, center: [97 mm, 349 mm]) }
+  tab = extrude(tab_plan, 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

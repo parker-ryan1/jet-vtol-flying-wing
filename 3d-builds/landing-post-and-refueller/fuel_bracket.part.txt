@@ -1,0 +1,21 @@
+partdown 3
+part "Fuel socket bracket" {
+  material "6061-T6"
+  made by machine
+  color "#b9bfc6"
+  // why: holds the socket to the metal rail, so the push of the probe never reaches the printed skin
+  sketch flange_side on yz(2 mm) { flange = rect(37 mm, 13 mm, center: [357.5 mm, -113.5 mm]) }
+  flange = extrude(flange_side, 4 mm)
+  sketch shelf_plan on xy(-110.4 mm) { shelf = rect(75 mm, 37 mm, center: [39.5 mm, 357.5 mm]) }
+  shelf = extrude(shelf_plan, 3.4 mm)
+  sketch gusset_side on xz(-340 mm) { gusset = polygon([[5 mm, -109 mm], [5 mm, -120 mm], [44.5 mm, -113 mm], [44.5 mm, -109 mm]]) }
+  gusset = extrude(gusset_side, 3 mm)
+  // why: this rib runs the full length beside the socket and takes most of the push
+  sketch rib_side on xz(-376 mm) { rib = polygon([[5 mm, -109 mm], [5 mm, -120 mm], [77 mm, -115 mm], [77 mm, -109 mm]]) }
+  rib = extrude(rib_side, 3 mm)
+  sketch hole_plan on xy(-100 mm) { holes = repeat(circle(d: 4.3 mm), at: [[50 mm, 345 mm], [72 mm, 345 mm]]) + circle(d: 14 mm, center: [61 mm, 357 mm]) }
+  shelf_holes = cut(hole_plan, depth: 14 mm)
+  rail_hole_1 = cut(along: [[0, 346 mm, -114.4 mm], [8 mm, 346 mm, -114.4 mm]], d: 4.3 mm)
+  rail_hole_2 = cut(along: [[0, 369 mm, -114.4 mm], [8 mm, 369 mm, -114.4 mm]], d: 4.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

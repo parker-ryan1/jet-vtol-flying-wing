@@ -1,0 +1,12 @@
+partdown 3
+part "Bracket bolt" {
+  material "304 stainless"
+  bought
+  designation "ISO 4762 M4 x 20 socket screw with lock nut, stainless"
+  color "#8b949c"
+  // rough: goes through both brackets and the rail between them
+  shank = tube(along: [[-10 mm, 0, -114.4 mm], [6 mm, 0, -114.4 mm]], d: 4 mm)
+  head = tube(along: [[6 mm, 0, -114.4 mm], [10 mm, 0, -114.4 mm]], d: 7 mm)
+  nut = tube(along: [[-10 mm, 0, -114.4 mm], [-6 mm, 0, -114.4 mm]], d: 7.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

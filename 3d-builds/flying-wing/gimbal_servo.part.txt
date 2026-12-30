@@ -1,0 +1,15 @@
+partdown 2
+part "Gimbal servo" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Savox SV-1254MG+ servo"
+  mass 48 g
+  color "#2b2f34"
+  // rough: overall size only, 35 x 15 x 29 mm, sitting in its modeled pocket
+  sketch case_plan on xy(46) { outline = rect(15, 35, center: [82.5, 154], corner: 1) }
+  case = extrude(case_plan, 29)
+  sketch shaft_plan on xy(34.2) { outline = circle(d: 6, center: [82.5, 146.5]) }
+  shaft = extrude(shaft_plan, 12)
+  frame shaft_end = place(origin: [82.5, 146.5, 34.2], z: [0.000000, 0.000000, 1.000000], x: [0.000000, 1.000000, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Spring grounding pin" {
+  material "Alloy steel 8.8" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 640 MPa)
+  made by machine
+  color "#e8c547"
+  // why: longer than the fuel probes, so it touches the bare tab on the plane first and leaves last. It is drawn pushed in: free, it stands 15 mm longer
+  sketch lug_side on yz(70 mm) { lug = rect(24 mm, 14 mm, center: [2072 mm, -240 mm]) }
+  lug = extrude(lug_side, 28 mm)
+  pin = tube(along: [[89 mm, 2068.7 mm, -235 mm], [89 mm, 2093.7 mm, -205.1 mm]], d: 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

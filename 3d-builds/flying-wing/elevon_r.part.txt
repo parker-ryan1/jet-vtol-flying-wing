@@ -1,0 +1,12 @@
+partdown 2
+part "Elevon right" {
+  material "LW-PLA-HT" (density: 0.0007 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  mass 42 g
+  color "#c3cad1"
+  shape = import("elevon_r.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [512.3, 15, 10.2], z: [0.961090, -0.275877, 0.014082], x: [0.014650, 0.000000, -0.999893])
+  frame horn = place(origin: [638.7, -38, -27], z: [0.002353, 0.996600, 0.082364], x: [-0.999997, 0.002361, 0.000000])
+}

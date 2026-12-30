@@ -1,0 +1,11 @@
+partdown 3
+part "Hinge pin stop" {
+  material "304 stainless"
+  bought
+  designation "M4 x 3 grub screw, stainless"
+  color "#8b949c"
+  // rough: thread not drawn. Fit it with thread lock
+  sketch end on xy(6.7 mm) { grub = circle(d: 3.4 mm) }
+  grub = extrude(end, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

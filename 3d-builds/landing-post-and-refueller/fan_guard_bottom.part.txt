@@ -1,0 +1,19 @@
+partdown 3
+part "Roll fan guard, bottom" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#5c6670"
+  // why: the same guard for the underside
+  frame side = place(origin: [930 mm, 40 mm, -3.0 mm], z: [0.007186, 0.998779, -0.048883], x: [0.989368, 0.000000, 0.145437])
+  sketch dome_side on side { half = path([0, 3.2 mm], spline([[20 mm, 3.2 mm], [44 mm, 3.1 mm], [50 mm, 2.2 mm], [55 mm, 0.3 mm], [60 mm, -2.6 mm]]), line([60 mm, -4 mm]), line([46.4 mm, -4 mm]), line([46.4 mm, 0.6 mm]), line([0, 0.6 mm])) }
+  dome = revolve(dome_side, axis: y)
+  // why: every slot is 3.9 mm wide. The usual guard tables ask for only 2 mm of distance behind a slot up to 4 mm, and the blades are farther than that. The ribs are deep, so a push can't bend them into the blades
+  frame lie = place(origin: [930 mm, 40 mm, -3.0 mm], z: [0.145259, -0.049408, -0.988159], x: [0.989368, 0.000000, 0.145437])
+  sketch gaps_plan on lie { gaps = ((circle(d: 41.3 mm) - circle(d: 33.5 mm)) + (circle(d: 51.6 mm) - circle(d: 43.8 mm)) + (circle(d: 61.9 mm) - circle(d: 54.1 mm)) + (circle(d: 72.2 mm) - circle(d: 64.4 mm)) + (circle(d: 82.5 mm) - circle(d: 74.7 mm)) + (circle(d: 92.8 mm) - circle(d: 85 mm))) - (polygon([[14.240 mm, 6.836 mm], [41.650 mm, 22.661 mm], [40.450 mm, 24.739 mm], [13.040 mm, 8.914 mm]]) + polygon([[1.200 mm, 15.750 mm], [1.200 mm, 47.400 mm], [-1.200 mm, 47.400 mm], [-1.200 mm, 15.750 mm]]) + polygon([[-13.040 mm, 8.914 mm], [-40.450 mm, 24.739 mm], [-41.650 mm, 22.661 mm], [-14.240 mm, 6.836 mm]]) + polygon([[-14.240 mm, -6.836 mm], [-41.650 mm, -22.661 mm], [-40.450 mm, -24.739 mm], [-13.040 mm, -8.914 mm]]) + polygon([[-1.200 mm, -15.750 mm], [-1.200 mm, -47.400 mm], [1.200 mm, -47.400 mm], [1.200 mm, -15.750 mm]]) + polygon([[13.040 mm, -8.914 mm], [40.450 mm, -24.739 mm], [41.650 mm, -22.661 mm], [14.240 mm, -6.836 mm]])) }
+  gaps = cut(gaps_plan, depth: 30 mm, from: -15 mm)
+  sketch screw_plan on lie { screws = repeat(circle(d: 2.3 mm), at: [[50.000 mm, 0.000 mm], [0.000 mm, 50.000 mm], [-50.000 mm, 0.000 mm], [-0.000 mm, -50.000 mm]]) }
+  screws = cut(screw_plan, depth: 40 mm, from: -20 mm)
+  // Shaped to sit on the skin of the wing
+  seat = cut(import: "wing_08_shape.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

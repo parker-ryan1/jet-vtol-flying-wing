@@ -1,0 +1,10 @@
+partdown 3
+part "Fin rod rear" {
+  material "Carbon fibre" (density: 0.00155 g/mm3, modulus: 70000 MPa, yield: 500 MPa)
+  bought
+  designation "5 mm carbon rod, cut to 56 mm"
+  color "#1d2024"
+  // why: with two rods the fin can not turn on its joint
+  rod = tube(along: [[1074.71 mm, -145 mm, 88.489 mm], [1086.59 mm, -145 mm, 143.511 mm]], d: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

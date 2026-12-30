@@ -1,0 +1,24 @@
+partdown 3
+part "Shutoff valves and filter" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 2900 g
+  designation "Two 24 V normally-closed fire-safe solenoid valves, one spring-shut valve with a 74 C melting link, and a 10 micron filter"
+  color "#c98a3a"
+  // why: the valves shut by themselves if power is lost, and the melting link shuts the tank off in a fire
+  // rough: overall size only
+  frame block_at = place(origin: [230.0 mm, 870 mm, -1160.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch block_plan on block_at { outline = rect(160 mm, 60 mm, corner: 4 mm) }
+  block = extrude(block_plan, 60 mm)
+  frame foot_at = place(origin: [230.0 mm, 801 mm, -1160.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch foot_plan on foot_at { outline = rect(140 mm, 40 mm) }
+  foot = extrude(foot_plan, 69.5 mm)
+  frame coil_1_at = place(origin: [185.0 mm, 930 mm, -1160.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch coil_1_plan on coil_1_at { outline = rect(40 mm, 40 mm, corner: 6 mm) }
+  coil_1 = extrude(coil_1_plan, 55 mm)
+  frame coil_2_at = place(origin: [270.0 mm, 930 mm, -1160.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch coil_2_plan on coil_2_at { outline = rect(40 mm, 40 mm, corner: 6 mm) }
+  coil_2 = extrude(coil_2_plan, 55 mm)
+  filter = tube(along: [[230 mm, 880 mm, -1215 mm], [230 mm, 960 mm, -1215 mm]], d: 56 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

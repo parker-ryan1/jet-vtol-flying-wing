@@ -1,0 +1,8 @@
+partdown 3
+part "Heat liner" {
+  material "321 stainless" (density: 0.0079 g/mm3, modulus: 193000 MPa, yield: 205 MPa)
+  made by form then weld
+  color "#a9a7a2"
+  shape = import("hot_liner_stainless.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

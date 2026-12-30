@@ -1,0 +1,17 @@
+partdown 3
+part "Fuel probes on a lift" {
+  material "6061-T6"
+  made by machine
+  color "#d98a2b"
+  // why: two dry-break probes, one for each tank. They slide back and down, behind the track's face, so the rising plane's exhaust passes in front of them
+  frame rail = place(origin: [0, 0, 0], z: [0, 0.643, 0.766], x: [1, 0, 0])
+  sketch cross_side on yz(-70 mm) { cross = rect(24 mm, 20 mm, center: [2072 mm, -360 mm]) }
+  cross = extrude(cross_side, 140 mm)
+  sketch arm_side on yz(52 mm) { arm = rect(24 mm, 138 mm, center: [2072 mm, -301 mm]) }
+  arm_right = extrude(arm_side, 18 mm)
+  frame tip_level = place(origin: [0, 2071.6 mm, -240.9 mm], z: [0, 0.643, 0.766], x: [1, 0, 0])
+  sketch probe_plan on tip_level { probe = circle(d: 14 mm, center: [61 mm, 0]) }
+  probe_right = extrude(probe_plan, 40 mm)
+  left_side = mirror(arm_right + probe_right, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

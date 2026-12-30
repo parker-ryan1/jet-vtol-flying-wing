@@ -1,0 +1,53 @@
+{
+ "title": "Hard landing",
+ "format": "3.156",
+ "target": 2,
+ "body": "leg_bottom_r",
+ "inputs": [
+  "wing_right.p12.zsize",
+  "wing_right.p01.zsize"
+ ],
+ "partMaterial": "Carbon foam-core plate",
+ "madeFor": {
+  "loads": "source=d10u7q6q28530393;axis=y;parts=05ddk,1,0 0e5qy,1,0 0ox9h,2,0 19wbm,1,0 1j768,1,0 1k9y3,1,0 1pv51,2,0 249og,1,0 29g3b,1,0 2ex46,1,0 3bm74,2,0 3r5tn,1,0 3srdi,1,0 4se0q,1,0 4vyfw,2,0 58uz6,2,0 6n80j,1,0 6vlh4,1,0 7578l,1,0 787uy,1,0 78qkb,1,0 7emi6,1,0 7rxul,1,0 81vbv,1,0 82h70,2,0 8d0e7,1,0 8prdd,1,0 agi5c,1,0 akqji,2,0 b0gvb,1,0 byr8u,1,0 c1ogq,1,0 cdwlw,1,0 ceulf,1,0 czdxp,1,0 dao1p,2,0 f4xs9,1,0 favhf,2,0 fd3m7,1,0 fmins,2,0 fmwyd,2,0 gciy1,1,0 gye6m,1,0 gz1pb,2,0 hkofn,1,0 htvj4,1,0 hv4l3,2,1 i51z7,1,0 i7r7o,1,0 iow3f,1,0 iv1p3,2,0 j0loz,2,0 jff6g,1,0 jociw,1,0 ky0ay,1,0 l64zo,1,0 lfbi6,1,0 ms2jt,2,0 n4c00,1,0 njg1h,1,0 obs9t,1,0 oxrg4,1,0 oxzdc,1,0 puum4,2,0 q0n7t,1,0 qgcrc,1,0 qxvay,1,0 r5yf5,1,0 rnq99,1,0 s0osz,1,0 tci8a,1,0 tflb6,1,0 tpnm9,1,0 tr0js,1,0 u1ivv,1,0 uq8pf,2,0 us9jj,1,0 vebaq,1,0 vhbyr,1,0 vit34,1,0 vm1pf,1,0 vo0nm,1,0 vqxrv,2,0 wzfwc,1,0 xervp,1,0 z97rw,1,0 zb3qk,1,0 zm4dk,2,1 ztqcu,2,0;hv4l3:contact=236,244,236,244 -300,204,-19.7,204 -190,-13,-48.7,-13;zm4dk:contact=236,244,236,244 -300,204,94,204 -190,-13,-13,-13;hv4l3:material=LW-PLA-HT;wing_right.p12.zsize=145.1518;wing_right.p01.zsize=97.47027;hv4l3:layout=115000,315,0,105.2,0,8,504,177;uq8pf:layout=106000,315,0,345,0,8,504,177;#=d14s9l",
+  "touches": "0=1;0:hv4l3=1;1=0",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1071566905;yield=217",
+  "answer": "source=d10u7q6q28530393;axis=y;solid=105304815;strength=2200989136;up=[0,1,0];asked=121675843;seconds=1",
+  "edges": "1v1wyjt=y 120~204 -300~204 near max:204 min0:82,z -30~-13 -190~-13 near max:-13 max1:-42|shape flat [0,-1,0] from [236,82,-20] to [244,82,-13] 0t7z-n300-100-28io|shape flat [0,0.62,-0.79] from [236,64,-152] to [244,204,-42] 0t7z-lpm3-9"
+ },
+ "partBox": [
+  [236,-300,-190],
+  [244,204,-13]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "allowances": [
+  {
+   "name": "edge-on foam-core sheet",
+   "strength": 0.45,
+   "stiffness": 0.45
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Wing slot",
+   "faces": [
+    "shape flat [-1,0,0] from [236,-300,-190] to [236,204,-13] 0t7z-lpm3-36",
+    "shape flat [1,0,0] from [244,-300,-190] to [244,204,-13] 0t7z-lpm3-36"
+   ],
+   "between": {
+    "y": [120,204],
+    "z": [-30,-13]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ground",
+   "faces": [
+    "shape flat [0,-1,0] from [236,-300,-190] to [244,-300,-165] 0t7z-m3x4-100-knxj"
+   ],
+   "newtons": [0,247,-74]
+  }
+ ]
+}

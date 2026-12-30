@@ -1,0 +1,11 @@
+partdown 3
+part "Longeron, bottom" {
+  material "6061-T6"
+  made by saw then mill
+  color "#b9bfc6"
+  shape = import("metal_longeron_bottom.step")
+  // Threaded M5 for the belly rail, with steel thread inserts
+  sketch rail_plan on xy(-70 mm) { taps = repeat(circle(d: 4.2 mm), at: [[0, 303 mm], [0, 327 mm], [0, 434 mm], [0, 470 mm], [0, 611 mm], [0, 625 mm]]) }
+  rail_taps = cut(rail_plan, depth: 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

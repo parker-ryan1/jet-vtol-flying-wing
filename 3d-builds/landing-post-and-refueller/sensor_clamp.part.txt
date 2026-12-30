@@ -1,0 +1,9 @@
+partdown 3
+part "Flow sensor clamp" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#5c6670"
+  shape = import("fuel_sensor_clamp.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

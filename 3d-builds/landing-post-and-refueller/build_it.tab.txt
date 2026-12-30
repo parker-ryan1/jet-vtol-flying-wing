@@ -1,0 +1,1953 @@
+{
+ "title": "Build it",
+ "about": "Set up the landing post with its refueller, then make and fit out the plane",
+ "show": "build",
+ "format": "4.156",
+ "migratedFrom": "17ge5hi=8qv24c",
+ "buy": [
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "wing_01.part",
+    "wing_02.part",
+    "wing_03.part",
+    "wing_04.part",
+    "wing_05.part",
+    "wing_06.part",
+    "wing_07.part",
+    "wing_08.part",
+    "wing_09.part",
+    "wing_10.part",
+    "wing_11.part",
+    "wing_12.part",
+    "wing_01_left.part",
+    "wing_02_left.part",
+    "wing_12_left.part",
+    "tail_end_l.part",
+    "tail_end_r.part",
+    "tail_front_l.part",
+    "tail_front_r.part",
+    "middle_rear_l.part",
+    "middle_rear_r.part",
+    "middle_front_l.part",
+    "middle_front_r.part",
+    "nose_l.part",
+    "nose_r.part",
+    "elevon_l.part",
+    "elevon_r.part",
+    "hatch_top.part",
+    "hatch_nose_low.part",
+    "hatch_valve.part",
+    "battery_hatch_r.part",
+    "battery_hatch_l.part"
+   ],
+   "note": "About {parts.mass as mass} of plastic.\nThis is only the core. The glass skin gives the strength.",
+   "inputs": [
+    "material = LW-PLA-HT or PETG"
+   ]
+  },
+  {
+   "name": "PPS-CF filament for the tail",
+   "parts": [
+    "tail_fairing_r.part",
+    "tail_fairing_l.part"
+   ],
+   "note": "About {parts.mass as mass}. It keeps its shape to about 260 °C. Don't use nylon or the white filament here.",
+   "inputs": [
+    "material = PPS-CF"
+   ]
+  },
+  {
+   "name": "5 mm carbon rod",
+   "parts": [
+    "fin_rod.part",
+    "fin_rod_rear.part"
+   ],
+   "note": "4 short pieces, two for the joint in each fin"
+  },
+  {
+   "name": "{material} filament for the small brackets",
+   "parts": [
+    "fan_mount_l.part",
+    "fan_mount_r.part",
+    "sensor_clamp.part"
+   ],
+   "note": "About {parts.mass as mass}",
+   "inputs": [
+    "material = PETG or PA12"
+   ]
+  },
+  {
+   "name": "Glass cloth, about 163 g/m²",
+   "note": "About 7 m²: one layer over the whole body, both wings and both sides of the fins, with 25 mm overlaps, joint strips and spare"
+  },
+  {
+   "name": "Room-temperature laminating epoxy, MGS L285 with H287 hardener or equal",
+   "note": "About 2 kg with hardener. Its data sheet must allow a final cure at 50 °C. Don't use an epoxy that needs 100 °C or more: the plastic inside would melt."
+  },
+  {
+   "name": "Hot-area epoxy paste that cures at room temperature, Loctite EA 9394 or equal",
+   "note": "About 300 g, only for the tail halves, the tail joint and the engine bay edges"
+  },
+  {
+   "name": "Cotton flock, peel ply, mixing cups and gloves",
+   "note": "To thicken epoxy for joints, and to press out the spare"
+  },
+  {
+   "name": "Fuel-proof foam strip, 3 mm",
+   "note": "About 2 m, to pack the tanks"
+  },
+  {
+   "name": "Carbon cloth strip, 50 mm wide",
+   "note": "About 8 m: two along each wing over the spar, and one ring at each end of the engine bay"
+  },
+  {
+   "name": "Ceramic fibre blanket, 6 mm",
+   "note": "About 0.6 m². Layer it to 10 mm around the tailpipe, and thin it to 3-4 mm at the nozzle ears.",
+   "parts": [
+    "blanket.part",
+    "pipe_wrap.part",
+    "tail_blanket.part",
+    "ear_shield_l.part",
+    "ear_shield_r.part",
+    "slot_strip_top.part",
+    "slot_strip_bottom.part",
+    "slot_strip_side.part"
+   ]
+  },
+  {
+   "name": "Stainless foil, 0.1 mm or thinner, bright",
+   "note": "About 1 m², to face the outside of every blanket"
+  },
+  {
+   "name": "Ceramic rope, 3 mm",
+   "note": "About 0.6 m, for the gap at the front of the blanket"
+  },
+  {
+   "name": "Fuel tube, 6 mm outside, 4 mm inside",
+   "note": "4 m. Keep the left and right runs the same length."
+  },
+  {
+   "name": "M5 threaded rods with nuts and wide washers",
+   "count": 4,
+   "note": "To pull the nose onto the middle section"
+  },
+  {
+   "name": "M4 screws with locking nuts, stainless",
+   "note": "4 for the gimbal carrier, 8 for the longerons, and spares"
+  },
+  {
+   "name": "M5 screw for the engine mount ring",
+   "note": "It goes down through the 20 mm deep top bar, so measure its length. It must stop before it touches the engine.",
+   "count": 1
+  },
+  {
+   "name": "M2, M2.5 and M3 screw and insert set"
+  },
+  {
+   "name": "JCR-RC Mini 35A AM32 speed controller",
+   "count": 2,
+   "note": "It must be able to reverse the motor. Stock was low when we looked."
+  },
+  {
+   "name": "RadioMaster ER6 receiver",
+   "note": "The separate safety radio. It needs a matching ELRS transmitter."
+  },
+  {
+   "name": "Castle BEC 2.0 regulator",
+   "count": 2,
+   "note": "One for the servos, one for the safety radio"
+  },
+  {
+   "name": "12 V converter for 8 to 16 V in, 2 A, with two 5 A diodes and a transistor switch",
+   "count": 1,
+   "note": "Feeds the fuel valve from both batteries. The safety receiver works the switch"
+  },
+  {
+   "name": "Main radio transmitter and receiver"
+  },
+  {
+   "name": "CO2 extinguisher, 5 kg, and a second foam one, 6 L",
+   "count": 1,
+   "note": "Keep both where people stand, 30 m away. Foam is for spilled fuel, CO2 for the engine."
+  },
+  {
+   "name": "Fuel-proof flexible hose, 10 mm bore",
+   "count": 4,
+   "note": "Two from the pipes on the post to the probes, and two from the overflow catchers to the bottle, with slack for 124 mm of travel. Not drawn"
+  },
+  {
+   "name": "Heat-proof paint",
+   "note": "For the mast and track"
+  },
+  {
+   "name": "PETG filament for the plugs and covers",
+   "parts": [
+    "fill_plug_r.part",
+    "fill_plug_l.part",
+    "vent_plug_r.part",
+    "vent_plug_l.part",
+    "antenna_cover.part",
+    "camera_cover.part",
+    "battery_tray.part",
+    "lift_plug.part"
+   ],
+   "note": "About {parts.mass as mass}"
+  },
+  {
+   "name": "Printed nylon (PA12) parts from an SLS service",
+   "parts": [
+    "hinge_block.part",
+    "servo_block.part",
+    "fan_guard_top.part",
+    "fan_guard_bottom.part"
+   ],
+   "note": "6 hinge blocks, 4 servo blocks and 4 fan guards. Order them in solid nylon, not hollow."
+  },
+  {
+   "name": "M5 steel thread inserts, 10 mm long",
+   "count": 6,
+   "note": "For the belly rail bolts in the lower longeron"
+  },
+  {
+   "name": "M2 x 8 pan-head screws, stainless",
+   "note": "16 for the fan guards, and spares"
+  },
+  {
+   "name": "M3 screws and heat-set inserts for the hatches",
+   "count": 6
+  },
+  {
+   "name": "One-way valves for 7 mm fuel hose",
+   "count": 2,
+   "note": "One in each filling hose"
+  },
+  {
+   "name": "Aluminium foil tape, 50 mm wide",
+   "note": "About 6 m, to line the inside of the engine bay and tail"
+  },
+  {
+   "name": "Silicone wire, plugs, buzzer and a red lamp",
+   "note": "For the two heat switches, the two fan alarms and the lamp"
+  },
+  {
+   "name": "M6 bolts with locking nuts",
+   "count": 6,
+   "note": "For the marker board"
+  },
+  {
+   "name": "M3 x 12 countersunk screws with heat-set inserts",
+   "count": 4,
+   "note": "For the two battery trays"
+  },
+  {
+   "name": "M4 x 10 screws with locking nuts and star washers",
+   "count": 8,
+   "note": "To join the grounding tabs, tank wires, rail and engine mount"
+  },
+  {
+   "name": "M5 bolts and washers, stainless",
+   "note": "About 24, to fit the gear to the rack, the shield and the post"
+  },
+  {
+   "name": "M10 x 20 bolts, 8.8",
+   "count": 2,
+   "note": "For the fuel rack, into threads tapped in the post"
+  },
+  {
+   "name": "M10 x 35 bolts, 8.8, with washers",
+   "count": 4,
+   "note": "For the cooling blower"
+  },
+  {
+   "name": "Two-leg sling with a small D-shackle, rated 100 kg",
+   "count": 1,
+   "note": "One leg to the rail and one to the lug, each at least 2 m long so they clear the nose. Its pins must fit 8.5 mm holes"
+  },
+  {
+   "name": "Programmable safety controller, 24 V, PL e, such as Pilz PNOZmulti 2 or SICK Flexi Compact",
+   "count": 1,
+   "note": "With input modules for at least 44 safety inputs. Have a machine safety engineer choose, program and prove it"
+  },
+  {
+   "name": "Force-guided contactors, 24 V",
+   "count": 4,
+   "note": "Two in series on each side, with their spare contacts wired back to the relay"
+  },
+  {
+   "name": "Red emergency stop button with two normally-closed contacts",
+   "count": 1,
+   "note": "For the interlock box. The second, low one is explosion-rated and listed with the parts"
+  },
+  {
+   "name": "Handheld radio emergency stop, PL d or better, with 24 V receiver",
+   "count": 1,
+   "note": "Such as Cattron Safe-D-Stop or Dold SAFEMASTER W. Test its range at 30 m"
+  },
+  {
+   "name": "Handheld control panel on a 5 m cable, explosion-rated, 24 V",
+   "count": 1,
+   "note": "Key switches for launch and engine-off, a selector for the left or right tank, hold-to-run buttons for the probes, pump and drain, a blower switch, and lamps for each state"
+  },
+  {
+   "name": "Sealed plugs and terminal strips for the box",
+   "note": "One plug for each switch, so each can be pulled in the test"
+  },
+  {
+   "name": "Sealed position switches, two contacts each, rated for fuel vapour",
+   "count": 7,
+   "note": "Probes home, probes in, tank cap shut, platform parked, both electric fuel valves shut, and one spare"
+  },
+  {
+   "name": "Liquid switches for kerosene, intrinsically safe",
+   "count": 5,
+   "note": "One in each tall pipe, one in the bund, one in the overflow bottle, and one for the 1 L level in the post tank"
+  },
+  {
+   "name": "Thermostat switch, opens at 33 °C, sealed",
+   "count": 1,
+   "note": "Clamped to the post tank"
+  },
+  {
+   "name": "Pulse-loss alarm relays, 12 V",
+   "count": 2,
+   "note": "One for each cooling fan. Each runs from the other battery"
+  },
+  {
+   "name": "5 L safety can for kerosene, metal, with a grounding clip",
+   "count": 1,
+   "note": "To carry fuel to the post. Keep all other fuel at least 30 m away"
+  },
+  {
+   "name": "Fire-resistant cable, 2 and 4 core, 0.75 mm²",
+   "note": "About 40 m, in metal conduit near the fuel gear"
+  },
+  {
+   "name": "Mesh flame arrester for a 40 mm pipe",
+   "count": 1,
+   "note": "Fits in the drain pipe below the gutter"
+  },
+  {
+   "name": "M5 x 20 cap screws, grade 12.9",
+   "count": 10,
+   "note": "For the lifting lug. Two new ones each time"
+  },
+  {
+   "name": "Sandbags, 3 kg",
+   "count": 18,
+   "note": "For the wing load test"
+  },
+  {
+   "name": "Rubber cable rings, cable ties and wire labels"
+  }
+ ],
+ "tools": [
+  "256 mm 3D printer",
+  "Sharp knife and scissors",
+  "Epoxy brushes and rollers",
+  "Metal hex keys, 1.5 to 8 mm",
+  "Small spanners",
+  "Soldering iron",
+  "Kitchen or luggage scale",
+  "Dust mask, gloves and glasses",
+  "Torque wrench, 2 to 25 N·m",
+  "Warm box that holds 50 °C, with a thermometer",
+  "Spirit level"
+ ],
+ "inputs": [
+  "600 mm <= spar.length <= 720 mm",
+  "180 mm <= spar.sleeve <= 300 mm",
+  "2.2 m <= station.track.ysize <= 2.5 m"
+ ],
+ "before": [
+  {
+   "title": "Ask before you spend",
+   "note": "Not ready to build, fuel or fly. This is a design on paper, and nothing in it has been built or tested.\nStill to redesign: the nose fixing, the nozzle heat sensor, the grounding pins, the thrust sensor for launch and a drain for the post tank.\nHave someone qualified in machine safety and fuel detail the interlock box and the refueller, wire them and test them. This plan is a design, not an approval.\nKnow the worst case: in flight, a pressed stop, a lost safety radio, a flat box battery or a failed engine all shut the engine off, and the plane falls. Nobody may be under it or within 30 m.\nNobody has written or tested the flight software, and no engine, heat, landing, fire or flutter test has been done.\nNever fly faster than 40 m/s. That comes from a rough estimate, so start at 25 m/s and go up only with someone who knows flutter testing.\nAt most 3.5 L of fuel below 20 °C, 3.1 L at 25 °C, 2.3 L at 30 °C and 1.4 L at 35 °C, near sea level. Don't fly above 35 °C.\nDon't use the post tank on days over 28 °C: the fuel could get too close to 38 °C, where its vapour can catch fire.\nLaunch and land only in wind under 3 m/s.\nAlways take the batteries out to charge, away from the plane and fuel.\nAsk JetCat about fuel suction and long nose-up running. Ask them too if your engine already has its own shutoff valves, and still fit the one here.\nFind an experienced turbine pilot, and check the rules where you live."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "tail_shield_r.part",
+    "tail_shield_l.part"
+   ],
+   "inputs": [
+    "method = Saw and bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and roll the tail shields",
+     "note": "From 0.3 mm spring-hard stainless sheet. Wear gloves, since the edges are sharp.\nPrint the tail first and roll each shield until it follows the inside of it.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "outline"
+      },
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "blanket.part",
+    "pipe_wrap.part",
+    "tail_blanket.part",
+    "ear_shield_l.part",
+    "ear_shield_r.part",
+    "slot_strip_top.part",
+    "slot_strip_bottom.part",
+    "slot_strip_side.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the ceramic blankets",
+     "note": "Wear a dust mask, gloves and glasses.\nCut on a damp board with a sharp knife.\nGlue bright stainless foil to the outer face with high-temperature adhesive.",
+     "do": {
+      "tool": "utility_knife",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spar_frame.part",
+    "engine_mount.part",
+    "gimbal_ring.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have a machine shop mill these",
+     "note": "Send the STEP files.\nSome inside corners of the spar frame are too tight for a cutter, so ask what radius they need.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tailpipe.part",
+    "gimbal_nozzle.part",
+    "intake.part"
+   ],
+   "inputs": [
+    "method = Spin"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have a shop spin and weld these",
+     "note": "Measure your engine's outlet before the tailpipe is cut.\nUse 310 or 321 stainless near the exhaust.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "spin",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gimbal_carrier.part",
+    "heat_liner.part"
+   ],
+   "inputs": [
+    "method = Form"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have a shop cut, form and weld these",
+     "note": "The carrier needs its four outside ribs, hoop and thick tabs, fully welded.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "form",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fuel_tank_l.part",
+    "fuel_tank_r.part",
+    "header_tank.part"
+   ],
+   "inputs": [
+    "method = Laser and bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the fuel tanks welded",
+     "note": "Welded aluminium, pressure-tested by the shop.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "laser",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "valve_bracket.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the valve bracket machined",
+     "note": "From one piece of 6061 aluminium, with its four posts.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "mill",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "drill",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "longeron_top.part",
+    "longeron_bottom.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and mill the longerons",
+     "note": "The top one is 7075-T6 aluminium, milled from one bar 20 mm deep. The bottom one is 6061.\nTap the two lug holes in the top one M5, right through.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "mill",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gimbal_arm.part",
+    "elevon_arm.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and drill the servo arms",
+     "note": "Cut from aluminium sheet, or use metal arms that fit the servos at the same length.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "drill",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gimbal_rod.part",
+    "elevon_rod.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the push-rods",
+     "note": "From 2 mm stainless rod. Fit a small ball end to each end.",
+     "do": {
+      "tool": "hacksaw",
+      "on": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mast.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the mast welded",
+     "note": "120 mm square steel tube, 6 mm wall, on a 20 mm base plate. The two arms that hold the track must be square to it.\nTap four M8 holes in its back for the shield, six M10 for the rack and blower. Paint it. Drill a drain hole at the bottom.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "track.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the track welded",
+     "note": "Ask a metal shop. The slot must be 8 mm wide and straight to 1 mm over its whole length, with no weld bumps inside. Smooth every edge that the rail touches.\nKeep the drain holes in the crossbar open.\nTap the two M12 x 1 sensor holes through the slot and beam together, then the two M14 x 1 plug holes behind them.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "belly_rail.part"
+   ],
+   "inputs": [
+    "method = Machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the belly rail machined",
+     "note": "7075-T6 aluminum. Round every edge, and have it hard anodized so it slides well.\nFor a cheaper one, a shop can cut and weld it from 6061, but welding weakens it.\nKeep the coating off round the two bracket holes, so the grounding tabs touch bare metal.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shuttle.part"
+   ],
+   "inputs": [
+    "method = Machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the shuttle machined",
+     "note": "6061 aluminum. Bond a 1 mm slippery strip to its front pad.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fuel_probe.part"
+   ],
+   "inputs": [
+    "method = Machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the probe fork machined",
+     "note": "6061 aluminum.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fuel_bracket.part"
+   ],
+   "inputs": [
+    "method = Machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the fuel brackets machined",
+     "note": "6061 aluminum. Make one, and its mirror image.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pad_plate.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the pad plate cut",
+     "note": "From 6 mm stainless plate.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fuel_shield.part",
+    "fuel_rack.part",
+    "post_tank.part"
+   ],
+   "inputs": [
+    "method = Laser and bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the fuel tank, rack and shield welded",
+     "note": "Weld all seams right through. Weld the shield's two box bars to its front wall, and its four spacer tubes to both walls, and line their holes up with the rack's tab.\nHave the shop test the tank with 40 kPa of air, and fill the bund with water to check it.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "laser",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drain_gutter.part",
+    "tank_vent.part",
+    "overflow_catcher.part",
+    "blower_duct.part"
+   ],
+   "inputs": [
+    "method = Bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the gutter, vent, catchers and ducts made",
+     "note": "From stainless sheet and tube.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "riser_right.part",
+    "riser_left.part",
+    "suction_pipe.part",
+    "delivery_pipe.part",
+    "relief_pipe.part",
+    "feed_pipe.part"
+   ],
+   "inputs": [
+    "method = Bend"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Bend the fuel pipes",
+     "note": "Use a tube bender. Join them with metal compression fittings.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ground_pin.part"
+   ],
+   "inputs": [
+    "method = Machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the grounding pins",
+     "note": "Fit a spring that gives 15 mm of travel, and leave the tip bare.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bond_tab.part"
+   ],
+   "inputs": [
+    "method = Laser"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the grounding tabs cut",
+     "note": "From 1.5 mm stainless. Never paint them.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "laser",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lift_lug.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the lifting lug machined",
+     "note": "From one block of grade 8.8 steel. No welding.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "mill",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "drill",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Pour the footing",
+   "note": "Pick flat ground with nothing that burns within 10 m.\nPour a block 1.2 x 1.2 x 0.5 m with steel mesh. Have someone qualified check it for your soil and wind. Let it harden for four weeks.\nWithout a ramp, the exhaust spreads along the ground to every side. Nobody may stand within 10 m on any side, and hats, grit and leaves must be swept away.",
+   "show": [
+    "station.mast"
+   ],
+   "moves": [
+    {
+     "add": "station.footing",
+     "on": "station.mast",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Stand up the mast",
+   "note": "It weighs about 165 kg, so use a hoist. Drill for the four anchors, set them in resin, and let it cure.\nGet the mast upright to within 5 mm at the top, then tighten the nuts.\nDrive in the ground rod and join its cable to the foot plate.",
+   "show": [
+    "station.mast"
+   ],
+   "moves": [
+    {
+     "add": "station.anchor_1",
+     "on": "station.mast",
+     "from": "+y"
+    },
+    {
+     "add": "station.anchor_2",
+     "on": "station.mast",
+     "from": "+y"
+    },
+    {
+     "add": "station.anchor_3",
+     "on": "station.mast",
+     "from": "+y"
+    },
+    {
+     "add": "station.anchor_4",
+     "on": "station.mast",
+     "from": "+y"
+    },
+    {
+     "add": "station.ground_rod",
+     "on": "station.mast",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Lay the drain, pad and steel plate",
+   "note": "Lay the gutter and pipe so they run down to the drum, which sits in a covered pit beside the pad. Fit the flame arrester in the pipe.\nPour the 4 x 4 m slab round the footing, level with the ground, with a dip for the plate. Leave a gap filled with fire-rated sealant next to the footing.\nLay the plate so it slopes 18 mm toward the gutter. Pour half a litre of water on it: all of it must run to the drum, and none may stand under the plane.\nEmpty the drum after rain and after every failed start.",
+   "moves": [
+    {
+     "add": "station.drain_gutter",
+     "on": "station.footing",
+     "from": "+z"
+    },
+    {
+     "add": "station.catch_drum",
+     "on": "station.drain_gutter",
+     "from": "+x"
+    },
+    {
+     "add": "station.landing_pad",
+     "on": "station.footing",
+     "from": "+y"
+    },
+    {
+     "add": "station.pad_plate",
+     "on": "station.landing_pad",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fix the track to the arms",
+   "note": "Keep it straight and upright. Slide a spare piece of rail through the whole slot by hand. It must never catch.",
+   "moves": [
+    {
+     "add": "station.track",
+     "on": "station.mast",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the shuttle and its reels",
+   "note": "Slide the shuttle on from below, then hang a reel on each side and hook its rope to the shuttle.\nEach reel must hold the whole plane by itself. Test each one alone with a 60 kg load.\nWith the pins pulled out by power, the shuttle should rise gently to the top. A push down should be braked.",
+   "moves": [
+    {
+     "add": "station.shuttle",
+     "on": "station.track",
+     "from": "+z",
+     "slide": [
+      0,
+      "-450 mm",
+      0
+     ]
+    },
+    {
+     "add": "station.spring_reel_r",
+     "on": "station.track",
+     "from": "+x"
+    },
+    {
+     "add": "station.spring_reel_l",
+     "on": "station.track",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the locking pins and seated sensors",
+   "note": "Two go on the shuttle and enter the holes in the track. One goes behind the track and enters the hole in the plane's rail.\nA spring pushes each pin in, and power pulls it out. Keep hands clear. Cut the power: all three must snap in and hold.\nEach has a switch that says where the pin is. Those wires go to the interlock box later.\nScrew the two seated sensors into the beam from behind until each face is level with the slot. Run their cables up inside the beam, then shut each hole with its plug, ground flush.\nSlide the spare rail in: both must switch on when it is parked, and off once it is 15 mm up.",
+   "moves": [
+    {
+     "add": "station.lock_r_body",
+     "on": "station.shuttle",
+     "from": "+x"
+    },
+    {
+     "add": "station.lock_l_body",
+     "on": "station.shuttle",
+     "from": "-x"
+    },
+    {
+     "add": "station.hold_body",
+     "on": "station.track",
+     "from": "-z"
+    },
+    {
+     "add": "station.lock_r_pin",
+     "on": "station.lock_r_body",
+     "from": "+x"
+    },
+    {
+     "add": "station.lock_l_pin",
+     "on": "station.lock_l_body",
+     "from": "-x"
+    },
+    {
+     "add": "station.hold_pin",
+     "on": "station.hold_body",
+     "from": "-z"
+    },
+    {
+     "add": "station.seated_sensor_r",
+     "on": "station.track",
+     "from": "-z"
+    },
+    {
+     "add": "station.seated_sensor_l",
+     "on": "station.track",
+     "from": "-z"
+    },
+    {
+     "add": "station.sensor_plug_r",
+     "on": "station.track",
+     "from": "-z"
+    },
+    {
+     "add": "station.sensor_plug_l",
+     "on": "station.track",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the probe lift and catchers",
+   "note": "It stays pulled back, behind the front of the track, whenever the engine runs.\nThe two catchers ride on it, so they swing in under the wing vents with the probes.\nThe two spring pins must touch the plane before the probes do. Check that by hand.\nStop here: both pins are bolted to the same metal fork, so the grounding check passes even with no plane there. Each needs an insulating sleeve and washers, and the fork needs its own ground braid. With no plane, the check must fail.\nScrew an air valve to the back of each arm of the fork, at the top of its fuel hose. It must stay the highest point, with the probes in or out.\nFit the four loose hoses last. Each must fall all the way from the fork to its pipe, with no dip.",
+   "moves": [
+    {
+     "add": "station.probe_lift",
+     "on": "station.track",
+     "from": "+x"
+    },
+    {
+     "add": "station.fuel_probe",
+     "on": "station.probe_lift",
+     "from": "-x"
+    },
+    {
+     "add": "station.overflow_catcher_r",
+     "on": "station.fuel_probe",
+     "from": "+z"
+    },
+    {
+     "add": "station.overflow_catcher_l",
+     "on": "station.fuel_probe",
+     "from": "+z"
+    },
+    {
+     "add": "station.ground_pin_r",
+     "on": "station.fuel_probe",
+     "from": "+x"
+    },
+    {
+     "add": "station.ground_pin_l",
+     "on": "station.fuel_probe",
+     "from": "-x"
+    },
+    {
+     "add": "station.air_valve_r",
+     "on": "station.fuel_probe",
+     "from": "+y"
+    },
+    {
+     "add": "station.air_valve_l",
+     "on": "station.fuel_probe",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Hang the fuel rack and shield",
+   "note": "Bolt the rack to the back of the post with two M10 bolts.\nLower the double shield from above, between the post and the rack's upright tab. Two people: it weighs about 32 kg.\nPut in all four M8 bolts from behind: two at the top through the shield, two at the bottom through the tab and the shield. All screw into the post. Tighten to 20 N·m, with thread lock, before you let go.\nKeep the air gap between the two walls clear.\nThe rack, tank and pump are always on the far side of the post from the jet. The plane must never fly over that side.",
+   "moves": [
+    {
+     "add": "station.fuel_rack",
+     "on": "station.mast",
+     "from": "-z"
+    },
+    {
+     "add": "station.fuel_shield",
+     "on": "station.mast",
+     "from": "+y"
+    },
+    {
+     "add": "station.shield_bolt_1",
+     "on": "station.fuel_shield",
+     "from": "-z"
+    },
+    {
+     "add": "station.shield_bolt_2",
+     "on": "station.fuel_shield",
+     "from": "-z"
+    },
+    {
+     "add": "station.shield_bolt_3",
+     "on": "station.fuel_shield",
+     "from": "-z"
+    },
+    {
+     "add": "station.shield_bolt_4",
+     "on": "station.fuel_shield",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the tank, pump and valves",
+   "note": "Stand the tank on the two plates and bolt its feet down with four M6 bolts, 8 N·m, with thread lock.\nThen bolt the pump, valve block and meters in the bund tray, with M5 bolts and washers.\nThe valve with the melting link goes right under the tank. Both electric valves must shut when the power goes.\nSet each meter to stop at 1.75 L at most. Set the relief valve to 25 kPa.\nPoint the vent away from the post, and fit its flame arrester.",
+   "moves": [
+    {
+     "add": "station.post_tank",
+     "on": "station.fuel_rack",
+     "from": "-z"
+    },
+    {
+     "add": "station.tank_bolt_1",
+     "on": "station.post_tank",
+     "from": "+y"
+    },
+    {
+     "add": "station.tank_bolt_2",
+     "on": "station.post_tank",
+     "from": "+y"
+    },
+    {
+     "add": "station.tank_bolt_3",
+     "on": "station.post_tank",
+     "from": "+y"
+    },
+    {
+     "add": "station.tank_bolt_4",
+     "on": "station.post_tank",
+     "from": "+y"
+    },
+    {
+     "add": "station.fuel_pump",
+     "on": "station.fuel_rack",
+     "from": "-z",
+     "slide": [
+      0,
+      "200 mm",
+      0
+     ]
+    },
+    {
+     "add": "station.safety_valves",
+     "on": "station.fuel_rack",
+     "from": "-z",
+     "slide": [
+      0,
+      "200 mm",
+      0
+     ]
+    },
+    {
+     "add": "station.fill_panel",
+     "on": "station.fuel_rack",
+     "from": "-z"
+    },
+    {
+     "add": "station.overflow_bottle",
+     "on": "station.fuel_rack",
+     "from": "-z"
+    },
+    {
+     "add": "station.tank_vent",
+     "on": "station.post_tank",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Run the fuel pipes",
+   "note": "All of them stay behind the shield and the post. Nothing crosses the ground.\nFit a liquid switch near the foot of each tall pipe.\nCheck with a level that every pipe falls toward the pump. When the pump runs backward, the air valves at the top open and the pipes empty into the tank.\nAbout 8 mL stays as a film in the tall pipes and hoses, and about 90 mL in the filter, meters and valves behind the shield. The pipe from the tank to the pump always stays full. These are estimates, so catch and measure it once.\nEach air valve must stay shut at 25 kPa and open below 5 kPa of suction. Never bypass the \"pipes dry\" check.\nTest with 40 kPa of air and soapy water, relief valve and both air valves blanked off. Then test that the relief valve opens at 25 kPa.\nBond the tank, rack, pump and pipes to the post with copper braid.",
+   "moves": [
+    {
+     "add": "station.suction_pipe",
+     "on": "station.fuel_pump",
+     "from": "-z"
+    },
+    {
+     "add": "station.delivery_pipe",
+     "on": "station.safety_valves",
+     "from": "-z"
+    },
+    {
+     "add": "station.feed_pipe_1",
+     "on": "station.safety_valves",
+     "from": "-z"
+    },
+    {
+     "add": "station.feed_pipe_2",
+     "on": "station.safety_valves",
+     "from": "-z"
+    },
+    {
+     "add": "station.relief_pipe",
+     "on": "station.post_tank",
+     "from": "-z"
+    },
+    {
+     "add": "station.riser_right",
+     "on": "station.mast",
+     "from": "-z"
+    },
+    {
+     "add": "station.riser_left",
+     "on": "station.mast",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cooling blower",
+   "note": "Bolt it to the back of the post with four M10 x 35 bolts, washers and thread lock. Shorter ones would not reach the threads, and it hangs above where you fill the tank. Then join a duct to each side. The ducts point into the engine intake from behind.\nIt starts from the handheld panel, so nobody climbs to a hot engine. Slide a spare rail past to check that nothing touches.",
+   "moves": [
+    {
+     "add": "station.cooling_blower",
+     "on": "station.mast",
+     "from": "-z"
+    },
+    {
+     "add": "station.blower_duct_r",
+     "on": "station.cooling_blower",
+     "from": "+x"
+    },
+    {
+     "add": "station.blower_duct_l",
+     "on": "station.cooling_blower",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the interlock box and sensors",
+   "note": "Bolt the box to the side of the post, above the fuel, with its red button facing the back. Put the beacon on top.\nScrew the second red button to the side of the shield, 1.2 m up. You can reach it from the filler without leaning over the fuel.\nStop here: where it is drawn, the heat sensor sees the plastic tail, not the nozzle, so it could allow refuelling onto a hot nozzle. It must move lower and look up through the open tail at a matt black patch on the nozzle. Prove it against a thermocouple on a hot nozzle first.\nPark the platform on its switch.\nKeep the extinguisher where it is drawn, well behind the post.",
+   "moves": [
+    {
+     "add": "station.interlock_box",
+     "on": "station.mast",
+     "from": "-x"
+    },
+    {
+     "add": "station.stop_box",
+     "on": "station.fuel_shield",
+     "from": "+x"
+    },
+    {
+     "add": "station.nozzle_sensor",
+     "on": "station.mast",
+     "from": "+z"
+    },
+    {
+     "add": "station.beacon",
+     "on": "station.mast",
+     "from": "+y"
+    },
+    {
+     "add": "station.platform",
+     "on": "station.mast",
+     "from": "-z"
+    },
+    {
+     "add": "station.extinguisher",
+     "on": "station.mast",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Set up the engine side of the box",
+   "note": "Use the safety controller, not plain relays. Every switch has two contacts on two separate inputs, and the controller must stop if they disagree. Someone qualified must write and prove its program.\nPARKED: engine side off, all pins in.\nREADY: only if all of these are good. Both red buttons and the radio stop out, all three pins in, both seated sensors on, probes home, both fuel valves shut, both tall pipes dry, tank cap shut with under 1 L in the tank, platform parked, launch latch proved off. If any one changes, the engine stops.\nLAUNCH: hold the launch key for 2 seconds, with the engine reporting full thrust. Stop here: no sensor for that is designed yet. It needs a safety-rated load cell at the rail pin that feels the plane pulling up. Never bridge this input. The latch closes and is proved, and only then do the pins pull out: both shuttle pins first, then the rail pin. If one doesn't come out within a second, all go back in, with the plane still held.\nFLYING: starts when both seated sensors go off. No pin, probe or tank switch can stop the engine now. The pins stay pulled.\nSEATED: only when both sensors have been on for 2 seconds. The pins go in.\nPARKED again: rail pin in, plane seated and the engine-off key pressed. That key does nothing in flight.\nAll three stops work in every state. In flight, they bring the plane down.\nThe box's two contactors, in series, power the safety radio's transmitter. With no signal, the plane shuts its fuel valve and opens the engine's shutdown input.",
+   "show": [
+    "station.interlock_box",
+    "station.lock_r_body",
+    "station.lock_l_body",
+    "station.hold_body",
+    "station.probe_lift",
+    "station.safety_valves",
+    "station.platform",
+    "station.seated_sensor_r",
+    "station.seated_sensor_l",
+    "station.stop_box"
+   ]
+  },
+  {
+   "title": "Wire the fuel side of the box",
+   "note": "Use the same controller with its own two contactors. It switches on only in PARKED, and only if all of these are good:\n1. Both red buttons and the radio stop\n2. Engine-side contactors proved off, so the engine can't start\n3. Nozzle under 60 °C\n4. Rail pin in, and both seated sensors on\n5. Probes fully in\n6. Grounding loop closed: out through one spring pin, through the plane's frame and back through the other\n7. Post tank under 33 °C\n8. Overflow bottle and bund dry\nIts two contactors, in series, power the pump and both valves. Draining the pipes back needs only 1, 2 and 5.\nThe probe lift itself needs 1, 2, 3 and 4. Its power also goes through the box.\nThe blower has its own fuse, and works with everything else off.",
+   "show": [
+    "station.interlock_box",
+    "station.nozzle_sensor",
+    "station.fuel_pump",
+    "station.safety_valves",
+    "station.overflow_bottle",
+    "station.ground_pin_r",
+    "station.ground_pin_l",
+    "station.post_tank",
+    "station.stop_box"
+   ]
+  },
+  {
+   "title": "Test every interlock",
+   "note": "Do this with no fuel and the engine unplugged, and again before each flying day.\nMake everything right, so each side can switch on. Then break one item at a time and check that the right side drops within half a second: press each stop, pull each pin, slide the rail 20 mm up, move the probes, open a valve, wet each liquid switch, lift the tank cap, roll the platform away, warm the nozzle sensor and tank thermostat, and hold one grounding pin back.\nNow act out a launch with the spare rail and a stand-in thrust signal. The engine side must stay on while the pins pull out and while the rail is away.\nWith the rail away, let each pin spring in, unplug each pin switch and press engine-off: nothing may drop. Then press each stop: it must drop at once.\nPut the rail back. The engine side must stay on until the rail pin is in and you press engine-off.\nBlock one pin at launch: all must go back in. Unplug one seated sensor: READY must refuse.\nLast, cut each wire's plug, take out the battery, and carry the radio stop out of range. Each must stop everything.\nWrite down each result. If one fails, don't go on.",
+   "show": [
+    "station.interlock_box",
+    "station.beacon",
+    "station.seated_sensor_r",
+    "station.seated_sensor_l",
+    "station.stop_box"
+   ]
+  },
+  {
+   "title": "Fit the marker and base station",
+   "note": "Bolt the marker board behind the backboard with six M6 bolts. Print the real marker patterns at the exact size.\nPut the base station in the open, 9 m from the mast, and don't move it.",
+   "moves": [
+    {
+     "add": "station.marker_board",
+     "on": "station.track",
+     "from": "-z"
+    },
+    {
+     "add": "station.marker_print",
+     "on": "station.marker_board",
+     "from": "+z"
+    },
+    {
+     "add": "station.marker_small",
+     "on": "station.marker_board",
+     "from": "+z"
+    },
+    {
+     "add": "station.base_station",
+     "on": "station.mast",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Glue the body prints",
+   "note": "Sand the joint faces flat with 120 grit and wipe them clean. The prints have no pins, so line up the outer skin by eye and by fingertip.\nUse epoxy thickened with cotton flock on every joint. Tape it, clamp it lightly, and leave it for a day.\nMake four pieces: the middle (four prints), the nose (two prints), and the tail as a left half and a right half. Don't glue the four pieces to each other yet.\nBuild up the thin walls round the gimbal servo pockets and the fan seats with thick epoxy.",
+   "show": [
+    "plane.middle_rear_l",
+    "plane.middle_rear_r",
+    "plane.middle_front_l",
+    "plane.middle_front_r",
+    "plane.nose_l",
+    "plane.nose_r",
+    "plane.tail_end_l",
+    "plane.tail_end_r",
+    "plane.tail_front_l",
+    "plane.tail_front_r"
+   ]
+  },
+  {
+   "title": "Glue the wing prints",
+   "note": "Wax the carbon spar tube and slide it through the prints as a guide, so they line up. Don't glue it in yet.\nGlue one print at a time, from the root out, on a flat table. Check that no glue blocks the spar tunnel or the wire tunnel.\nPull the tube out before the glue is hard, then pull a string through the wire tunnel.\nLay both wings together: they must match within 2 mm at the tip.",
+   "show": [
+    "plane.wing_right.p01",
+    "plane.wing_right.p02",
+    "plane.wing_right.p03",
+    "plane.wing_right.p04",
+    "plane.wing_right.p05",
+    "plane.wing_right.p07",
+    "plane.wing_right.p08",
+    "plane.wing_right.p10",
+    "plane.wing_right.p12",
+    "plane.wing_left.p01",
+    "plane.wing_left.p02",
+    "plane.wing_left.p03",
+    "plane.wing_left.p04",
+    "plane.wing_left.p05",
+    "plane.wing_left.p07",
+    "plane.wing_left.p08",
+    "plane.wing_left.p10",
+    "plane.wing_left.p12",
+    "plane.spar_r",
+    "plane.spar_l"
+   ]
+  },
+  {
+   "title": "Join each fin",
+   "note": "Test the fit dry. Then epoxy the two carbon rods into the lower half, and the top onto the rods.\nLet it set for a day, then sand the seams until a fingertip can't feel them. The glass goes on in the next step.",
+   "show": [
+    "plane.wing_right.p06",
+    "plane.wing_right.p09",
+    "plane.wing_right.p11",
+    "plane.wing_right.fin_rod_1",
+    "plane.wing_right.fin_rod_2"
+   ]
+  },
+  {
+   "title": "Lay the glass and carbon skin",
+   "note": "This skin gives the plane most of its stiffness, so weigh and check each piece. Practise on a spare print first.\nUse the slow room-temperature epoxy from the list. Mix by weight, and use about as much epoxy as cloth.\n1. Brush on a thin coat to seal the print, and let it go tacky\n2. Lay two 50 mm carbon strips along the wing over the spar, top and bottom, from the root to the fin. Lay one ring round each end of the engine bay. Keep carbon off the top hatch, where it would block the GPS\n3. Lay one layer of 163 g/m² glass over everything, with the threads at 45° to the spar on the wings\n4. Overlap every edge by 25 mm. Wrap it round the front edge, and put the seams underneath\n5. Lay a second 50 mm strip of glass over every glued joint, and two patches at the hinge tangs, servo pockets, fan seats, and the rail and frame areas\n6. Cover with peel ply, press out the spare epoxy, and leave it for a day at 20 to 25 °C\n7. Warm it at 45 to 50 °C for 15 hours in a box with a thermometer, held flat. Never go hotter: the plastic inside goes soft from about 55 °C. Follow the epoxy maker's sheet if it differs\nThe skin should add about 2.1 kg in all. If it is over 2.4 kg, the fuel limits here are too high.\nTap it all over with a coin. Cut out and patch any dull spot wider than 20 mm.",
+   "show": [
+    "plane.middle_rear_l",
+    "plane.middle_rear_r",
+    "plane.middle_front_l",
+    "plane.middle_front_r",
+    "plane.nose_l",
+    "plane.nose_r",
+    "plane.tail_end_l",
+    "plane.tail_end_r",
+    "plane.tail_front_l",
+    "plane.tail_front_r",
+    "plane.wing_right.p01",
+    "plane.wing_right.p02",
+    "plane.wing_right.p03",
+    "plane.wing_right.p04",
+    "plane.wing_right.p05",
+    "plane.wing_right.p06",
+    "plane.wing_right.p07",
+    "plane.wing_right.p08",
+    "plane.wing_right.p09",
+    "plane.wing_right.p10",
+    "plane.wing_right.p11",
+    "plane.wing_right.p12",
+    "plane.wing_left.p01",
+    "plane.wing_left.p02",
+    "plane.wing_left.p03",
+    "plane.wing_left.p04",
+    "plane.wing_left.p05",
+    "plane.wing_left.p06",
+    "plane.wing_left.p07",
+    "plane.wing_left.p08",
+    "plane.wing_left.p09",
+    "plane.wing_left.p10",
+    "plane.wing_left.p11",
+    "plane.wing_left.p12"
+   ]
+  },
+  {
+   "title": "Open the holes and fit the metal frame",
+   "note": "Cut the skin away from every hatch, slot and hole. Seal the cut edges with epoxy.\nSlide the frame against the back of the middle body and bolt both longerons to it with eight M4 screws and locking nuts.\nCheck that it is square: both spar sockets must sit the same distance from the nose. Then bond it all round with thickened epoxy.",
+   "show": [
+    "plane.spar_frame",
+    "plane.longeron_top",
+    "plane.longeron_bottom",
+    "plane.middle_rear_l",
+    "plane.middle_rear_r",
+    "plane.middle_front_l",
+    "plane.middle_front_r"
+   ]
+  },
+  {
+   "title": "Run the wires and hoses before you close anything",
+   "note": "Pull each of these while you can still reach in, and leave 200 mm spare at both ends. Label both ends.\n1. In each wing: three roll motor wires, the elevon servo lead and the airspeed tubes\n2. In the body: both gimbal servo leads, tail rangefinder, both heat switches, bay temperature leads, cooling fans, engine cable and shutdown wire\n3. The fuel hose from each side slot to the nose, and the vent hoses\n4. The grounding wires\nGlue both heat switches flat in their pockets in the white body, 85 mm out from the middle. Warm each to 55 °C: its contact must open. Then line the whole engine bay with foil tape, over the switches too.\nKeep every wire 20 mm from a blanket. Tie it every 100 mm, and put a rubber ring in each hole through metal.\nTest each wire from end to end before the wings go on.",
+   "show": [
+    "plane.power_unit_r",
+    "plane.power_unit_l",
+    "plane.gimbal_servo_r",
+    "plane.gimbal_servo_l",
+    "plane.elevon_servo_r",
+    "plane.elevon_servo_l",
+    "plane.bond_wire_r",
+    "plane.bond_wire_l",
+    "plane.tail_range",
+    "plane.heat_switch_bay",
+    "plane.heat_switch_tail"
+   ]
+  },
+  {
+   "title": "Fit the fuel tanks",
+   "note": "Test each bare tank first, with 40 kPa of air under soapy water.\nPush the hose from the side slot onto the tank and clamp it. Slide the tank in from the side while someone pulls the hose from the nose.\nStick 3 mm fuel-proof foam round it so it can't rub. Screw in the filler and vent fittings from above: they also hold the tank.\nPush the tank hard every way. It must not move. Once the wings are on, you can't take it out without cutting the root joint.",
+   "show": [
+    "plane.fuel_tank_r",
+    "plane.fuel_tank_l",
+    "plane.fill_fitting_r",
+    "plane.fill_fitting_l",
+    "plane.vent_fitting_r",
+    "plane.vent_fitting_l"
+   ]
+  },
+  {
+   "title": "Fit the nozzle and close the tail",
+   "note": "On the bench, wrap the tailpipe, then join the tailpipe, carrier, ring and nozzle. The nozzle must swing freely.\nPut the liner and blankets into the body, foil outward. Bolt the carrier's four legs to the back of the frame with M4 screws and locking nuts.\nScrew both gimbal servos into their pockets, and fit their arms and push-rods with thread lock.\nClose the two tail halves round it with the room-temperature-curing hot-area epoxy paste. Clamp for a day, and leave it 5 days at 25 °C before any heat.\nGlue the closed tail to the back of the middle body with the same paste.\nLay a 50 mm strip of glass along both joints. You must cut it to reach the gimbal again.",
+   "show": [
+    "plane.tail_end_l",
+    "plane.tail_end_r",
+    "plane.tail_front_l",
+    "plane.tail_front_r",
+    "plane.tailpipe",
+    "plane.gimbal_carrier",
+    "plane.gimbal_ring",
+    "plane.gimbal_nozzle",
+    "plane.heat_liner",
+    "plane.blanket",
+    "plane.pipe_wrap",
+    "plane.tail_blanket",
+    "plane.gimbal_servo_r",
+    "plane.gimbal_servo_l",
+    "plane.gimbal_rod_r",
+    "plane.gimbal_rod_l",
+    "plane.gimbal_arm_r",
+    "plane.gimbal_arm_l"
+   ]
+  },
+  {
+   "title": "Fit the spars and wings",
+   "note": "Glue the short inner sleeve into the root end of each carbon tube first.\nTry it all dry: each tube must go right into its socket in the metal frame, and the wing must touch the body all round.\nRoughen the tube and the socket. Use slow epoxy on the socket, the tunnel and the root face. Don't let any run into the wire tunnel.\nSet both wings level to within 1 mm at the tips, support them, and leave it for two days. Lay two layers of 50 mm glass round each root.",
+   "show": [
+    "plane.spar_r",
+    "plane.spar_l",
+    "plane.spar_frame",
+    "plane.wing_right.p01",
+    "plane.wing_right.p02",
+    "plane.wing_right.p03",
+    "plane.wing_right.p04",
+    "plane.wing_right.p05",
+    "plane.wing_right.p07",
+    "plane.wing_right.p08",
+    "plane.wing_right.p10",
+    "plane.wing_right.p12",
+    "plane.wing_left.p01",
+    "plane.wing_left.p02",
+    "plane.wing_left.p03",
+    "plane.wing_left.p04",
+    "plane.wing_left.p05",
+    "plane.wing_left.p07",
+    "plane.wing_left.p08",
+    "plane.wing_left.p10",
+    "plane.wing_left.p12"
+   ]
+  },
+  {
+   "title": "Load-test the wings",
+   "note": "Do this before any engine run, with no fuel, engine or batteries in the plane.\nLay the plane upside down with only the middle of the body on padded blocks. Wear glasses and keep hands out from under the wings.\nSpread sandbags over each wing, two thirds of them on the inner half, all on the front third of its width. Load both wings together: 9 kg each, then 18 kg, then 27 kg. That matches about 4 g, the most the plane may ever pull.\nHold the last load for a minute. Listen for cracks, and measure how far each tip moves. Both must match within 10%.\nTake it off. Each tip must return within 2 mm. If you hear a crack, see a wrinkle or it stays bent, scrap that wing.\nThen twist each wing by hand at the tip with 8 N·m, both ways. It must feel stiff and make no sound.",
+   "show": [
+    "plane.wing_right.p01",
+    "plane.wing_right.p02",
+    "plane.wing_right.p03",
+    "plane.wing_right.p04",
+    "plane.wing_right.p05",
+    "plane.wing_right.p07",
+    "plane.wing_right.p08",
+    "plane.wing_right.p10",
+    "plane.wing_right.p12",
+    "plane.wing_left.p01",
+    "plane.wing_left.p02",
+    "plane.wing_left.p03",
+    "plane.wing_left.p04",
+    "plane.wing_left.p05",
+    "plane.wing_left.p07",
+    "plane.wing_left.p08",
+    "plane.wing_left.p10",
+    "plane.wing_left.p12",
+    "plane.spar_r",
+    "plane.spar_l"
+   ]
+  },
+  {
+   "title": "Fit the roll motors",
+   "note": "Screw each motor to its mount with four thread-locked screws, then bond the mount into the wing with epoxy and glass. Leave it for a day.\nJoin its three wires in the wing. Fit the propeller and tighten its nut.\nTurn it by hand: the blades must clear the duct all round.\nTest each at low power with the guards on, standing to the side. Check that both can push up and down.",
+   "show": [
+    "plane.roll_motor_r",
+    "plane.roll_motor_l",
+    "plane.roll_prop_r",
+    "plane.roll_prop_l",
+    "plane.fan_mount_r",
+    "plane.fan_mount_l"
+   ]
+  },
+  {
+   "title": "Hang the elevons",
+   "note": "Epoxy the three metal tangs into the wing and pin them with the cross screws. Glue the three nylon blocks into each elevon, then the three balance arms. Let it cure, and pull each arm and block with 50 N.\nGlass and glue the elevon first, as its skin changes the balance.\nPut the tungsten alloy rods (17.5 g/cm³) in the hollow ends of the arms: the long 75 mm one, about 50 g, on the inner arm, and the two 46 mm ones, 30 g each, on the others. Fix the two short ones with epoxy and an M2.5 screw right through, with thread lock.\nHang the elevon and push the three pins in until they stop. Shut each hole with its M4 grub screw and thread lock. Push each pin from both ends: it must not move.\nThe skin over the outer weight is under 0.5 mm thick, so lay two extra patches of glass there.\nSet the long rod with its screw only. It starts too heavy on purpose: file its outer end until the elevon stays wherever you leave it, then epoxy it in. If the back drops with the full rod, the elevon came out too heavy, so make a lighter one. Never fly with the back dropping.\nWrite down the weight and check it again after paint.\nIt must swing 20° each way without touching, with no play you can feel at the back edge.",
+   "show": [
+    "plane.elevon_r.skin",
+    "plane.elevon_l.skin",
+    "plane.elevon_r.weight_1",
+    "plane.elevon_r.weight_2",
+    "plane.elevon_r.weight_3",
+    "plane.elevon_r.block_1",
+    "plane.elevon_r.block_2",
+    "plane.elevon_r.block_3",
+    "plane.elevon_r.arm_1",
+    "plane.elevon_r.arm_2",
+    "plane.elevon_r.arm_3",
+    "plane.elevon_r.screw_1",
+    "plane.elevon_r.screw_2",
+    "plane.elevon_r.screw_3",
+    "plane.elevon_r.pin_1",
+    "plane.elevon_r.pin_2",
+    "plane.elevon_r.pin_3",
+    "plane.elevon_r.grub_1",
+    "plane.elevon_r.grub_2",
+    "plane.elevon_r.grub_3"
+   ]
+  },
+  {
+   "title": "Fit the elevon servos",
+   "note": "Screw each servo to its two blocks, then join its arm to the horn with the push-rod. Use thread lock.\nPull the back edge with 10 N. It must not move more than 1 mm.",
+   "show": [
+    "plane.elevon_servo_r",
+    "plane.elevon_arm_r",
+    "plane.elevon_rod_r",
+    "plane.elevon_servo_l",
+    "plane.servo_cover_r",
+    "plane.servo_cover_l"
+   ]
+  },
+  {
+   "title": "Fit the roll fan guards",
+   "note": "Set the domed guard above and the flat one below each fan, with four M2 screws each. Fill round the edge, so the wing stays smooth. Turn the propeller by hand: it must not touch.\nPress the middle of the top guard with 30 N. It must stay at least 5 mm from the blades.\nThe slots are 3.9 mm wide, and the usual guard tables ask for 2 mm of distance behind a slot that narrow. Check each with a 4 mm rod: it must not go in. A thin wire still could. Always pull both red plugs before anyone works near the fans.",
+   "show": [
+    "plane.fan_guard_top_r",
+    "plane.fan_guard_bottom_r",
+    "plane.fan_guard_top_l",
+    "plane.fan_guard_bottom_l"
+   ]
+  },
+  {
+   "title": "Fit the smooth tail",
+   "note": "Line the inside of the smooth tail with foil tape.\nScrew each steel shield in with its four screws and spacers, leaving the 2 mm gap clear. Its lip must cover the print's whole rear edge. Then epoxy each half to the back of the body with the hot-area epoxy paste.\nSwing the nozzle fully every way by hand. It must not touch. Limit it to 7° on each axis in the flight computer.\nOn the first tied-down engine runs, stick heat labels inside the tail. Stop if the glue joint or any white plastic reads over 50 °C, or the dark tail over 200 °C.",
+   "show": [
+    "plane.tail_fairing_r",
+    "plane.tail_fairing_l",
+    "plane.tail_shield_r",
+    "plane.tail_shield_l",
+    "plane.gimbal_nozzle"
+   ]
+  },
+  {
+   "title": "Bolt the rail to the plane",
+   "note": "Fit six M5 thread inserts in the lower longeron. The fourth hole goes on into the engine mount and takes the long bolt.\nFrom below, put a long 4 mm key up through each hole in the rail and tighten the seven bolts to 6 N·m, with thread lock.\nThe rail must touch the metal, not the skin. Seal round each foot against heat and fuel.",
+   "show": [
+    "plane.belly_rail",
+    "plane.spar_frame",
+    "plane.longeron_bottom",
+    "plane.rail_bolt_1",
+    "plane.rail_bolt_2",
+    "plane.rail_bolt_3",
+    "plane.rail_bolt_4",
+    "plane.rail_bolt_5",
+    "plane.rail_bolt_6",
+    "plane.rail_bolt_7"
+   ]
+  },
+  {
+   "title": "Fit the engine",
+   "note": "Measure your engine first: its outlet must be 59 mm to suit the tailpipe.\nSlide the split mount ring onto the engine, clear of JetCat's own clamp, and pinch it with two M3 bolts. Slide both in from the front.\nFit one M5 screw from above, down through the deep top bar. The long rail bolt holds it from below. Neither may touch the engine.\nLeave a 1 mm gap round the tailpipe joint so it can grow, and pack the gap at the front of the blanket with ceramic rope.\nFit JetCat's box, and plug in its cable and temperature lead.",
+   "show": [
+    "plane.engine",
+    "plane.engine_mount",
+    "plane.engine_box",
+    "plane.tailpipe",
+    "plane.gimbal_nozzle"
+   ]
+  },
+  {
+   "title": "Join the nose",
+   "note": "Do this last of the big joints, because the engine goes in from the front.\nFit both fuel filters in their pockets: you can't reach them later. Pull all wires and hoses through.\nStop here: the four rod holes end blind inside the nose, with no room for a nut, and the back ends are closed in by the tail. The nose needs nut pockets you can reach, and rear nuts fitted before the tail closes. Tape alone must never hold it.\nThen pull the nose onto the middle with four M5 threaded rods, nuts and wide washers. Use no glue, so the engine can come out again.\nSeal the joint with fuel-proof tape inside and a strip of smooth tape outside.",
+   "show": [
+    "plane.nose_l",
+    "plane.nose_r",
+    "plane.middle_rear_l",
+    "plane.middle_rear_r",
+    "plane.middle_front_l",
+    "plane.middle_front_r",
+    "plane.filter_r",
+    "plane.filter_l",
+    "plane.intake"
+   ]
+  },
+  {
+   "title": "Fit the fuel shutoff and engine lines",
+   "note": "The fuel runs: each tank, its filter, a tee, the small header tank, the shutoff valve, the flow sensor, then the engine. Use 6 mm tube, with the left and right runs the same length.\nScrew the bracket's four posts under the nose, then the valve to its plate.\nA spring holds this valve shut, and only power from the safety receiver opens it. Pull its plug: it must click shut at once, and no air may pass at 40 kPa.\nBefore you buy it, check four things with the maker: FKM seals for kerosene, a hold voltage under 9.5 V, a flow factor (Kv) of 0.2 m³/h or more, and a size that fits this bay. We found no single valve with all four confirmed. At Kv 0.2 it takes about 5 kPa of the pump's suction, so ask JetCat if that is fine.\nBolt on the sensor clamp, join the hoses, then test with 40 kPa of air.",
+   "show": [
+    "plane.header_tank",
+    "plane.valve_bracket",
+    "plane.shutoff_valve",
+    "plane.flow_sensor",
+    "plane.sensor_clamp"
+   ]
+  },
+  {
+   "title": "Fit the fuel sockets and hoses",
+   "note": "Bolt the two brackets to the rail with two M4 bolts, then a socket to each. Run a hose with a one-way valve up to the fitting under each tank.\nShut each old filler neck with its sealed cap. Run the vent line from the fitting at the front upper corner of each tank out under the wing, 0.76 m from the nozzle.\nPush an anti-siphon valve into the tee at the top of each line, with its lips pointing into the line. It breathes through the small hole in the plug above it, so keep that hole open.\nSuck gently on the open end: air must come in through the valve. Blow: none may come out.\nTest each tank and hose with 40 kPa of air, from behind a shield, under soapy water. Then glue in the round plugs and sand them smooth.",
+   "show": [
+    "plane.fuel_bracket_r",
+    "plane.fuel_bracket_l",
+    "plane.bracket_bolt_1",
+    "plane.bracket_bolt_2",
+    "plane.fuel_socket_r",
+    "plane.fuel_socket_l",
+    "plane.fill_hose_r",
+    "plane.fill_hose_l",
+    "plane.vent_line_r",
+    "plane.vent_line_l",
+    "plane.tank_cap_r",
+    "plane.tank_cap_l",
+    "plane.siphon_valve_r",
+    "plane.siphon_valve_l"
+   ]
+  },
+  {
+   "title": "Join the grounding wires",
+   "note": "Bolt a bare tab over the outer screw of each fuel bracket, on bare metal, with a star washer. Run its wire up through the hole to a lug on that tank.\nJoin the rail to the engine mount with another braid under an engine mount screw.\nMeasure from the right tab to the left tab, each tank, the rail and the engine case: each must read under 1 ohm.",
+   "show": [
+    "plane.bond_tab_r",
+    "plane.bond_tab_l",
+    "plane.bond_wire_r",
+    "plane.bond_wire_l",
+    "plane.fuel_bracket_r",
+    "plane.fuel_bracket_l",
+    "plane.engine_mount",
+    "plane.fuel_tank_r",
+    "plane.fuel_tank_l"
+   ]
+  },
+  {
+   "title": "Fit the batteries and cooling fans",
+   "note": "Screw a tray in under each battery hatch with two M3 screws. Its solid ends stop the pack sliding.\nSet the pack in, pull both straps tight, and tie its lead down where it leaves the tray. Pull the pack with 100 N every way: it must not move.\nThe red plug outside turns that battery off. Take both batteries out to charge.",
+   "show": [
+    "plane.battery_r",
+    "plane.battery_l",
+    "plane.battery_hatch_r",
+    "plane.battery_hatch_l",
+    "plane.arming_plug_r",
+    "plane.arming_plug_l",
+    "plane.power_unit_r",
+    "plane.power_unit_l",
+    "plane.battery_tray_r",
+    "plane.battery_tray_l",
+    "plane.battery_strap_r1",
+    "plane.battery_strap_r2",
+    "plane.battery_strap_l1",
+    "plane.battery_strap_l2"
+   ]
+  },
+  {
+   "title": "Wire the plane",
+   "note": "Right battery: red plug, 40 A fuse, then the engine's box. A 2 A fuse and the timer feed the right cooling fan.\nLeft battery: red plug, 40 A fuse, then both roll fan controllers, both regulators and the flight computer. A 2 A fuse and the timer feed the left cooling fan.\nRegulator 1 feeds only the servos: two for the nozzle, two for the elevons.\nRegulator 2 feeds only the safety receiver.\nThe fuel valve gets 12 V from its own small converter, fed from both batteries through a diode each, with a 2 A fuse in each feed after the red plug. The safety receiver runs only from the left battery, so if that one goes flat the engine still stops. The safety receiver switches it through a transistor switch. The computer must not touch either.\nThe safety receiver also holds the engine's shutdown input. Set it so that lost signal shuts the valve and opens that input.\nThe engine's data cable, both rangefinders, both airspeed sensors, the compass and the bay temperature boards go to the computer.\nJoin the minus of both batteries at one point only. Never join their plus sides.",
+   "show": [
+    "plane.battery_r",
+    "plane.battery_l",
+    "plane.arming_plug_r",
+    "plane.arming_plug_l",
+    "plane.power_unit_r",
+    "plane.power_unit_l",
+    "plane.engine_box",
+    "plane.flight_computer",
+    "plane.shutoff_valve"
+   ]
+  },
+  {
+   "title": "Fit the heat and fan alarms",
+   "note": "The two heat switches went in before the body was closed. Wire them in line to the buzzer relay, so a cut wire also sounds it. Unplug each: the buzzer must sound with the computer off.\nRun each fan's third wire, which pulses as it turns, to its own alarm relay. Power each relay from the other battery.\nStop each fan with a wooden stick, then unplug each one, then pull one red plug. The buzzer and red lamp must come on each time, and the other fan must keep running.\nIf one fan stops, land soon. If both stop, land within a minute, shut down and start the blower at once. The plastic near the nozzle may still soften, so inspect it before you fly again.",
+   "show": [
+    "plane.heat_switch_bay",
+    "plane.heat_switch_tail"
+   ]
+  },
+  {
+   "title": "Fit the landing sensors",
+   "note": "The antenna and camera sit under the belly, and the receiver beside the right battery.\nNo software exists yet. Whoever writes it must follow these rules, first in a simulator and then on a plane tied to a crane:\n1. Stop 1.2 m out. Go in only while the camera sees the marker, after 1.5 s within 12 cm of the middle.\n2. Never go in on the position fix alone. If it loses the marker for 0.4 s or drifts over 25 cm, back off to 4 m.\n3. After three tries, or at 0.5 L of fuel, leave and land on the grass.",
+   "show": [
+    "plane.rtk_antenna",
+    "plane.rtk_receiver",
+    "plane.belly_camera",
+    "plane.antenna_cover",
+    "plane.camera_cover"
+   ]
+  },
+  {
+   "title": "Mark out the grass landing",
+   "note": "Keep 150 m of short, level grass clear nearby. The belly rail is the skid there, so the plane needs no legs.\nIt touches down at about 19 m/s with little fuel left. Expect damage. Keep everyone at least 150 m away. This has not been tested.",
+   "show": [
+    "plane.belly_rail"
+   ]
+  },
+  {
+   "title": "Balance the plane",
+   "note": "Weigh it with empty tanks and everything fitted. It should be about 18.3 kg. For every 100 g more, carry 0.12 L less fuel.\nWith empty tanks and everything fitted, it should balance about 374 mm ahead of the old rear face of the body, where the tail joins on. Move the batteries first. Add nose weight only if it balances less than 365 mm ahead of that face.",
+   "show": [
+    "plane.spar_frame",
+    "plane.tail_end_r",
+    "plane.tail_end_l"
+   ]
+  },
+  {
+   "title": "Try the fit with empty tanks",
+   "note": "Take the red cover off the top, and bolt the steel lug flat to the metal bar under it with two M5 x 20 screws, grade 12.9, 8 N·m. Use new screws each time.\nHook one leg of the sling to the lug and the other to the hole near the front of the rail. Both are above the balance point with the nose up.\nFirst lift the plane 10 cm over a mat with 20 kg extra tied on, and leave it five minutes. Keep everyone out from under it.\nThen lower it with a hoist and two people, so its rail enters the slot from the top, down to the shuttle. Lift it straight out again.\nIt must slide freely all the way. Do this many times before any flight. Take the lug off and screw the cover back flush before you fly.",
+   "moves": [
+    {
+     "add": "station.lift_lug",
+     "on": "station.landing_pad",
+     "from": "+y"
+    },
+    {
+     "add": "plane",
+     "on": "station.shuttle",
+     "from": "+y"
+    }
+   ],
+   "show": [
+    "plane.lift_plug",
+    "plane.belly_rail",
+    "plane.longeron_top",
+    "plane.lift_screw_1",
+    "plane.lift_screw_2"
+   ]
+  },
+  {
+   "title": "Refuel, in this order",
+   "note": "Engine off, cooling fans on for at least 10 minutes, nozzle under 60 °C. Red button within reach, on the side of the shield. Rail pin in, beacon off.\nWalk up from the back of the post. Everything you need is at chest height there, away from the jet.\nMeasure out only what you will pump into the plane, plus about 0.3 L: the engine can't start with 1 L or more left in the post tank, and there is no drain for leftovers yet. Never bypass that switch.\nCarry it in the 5 L can. Clip its cable to the post, pour it into the filler at the back, 1.35 m up, through a metal funnel joined to the post by a cable, shut the cap, and take the can 30 m away.\nFrom the handheld panel: slide the probes in, then fill each tank alone. Set at most 1.75 L each, less what is already in that tank, or less on a warm day. It takes about 5 minutes.\nPump the pipes back empty and slide the probes out. The engine can't start until they are home, dry and shut, and less than 1 L is left in the post tank.\nWipe up any spill, and stand at least 30 m back with the radio stop.",
+   "show": [
+    "station.post_tank",
+    "station.fuel_pump",
+    "station.safety_valves",
+    "station.fill_panel",
+    "station.fuel_probe",
+    "station.probe_lift",
+    "plane.fuel_socket_r",
+    "plane.fuel_socket_l",
+    "station.stop_box"
+   ]
+  },
+  {
+   "title": "Reach the batteries and plugs",
+   "note": "Wait until the nozzle is under 60 °C and the beacon is off.\nRoll the platform in from the front, lock its four wheels, and shut the gate behind you. Its deck is 1 m up, so the hatches are at shoulder height.\nRoll it back onto its switch when you finish. The engine can't start until you do.",
+   "show": [
+    "station.platform",
+    "plane.battery_hatch_r",
+    "plane.battery_hatch_l",
+    "plane.arming_plug_r",
+    "plane.arming_plug_l"
+   ]
+  },
+  {
+   "title": "Test in this order",
+   "note": "Stop at the first thing that fails.\n1. The wing load test and the balance check, both passed\n2. Air and leak tests on the plane's tanks, the post tank and all pipes\n3. Every interlock and alarm, with no fuel\n4. Pump fuel through at 820 mL a minute, level and nose-up, and look for bubbles. Shut the plane's valve 20 times, also with the safety radio off\n5. Refuel ten times into empty tanks, with the engine unplugged\n6. Run the engine on a stand, away from the plane\n7. Run it in the plane, pinned on the post: idle first, then up to half power. Heat labels in the body must stay under 55 °C, and on the post tank under 33 °C\n8. Hover tied to a crane, with 1 L of fuel\n9. Land on the track from the crane, then free\nOnly an experienced turbine pilot should do steps 6 to 9.",
+   "show": [
+    "plane.engine",
+    "station.interlock_box"
+   ]
+  }
+ ],
+ "flexible": [
+  "station.landing_pad",
+  "station.overflow_bottle"
+ ]
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Mast" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 235 MPa)
+  made by saw then weld
+  color "#5b646d"
+  param tall: length = 3600 mm "Mast height"
+  // why: stands 0.9 m behind the plane, so the jet passes well clear of it even with the nozzle tilted
+  frame ground = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch tube_plan on ground { tube = rect(120 mm, 120 mm, center: [0, 895 mm]) - rect(108 mm, 108 mm, center: [0, 895 mm]) }
+  tube_up = extrude(tube_plan, tall)
+  sketch foot_plan on ground { foot = rect(500 mm, 500 mm, center: [0, 895 mm], corner: 20 mm) - repeat(circle(d: 22 mm), at: grid(center: [0, 895 mm], count: [2, 2], step: [420 mm, 420 mm])) }
+  foot_plate = extrude(foot_plan, 20 mm)
+  sketch web_side on xy(-901 mm) { web = polygon([[58 mm, 18 mm], [230 mm, 18 mm], [230 mm, 40 mm], [70 mm, 420 mm], [58 mm, 420 mm]]) }
+  web_right = extrude(web_side, 12 mm)
+  web_left = mirror(web_right, across: yz)
+  sketch web_back_side on yz(-6 mm) { web_back = polygon([[18 mm, -953 mm], [18 mm, -1125 mm], [40 mm, -1125 mm], [420 mm, -965 mm], [420 mm, -953 mm]]) }
+  web_rear = extrude(web_back_side, 12 mm)
+  // why: two arms hold the track out in front, thin enough for the shuttle to pass on both sides of them
+  sketch arm_side on yz(-10 mm) { arm = repeat(polygon([[-80 mm, -233 mm], [80 mm, -233 mm], [110 mm, -836 mm], [-150 mm, -836 mm]]), at: [[2520 mm, 0], [3340 mm, 0]]) }
+  arms = extrude(arm_side, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Threads for the four shield bolts, M8
+  sketch shield_tap_plan on xy(-957 mm) { taps = repeat(circle(d: 6.8 mm), at: [[-40 mm, 1480 mm], [40 mm, 1480 mm], [-35 mm, 905 mm], [35 mm, 905 mm]]) }
+  shield_taps = cut(shield_tap_plan, depth: 16 mm, from: -8 mm)
+}

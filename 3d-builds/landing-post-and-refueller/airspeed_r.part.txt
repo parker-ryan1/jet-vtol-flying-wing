@@ -1,0 +1,10 @@
+partdown 3
+part "Airspeed sensor right" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Holybro MS5525DSO airspeed sensor + pitot"
+  mass 10 g
+  color "#2e7d5b"
+  shape = import("ref_airspeed_sensor.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

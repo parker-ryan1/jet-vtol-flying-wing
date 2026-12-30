@@ -1,0 +1,13 @@
+partdown 3
+part "Ground rod and cable" {
+  material "Copper-bonded steel" (density: 0.0079 g/mm3, modulus: 200000 MPa, yield: 400 MPa)
+  bought
+  designation "16 mm x 1.5 m copper-bonded ground rod, 16 mm2 copper cable, and a bonding clip for the plane and the fuel can"
+  color "#b87333"
+  // why: joins the mast, the plane and the fuel can, so no spark can jump while fuel flows
+  rod = tube(along: [[-700 mm, 60 mm, -1100 mm], [-700 mm, -1440 mm, -1100 mm]], d: 16 mm)
+  cable = tube(along: [[-700 mm, 40 mm, -1100 mm], [-600 mm, 40 mm, -1100 mm], [-600 mm, 40 mm, -900 mm], [-251 mm, 40 mm, -900 mm]], d: 7 mm, bend: 20 mm)
+  sketch lug_plan on yz(-257 mm) { lug = rect(39 mm, 20 mm, center: [20.5 mm, -900 mm]) }
+  lug = extrude(lug_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

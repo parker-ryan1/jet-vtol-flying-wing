@@ -1,0 +1,21 @@
+partdown 3
+part "Battery hatch right" {
+  material "LW-PLA-HT" (density: 2.1500e-04 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 3, infill: 8)
+  or made by print(walls: 3, infill: 8), material "PETG"
+  color "#c3cad1"
+  // why: the stated weight or density is the printed core, one layer of glass and epoxy, and 7.5% more for overlaps, carbon strip and joint glue
+  // rough: the stated density allows for the hollow inside
+  // why: cut from the body's own skin, so the nose stays smooth. Two M3 screws, and the battery lifts out to charge away from the plane
+  shape = import("center_front.step")
+  sketch side_plan on yz(88 mm) { outline = polygon([[645.3 mm, 89.3 mm], [657.0 mm, 89.3 mm], [799 mm, 42.3 mm], [810.7 mm, 42.3 mm], [810.7 mm, 140 mm], [645.3 mm, 140 mm]]) }
+  side_cut = cut(side_plan, outside: true)
+  sketch plan on xy { outline = rect(24.6 mm, 165.4 mm, center: [100.60 mm, 728 mm]) }
+  plan_cut = cut(plan, outside: true)
+  screw_1 = cut(along: [[100.6 mm, 651 mm, 120 mm], [100.6 mm, 651 mm, 80 mm]], d: 3.4 mm)
+  screw_2 = cut(along: [[100.6 mm, 805 mm, 90 mm], [100.6 mm, 805 mm, 35 mm]], d: 3.4 mm)
+  // The outside power plug sits here
+  sketch plug_plan on xy(130 mm) { plug = rect(8.6 mm, 16.6 mm, center: [100.6 mm, 680 mm]) }
+  plug_hole = cut(plug_plan, depth: 80 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

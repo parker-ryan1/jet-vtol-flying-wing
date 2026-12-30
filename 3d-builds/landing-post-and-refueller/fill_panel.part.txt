@@ -1,0 +1,18 @@
+partdown 3
+part "Meter panel" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 3200 g
+  designation "Two oval-gear meters with preset shutoff, two 1 L/min restrictors, one 25 kPa relief valve back to the tank"
+  color "#2f5d8a"
+  // why: one meter for each tank of the plane. It stops by itself at the set amount, and the relief valve opens before a tank could swell
+  // rough: overall size only
+  sketch case_plan on xy(-1130 mm) { case = rect(180 mm, 250 mm, center: [230 mm, 1175 mm], corner: 8 mm) }
+  case = extrude(case_plan, 60 mm)
+  sketch dial_plan on xy(-1138 mm) { dials = repeat(circle(d: 78 mm), at: [[187 mm, 1200 mm], [273 mm, 1200 mm]]) }
+  dials = extrude(dial_plan, 8.5 mm)
+  frame foot_at = place(origin: [160.0 mm, 801 mm, -1107.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch foot_plan on foot_at { outline = rect(20 mm, 25 mm) }
+  foot = extrude(foot_plan, 251 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

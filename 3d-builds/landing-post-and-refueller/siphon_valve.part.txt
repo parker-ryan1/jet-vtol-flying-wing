@@ -1,0 +1,11 @@
+partdown 3
+part "Anti-siphon valve" {
+  material "FKM and nylon" (density: 0.0016 g/mm3, modulus: 1000 MPa, yield: 30 MPa)
+  bought
+  designation "FKM duckbill check valve, about 8 mm, opens inward below 1 kPa"
+  color "#1f2226"
+  // why: lets air in at the highest point of the vent line, so fuel can't siphon on out of the tank after an overfill. It lets nothing out
+  // rough: overall size only
+  body = tube(along: [[178 mm, 534 mm, 68.2 mm], [178 mm, 534 mm, 77.4 mm]], d: 8 mm, wall: 2.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

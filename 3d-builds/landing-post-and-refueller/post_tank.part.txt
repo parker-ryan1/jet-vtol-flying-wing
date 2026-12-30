@@ -1,0 +1,28 @@
+partdown 3
+part "Post fuel tank" {
+  material "304 stainless"
+  made by laser then bend then weld
+  color "#b3261e"
+  // why: only 6.5 litres, filled to 5, which is one full refuel and a little over. Welded, so it can not melt or split like a plastic can
+  // why: the filler is 1.35 m up at the back, where you can reach it from the ground
+  frame body_at = place(origin: [0.0 mm, 1040 mm, -1215.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch body_plan on body_at { outline = rect(170 mm, 150 mm, corner: 12 mm) }
+  body = extrude(body_plan, 260 mm)
+  hollow = shell(wall: 1.5 mm)
+  // why: the filler leans out of the back, clear of the roof, so a can or a funnel fits. A drip falls into the tray
+  neck = tube(along: [[45 mm, 1249 mm, -1284 mm], [45 mm, 1345 mm, -1380 mm]], d: 44 mm)
+  neck_way = cut(along: [[45 mm, 1243 mm, -1278 mm], [45 mm, 1360 mm, -1395 mm]], d: 41 mm)
+  cap = tube(along: [[45 mm, 1345 mm, -1380 mm], [45 mm, 1356 mm, -1391 mm]], d: 54 mm)
+  // why: a foot along each side, welded on, takes two M6 bolts
+  sketch foot_side on xy(-1280 mm) { foot = polygon([[84.5 mm, 1040 mm], [112 mm, 1040 mm], [112 mm, 1043 mm], [88 mm, 1043 mm], [88 mm, 1080 mm], [84.5 mm, 1080 mm]]) }
+  foot_right = extrude(foot_side, 130 mm)
+  foot_left = mirror(foot_right, across: yz)
+  frame foot_top = place(origin: [0, 1045 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch foot_plan on foot_top { holes = repeat(circle(d: 6.6 mm), at: [[-99 mm, 1180 mm], [-99 mm, 1250 mm], [99 mm, 1180 mm], [99 mm, 1250 mm]]) }
+  foot_holes = cut(foot_plan, depth: 10 mm)
+  outlet_1 = cut(along: [[-30 mm, 1030 mm, -1215 mm], [-30 mm, 1045 mm, -1215 mm]], d: 14 mm)
+  vent_hole = cut(along: [[-60 mm, 1290 mm, -1250 mm], [-60 mm, 1310 mm, -1250 mm]], d: 10 mm)
+  relief_hole = cut(along: [[0, 1290 mm, -1200 mm], [0, 1310 mm, -1200 mm]], d: 8 mm)
+  melt_valve = tube(along: [[-30 mm, 1010 mm, -1215 mm], [-30 mm, 1041 mm, -1215 mm]], d: 34 mm, wall: 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

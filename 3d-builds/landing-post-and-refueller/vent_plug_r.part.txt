@@ -1,0 +1,14 @@
+partdown 3
+part "Vent fitting plug right" {
+  material "PETG"
+  made by print(walls: 3, infill: 20)
+  color "#c3cad1"
+  shape = import("center_mid.step")
+  sketch round_plan on xy { round = circle(d: 17.6 mm, center: [178 mm, 534 mm]) }
+  round_cut = cut(round_plan, outside: true)
+  low = cut(below: xy(72.6 mm))
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the anti-siphon valve sits in here and breathes through the small hole
+  valve_room = cut(along: [[178 mm, 534 mm, 70 mm], [178 mm, 534 mm, 77.6 mm]], d: 8.3 mm)
+  air_hole = cut(along: [[178 mm, 534 mm, 76 mm], [178 mm, 534 mm, 95 mm]], d: 2.5 mm)
+}

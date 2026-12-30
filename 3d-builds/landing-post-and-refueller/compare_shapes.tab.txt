@@ -1,0 +1,174 @@
+{
+ "title": "Compare shapes",
+ "about": "Today's plane against the new fins, wings and tail. Simulated estimates, not flight tests",
+ "show": "model",
+ "format": "4.156",
+ "headline": "Rolls 22% faster",
+ "note": "Don't fly faster than {40 m/s as speed}. The speeds below only compare shapes.",
+ "look": [
+  0.5,
+  -0.45,
+  0.8
+ ],
+ "hide": [
+  "station"
+ ],
+ "rows": [
+  {
+   "name": "Drag-only speed",
+   "parts": [
+    "plane.tail_fairing_r",
+    "plane.tail_fairing_l"
+   ],
+   "color": "orange",
+   "value": "{126.0 m/s as speed} → {127.6 m/s as speed}",
+   "note": "Not a safe speed: the plane's limit is {40 m/s as speed}. The new tail lets the air close behind the plane. The change could be from 0 to +3%, as it depends on how the jet pulls on that air."
+  },
+  {
+   "name": "Turn rate",
+   "parts": [
+    "plane.wing_right.p01",
+    "plane.wing_right.p02",
+    "plane.wing_right.p03",
+    "plane.wing_right.p04",
+    "plane.wing_right.p05",
+    "plane.wing_right.p07",
+    "plane.wing_right.p08",
+    "plane.wing_right.p10",
+    "plane.wing_right.p12",
+    "plane.wing_left.p01",
+    "plane.wing_left.p02",
+    "plane.wing_left.p03",
+    "plane.wing_left.p04",
+    "plane.wing_left.p05",
+    "plane.wing_left.p07",
+    "plane.wing_left.p08",
+    "plane.wing_left.p10",
+    "plane.wing_left.p12"
+   ],
+   "color": "green",
+   "value": "{62.4 deg/s as spin (deg/s)} → {63.2 deg/s as spin (deg/s)}",
+   "note": "In a steady 4 g turn, with full tanks. The wing is about 5% wider."
+  },
+  {
+   "name": "Roll rate",
+   "parts": [
+    "plane.wing_right.p06",
+    "plane.wing_right.p09",
+    "plane.wing_right.p11",
+    "plane.wing_left.p06",
+    "plane.wing_left.p09",
+    "plane.wing_left.p11"
+   ],
+   "color": "blue",
+   "value": "{173 deg/s as spin (deg/s)} → {211 deg/s as spin (deg/s)}",
+   "note": "At 45 m/s. Upright fins help the elevons roll the plane."
+  },
+  {
+   "name": "Sideways slip",
+   "value": "runs away → settles",
+   "note": "Today's plane has no fins, so a slip grows by itself. The new fins turn it back into the wind."
+  },
+  {
+   "name": "Lift for each unit of drag",
+   "value": "{4.8:1} → {5.0:1}"
+  },
+  {
+   "name": "Slowest flight",
+   "value": "{17.4 m/s as speed} → {17.2 m/s as speed}"
+  },
+  {
+   "name": "Weight with full tanks",
+   "value": "{20.37 kg as mass} → {21.1 kg as mass}",
+   "note": "With at most 3.5 L of fuel. Above 20 °C, carry less. The limits are in Build it."
+  },
+  {
+   "name": "Fastest shape found",
+   "value": "+2.9%, but turns 1% slower",
+   "note": "A narrower wing. We didn't pick it, as it rolls only 6% faster."
+  },
+  {
+   "name": "Tightest turner found",
+   "value": "+7%, but 2% slower",
+   "note": "A wing 25% wider."
+  },
+  {
+   "name": "Slimmer body",
+   "value": "doesn't fit",
+   "note": "A body 10% slimmer could add about 2% speed, but the engine, tanks and fans fill it."
+  }
+ ],
+ "charts": [
+  {
+   "name": "Side stability by fin height",
+   "shownAs": "ratio",
+   "x": "fin",
+   "xShownAs": "length",
+   "range": [
+    "165 mm",
+    "385 mm"
+   ],
+   "label": "Fin height",
+   "lines": [
+    {
+     "name": "With fins",
+     "y": "steady_by_fin(fin)"
+    },
+    {
+     "name": "Least we accept",
+     "y": "0.02",
+     "dashed": true
+    },
+    {
+     "name": "Today",
+     "y": "-0.0115",
+     "dashed": true
+    }
+   ]
+  },
+  {
+   "name": "Top speed by fin height",
+   "shownAs": "speed",
+   "x": "fin",
+   "xShownAs": "length",
+   "range": [
+    "165 mm",
+    "385 mm"
+   ],
+   "label": "Fin height",
+   "lines": [
+    {
+     "name": "With fins",
+     "y": "speed_by_fin(fin)"
+    },
+    {
+     "name": "Today",
+     "y": "126.0 m/s",
+     "dashed": true
+    }
+   ]
+  },
+  {
+   "name": "Best speed at each turn rate",
+   "shownAs": "speed",
+   "x": "turning",
+   "xShownAs": "spin (deg/s)",
+   "range": [
+    "59.9 deg/s",
+    "64.8 deg/s"
+   ],
+   "label": "Turn rate",
+   "lines": [
+    {
+     "name": "Best shape",
+     "y": "best_speed(turning)"
+    },
+    {
+     "name": "Today",
+     "y": "126.0 m/s",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

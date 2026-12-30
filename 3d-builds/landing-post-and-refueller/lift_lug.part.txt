@@ -1,0 +1,12 @@
+partdown 3
+part "Lifting lug" {
+  material "Alloy steel 8.8" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 640 MPa)
+  made by mill then drill
+  color "#e8c547"
+  // why: sits flat on the metal bar, held by two screws, so a pull along the plane can't bend a thin neck. It goes on only for hoisting, so it is drawn in the open, on the ground beside the post
+  sketch foot_plan on xy(98 mm) { foot = slot(from: [0, 470 mm], to: [0, 512 mm], width: 12.6 mm) - circle(d: 5.4 mm, center: [0, 470 mm]) - circle(d: 5.4 mm, center: [0, 512 mm]) }
+  foot = extrude(foot_plan, 5 mm)
+  sketch fin_side on yz(-4 mm) { fin = polygon([[475.5 mm, 103 mm], [506.5 mm, 103 mm], [503 mm, 126 mm], [496 mm, 133 mm], [486 mm, 133 mm], [479 mm, 126 mm]]) - circle(d: 9 mm, center: [491 mm, 123 mm]) }
+  fin = extrude(fin_side, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

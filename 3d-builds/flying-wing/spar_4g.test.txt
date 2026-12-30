@@ -1,0 +1,52 @@
+{
+ "title": "Pull-up at 4 g",
+ "format": "3.156",
+ "target": 1.5,
+ "body": "spar_r",
+ "inputs": [
+  "spar.length",
+  "spar.sleeve",
+  "spar_frame.xmax"
+ ],
+ "partMaterial": "Carbon fibre",
+ "madeFor": {
+  "loads": "source=d10u7q6q28530393;axis=y;parts=05ddk,1,0 0e5qy,1,0 0ox9h,2,0 19wbm,1,0 1j768,1,0 1k9y3,1,1 1pv51,2,0 249og,1,0 29g3b,1,0 2ex46,1,0 3bm74,2,0 3r5tn,1,0 3srdi,1,0 4se0q,1,0 4vyfw,2,0 58uz6,2,1 6n80j,1,0 6vlh4,1,0 7578l,1,0 787uy,1,0 78qkb,1,0 7emi6,1,0 7rxul,1,0 81vbv,1,0 82h70,2,0 8d0e7,1,0 8prdd,1,1 8trvt,1,1 agi5c,1,0 akqji,2,0 b0gvb,1,0 byr8u,1,0 c1ogq,1,0 cdwlw,1,0 ceulf,1,0 czdxp,1,0 dao1p,2,0 f4xs9,1,0 favhf,2,1 fd3m7,1,0 fmins,2,0 fmwyd,2,1 gciy1,1,0 gye6m,1,0 gz1pb,2,0 hkofn,1,0 htvj4,1,0 hv4l3,2,1 i51z7,1,0 i7r7o,1,0 iow3f,1,0 iv1p3,2,0 j0loz,2,0 jff6g,1,0 jociw,1,0 ky0ay,1,0 l64zo,1,0 lfbi6,1,1 ms2jt,2,1 n4c00,1,0 njg1h,1,0 obs9t,1,1 oxrg4,1,0 oxzdc,1,0 puum4,2,0 q0n7t,1,0 qgcrc,1,0 qxvay,1,0 r5yf5,1,1 rnq99,1,0 s0osz,1,0 tci8a,1,0 tflb6,1,0 tpnm9,1,0 tr0js,1,0 u1ivv,1,0 uq8pf,2,1 us9jj,1,0 vebaq,1,0 vhbyr,1,0 vit34,1,0 vm1pf,1,0 vo0nm,1,0 vqxrv,2,0 wzfwc,1,0 xervp,1,0 z97rw,1,0 zb3qk,1,0 zm4dk,1,0 ztqcu,2,0;1k9y3:contact=90.3,779.3,90.3,200 94,268.7,94,122 -12.3,12.5,-12.3,12.5;58uz6:contact=90.3,779.3,430,625 94,268.7,230,268.7 -12.3,12.5,-12.3,12.5;8prdd:contact=90.3,779.3,90.3,200 94,268.7,264,268.7 -12.3,12.5,-12.3,12.5;8trvt:contact=90.3,779.3,236,244 94,268.7,94,204 -12.3,12.5,-12.3,-12.3;favhf:contact=90.3,779.3,625,779.3 94,268.7,94,140 -12.3,12.5,-12.3,12.5;fmwyd:contact=90.3,779.3,625,779.3 94,268.7,140,268.7 -12.3,12.5,-12.3,12.5;hv4l3:contact=90.3,779.3,200,430 94,268.7,94,230 -12.3,12.5,-12.3,12.5;lfbi6:contact=90.3,779.3,90.3,178.8 94,268.7,221.4,268.7 -12.3,12.5,-12.3,12.5;ms2jt:contact=90.3,779.3,430,625 94,268.7,94,230 -12.3,12.5,-12.3,12.5;obs9t:contact=90.3,779.3,90.3,200 94,268.7,122,264 -12.3,12.5,-12.3,12.5;r5yf5:contact=90.3,779.3,236,244 94,268.7,94,204 -12.3,12.5,12.5,12.5;uq8pf:contact=90.3,779.3,200,430 94,268.7,230,268.7 -12.3,12.5,-12.3,12.5;lfbi6:material=6061-T6;obs9t:material=LW-PLA-HT;spar.length=700;spar.sleeve=230;spar_frame.xmax=178.7601;lfbi6:layout=62800,0,0,248.9,0,689,174.7,24.8;favhf:layout=124000,735,0,-0.9,1.3,689,174.7,24.8;zm4dk:layout=0,0,0,0,0,689,174.7,24.8;#=ppg21q",
+  "touches": "0=1;0:lfbi6=1;0:obs9t=0.99;1=1;1:favhf=1",
+  "strength": "formed=Bought;settings=1o5yncp;layers=;figures=2264035143;yield=500",
+  "answer": "source=d10u7q6q28530393;axis=y;solid=4271133120;strength=2805222540;up=[0,1,0];asked=1461419625;seconds=8",
+  "edges": "nsw795=x 90.31~178.7 90.31~779.33 near max0:95.69 min1:773.96|tube_wall flat [-0.98,0.21,0] from [90.31,244.34,-12.5] to [95.69,268.75,12.5] 0t7z-lpm3-38-@amda|tube_wall flat [0.98,-0.21,0] from [773.96,93.91,-12.5] to [779.33,118.33,12.5] 0t7z-lpm3-18-@7x6z"
+ },
+ "partBox": [
+  [90.31,93.91,-12.5],
+  [779.33,268.75,12.5]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "allowances": [
+  {
+   "name": "rolled-tube flaws",
+   "strength": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Socket",
+   "faces": [
+    "tube_wall convex [0.98,-0.21,0] from [90.31,93.91,-12.5] to [779.33,268.75,12.5] 0t7z-lpm3-46-@h8qb"
+   ],
+   "between": {
+    "x": [90.31,178.7]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wing lift",
+   "faces": [
+    "tube_wall flat [0.98,-0.21,0] from [773.96,93.91,-12.5] to [779.33,118.33,12.5] 0t7z-lpm3-18-@7x6z"
+   ],
+   "newtons": [0,0,289],
+   "supports": false
+  }
+ ]
+}

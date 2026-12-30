@@ -1,0 +1,8 @@
+partdown 3
+part "Slot strip, top" {
+  material "Ceramic fibre, foil faced" (density: 0.00014 g/mm3)
+  made by cut
+  color "#e6e2d6"
+  shape = import("hot_slot_strip_top.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

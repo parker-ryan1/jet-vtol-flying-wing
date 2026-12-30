@@ -1,0 +1,17 @@
+partdown 3
+part "Elevon servo" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "KST X15-1208 servo, 13.5 kg cm at 8.4 V"
+  mass 40 g
+  color "#33383d"
+  // rough: overall size only, 23.5 x 15 x 32.5 mm with 35.5 mm over its ears, lying in its pocket
+  sketch case_plan on xy(-11.4 mm) { outline = rect(32 mm, 23.5 mm, center: [661.4 mm, 42.75 mm], corner: 1 mm) }
+  case = extrude(case_plan, 15 mm)
+  sketch ear_plan on xy(-11.4 mm) { ears = rect(2 mm, 35.5 mm, center: [652 mm, 42.75 mm]) }
+  ears = extrude(ear_plan, 15 mm)
+  sketch shaft_plan on yz(642.4 mm) { outline = circle(d: 6 mm, center: [46.7 mm, -4 mm]) }
+  shaft = extrude(shaft_plan, 3.2 mm)
+  frame shaft_end = place(origin: [642.4 mm, 46.7 mm, -4 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Elevon servo arm" {
+  material "6061-T6"
+  made by saw then drill
+  color "#b9bfc6"
+  sketch arm_plan on yz(640.3 mm) { outline = slot(from: [46.7 mm, -4 mm], to: [46.7 mm, -20 mm], width: 8 mm, end_width: 5 mm) }
+  arm = extrude(arm_plan, 2 mm)
+  frame hub = place(origin: [642.4 mm, 46.7 mm, -4 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000])
+  frame tip = place(origin: [638.9000 mm, 46.7000 mm, -20.0000 mm], z: [-0.008943, 0.996885, 0.078364], x: [-0.999960, -0.008971, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

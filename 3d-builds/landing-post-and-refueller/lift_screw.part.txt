@@ -1,0 +1,11 @@
+partdown 3
+part "Cover screw M5" {
+  material "Nylon" (density: 0.00115 g/mm3, modulus: 2500 MPa, yield: 50 MPa)
+  bought
+  designation "M5 x 20 nylon cap screw"
+  color "#e8e8e8"
+  // rough: thread not drawn
+  shank = tube(along: [[0, 470 mm, 88 mm], [0, 470 mm, 107 mm]], d: 4.2 mm)
+  head = tube(along: [[0, 470 mm, 107 mm], [0, 470 mm, 109 mm]], d: 8.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

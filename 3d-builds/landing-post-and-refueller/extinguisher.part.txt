@@ -1,0 +1,16 @@
+partdown 3
+part "Foam extinguisher, 6 L" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 9500 g
+  designation "Foam extinguisher, 6 L"
+  color "#c62828"
+  // rough: stands well behind the post, so you never pass the jet or the fuel to reach it
+  frame low = place(origin: [900 mm, 0 mm, -5000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch bottle_plan on low { bottle = circle(d: 150 mm) }
+  bottle = extrude(bottle_plan, 560 mm)
+  sketch neck_plan on low { neck = circle(d: 50 mm) }
+  neck = extrude(neck_plan, 640 mm)
+  horn = tube(along: [[900 mm, 600 mm, -5000 mm], [990 mm, 600 mm, -5000 mm], [990 mm, 330 mm, -5000 mm]], d: 36 mm, bend: 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

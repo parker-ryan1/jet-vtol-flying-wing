@@ -1,0 +1,10 @@
+partdown 3
+part "Fin rod" {
+  material "Carbon fibre" (density: 0.00155 g/mm3, modulus: 70000 MPa, yield: 500 MPa)
+  bought
+  designation "5 mm carbon rod, cut to 56 mm"
+  color "#1d2024"
+  // why: it joins the upright half of the fin to the wing end
+  rod = tube(along: [[1075.7 mm, -100 mm, 88.489 mm], [1087.3 mm, -100 mm, 143.511 mm]], d: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

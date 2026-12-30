@@ -1,0 +1,10 @@
+partdown 3
+part "Elevon servo cover" {
+  material "PETG"
+  made by print(walls: 3, infill: 20)
+  color "#eef0f1"
+  // why: cut from the wing's own skin, so the wing stays smooth under the bigger servo
+  // Ready-cut from the one smooth outer skin, so the joints show no step or bend
+  shape = import("servo_cover_shape.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

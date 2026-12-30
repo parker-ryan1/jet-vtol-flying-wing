@@ -1,0 +1,41 @@
+partdown 3
+part "Rolling platform with rails" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 48000 g
+  designation "Podium step on locking wheels, 1.0 m deck with guard rails and gate, to EN 131-7"
+  color "#e0b23a"
+  // why: for reaching the battery hatches, 2.6 m up, with the engine cold. It parks here, on a switch: the engine can not start while it is anywhere else
+  // rough: overall size only
+  frame deck_at = place(origin: [-1150.0 mm, 980 mm, -3950.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch deck_plan on deck_at { outline = rect(700 mm, 700 mm) }
+  deck = extrude(deck_plan, 30 mm)
+  post_1 = tube(along: [[-1484 mm, 60 mm, -4284 mm], [-1484 mm, 2010 mm, -4284 mm]], d: 32 mm)
+  post_2 = tube(along: [[-816 mm, 60 mm, -4284 mm], [-816 mm, 2010 mm, -4284 mm]], d: 32 mm)
+  post_3 = tube(along: [[-1484 mm, 60 mm, -3616 mm], [-1484 mm, 2010 mm, -3616 mm]], d: 32 mm)
+  post_4 = tube(along: [[-816 mm, 60 mm, -3616 mm], [-816 mm, 2010 mm, -3616 mm]], d: 32 mm)
+  rail_1 = tube(along: [[-1484 mm, 1500 mm, -4284 mm], [-816 mm, 1500 mm, -4284 mm]], d: 28 mm)
+  rail_2 = tube(along: [[-1484 mm, 2000 mm, -4284 mm], [-816 mm, 2000 mm, -4284 mm]], d: 28 mm)
+  rail_3 = tube(along: [[-1484 mm, 1500 mm, -4284 mm], [-1484 mm, 1500 mm, -3616 mm]], d: 28 mm)
+  rail_4 = tube(along: [[-1484 mm, 2000 mm, -4284 mm], [-1484 mm, 2000 mm, -3616 mm]], d: 28 mm)
+  rail_5 = tube(along: [[-816 mm, 1500 mm, -4284 mm], [-816 mm, 1500 mm, -3616 mm]], d: 28 mm)
+  rail_6 = tube(along: [[-816 mm, 2000 mm, -4284 mm], [-816 mm, 2000 mm, -3616 mm]], d: 28 mm)
+  rail_7 = tube(along: [[-1484 mm, 200 mm, -4284 mm], [-816 mm, 200 mm, -4284 mm]], d: 28 mm)
+  rail_8 = tube(along: [[-1484 mm, 200 mm, -3616 mm], [-816 mm, 200 mm, -3616 mm]], d: 28 mm)
+  side_1 = tube(along: [[-1484 mm, 995 mm, -3616 mm], [-1484 mm, 60 mm, -3000 mm]], d: 32 mm)
+  side_2 = tube(along: [[-816 mm, 995 mm, -3616 mm], [-816 mm, 60 mm, -3000 mm]], d: 32 mm)
+  frame step_1_at = place(origin: [-1150.0 mm, 225 mm, -3125.045 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch step_1_plan on step_1_at { outline = rect(668 mm, 140.0 mm) }
+  step_1 = extrude(step_1_plan, 25 mm)
+  frame step_2_at = place(origin: [-1150.0 mm, 475 mm, -3289.795 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch step_2_plan on step_2_at { outline = rect(668 mm, 140.0 mm) }
+  step_2 = extrude(step_2_plan, 25 mm)
+  frame step_3_at = place(origin: [-1150.0 mm, 725 mm, -3454.545 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch step_3_plan on step_3_at { outline = rect(668 mm, 140.0 mm) }
+  step_3 = extrude(step_3_plan, 25 mm)
+  wheel_1 = tube(along: [[-1498 mm, 60 mm, -4284 mm], [-1470 mm, 60 mm, -4284 mm]], d: 120 mm)
+  wheel_2 = tube(along: [[-830 mm, 60 mm, -4284 mm], [-802 mm, 60 mm, -4284 mm]], d: 120 mm)
+  wheel_3 = tube(along: [[-1498 mm, 60 mm, -3000 mm], [-1470 mm, 60 mm, -3000 mm]], d: 120 mm)
+  wheel_4 = tube(along: [[-830 mm, 60 mm, -3000 mm], [-802 mm, 60 mm, -3000 mm]], d: 120 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

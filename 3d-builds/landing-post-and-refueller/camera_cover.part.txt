@@ -1,0 +1,16 @@
+partdown 3
+part "Camera cover" {
+  material "PETG"
+  made by print(walls: 3, infill: 15)
+  color "#c3cad1"
+  shape = import("c3l.step")
+  sketch side_plan on yz(-86.5 mm) { outline = polygon([[690.5 mm, -78.3 mm], [753.7 mm, -78.3 mm], [753.7 mm, -130 mm], [690.5 mm, -130 mm]]) }
+  side_cut = cut(side_plan, outside: true)
+  sketch plan on xy { outline = rect(37.9 mm, 63 mm, center: [-67.25 mm, 722 mm]) }
+  plan_cut = cut(plan, outside: true)
+  screw = cut(along: [[-67 mm, 748.5 mm, -60 mm], [-67 mm, 748.5 mm, -110 mm]], d: 3.4 mm)
+  // why: a clear window goes in here, set flush
+  sketch window_plan on xy { window = circle(d: 16 mm, center: [-67 mm, 717 mm]) }
+  window = cut(window_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

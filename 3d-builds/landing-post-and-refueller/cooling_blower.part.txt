@@ -1,0 +1,19 @@
+partdown 3
+part "Cooling blower" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 9000 g
+  designation "24 V brushless centrifugal blower, 100 g/s at 2.5 kPa, IP54, with a stainless Y duct"
+  color "#2f5d8a"
+  // why: always in place and started from the control box, so nobody has to climb to a hot engine
+  // rough: overall size only
+  sketch plate_plan on xy(-963 mm) { plate = rect(116 mm, 330 mm, center: [0, 2900 mm]) }
+  plate = extrude(plate_plan, 8 mm)
+  spacer = extrude(plate_plan, 16 mm, down: true)
+  drum = tube(along: [[-70 mm, 2880 mm, -1110 mm], [70 mm, 2880 mm, -1110 mm]], d: 280 mm)
+  motor = tube(along: [[-150 mm, 2880 mm, -1110 mm], [-70 mm, 2880 mm, -1110 mm]], d: 120 mm)
+  frame neck_at = place(origin: [0.0 mm, 3000 mm, -1057.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch neck_plan on neck_at { outline = rect(120 mm, 145 mm, corner: 8 mm) }
+  neck = extrude(neck_plan, 85 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

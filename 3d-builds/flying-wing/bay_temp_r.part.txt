@@ -1,0 +1,10 @@
+partdown 2
+part "Engine bay thermocouple right" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Type K probe + Adafruit MCP9600 board"
+  mass 10 g
+  color "#c9a227"
+  shape = import("ref_bay_temp_r.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

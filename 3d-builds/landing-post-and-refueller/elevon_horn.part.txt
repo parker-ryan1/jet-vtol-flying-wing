@@ -1,0 +1,14 @@
+partdown 3
+part "Elevon horn" {
+  material "6061-T6"
+  made by waterjet
+  color "#b9bfc6"
+  // why: metal, and 30 mm deep, so the bigger servo turns the elevon with twice the old leverage
+  sketch side on xy(-1.25 mm) {
+    blade = polygon([[-16 mm, 1 mm], [-16 mm, -13 mm], [-5 mm, -34 mm], [4 mm, -34 mm], [4 mm, -27 mm], [-1.5 mm, -14 mm], [-1.5 mm, 1 mm]])
+    rod_hole = circle(d: 2.2 mm, center: [0, -30.0 mm])
+    outline = blade - rod_hole
+  }
+  plate = extrude(side, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

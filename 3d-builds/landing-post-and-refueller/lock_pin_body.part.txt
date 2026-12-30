@@ -1,0 +1,15 @@
+partdown 3
+part "Locking pin unit" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 260 g
+  designation "24 V spring-return pull solenoid, 25 N at 12 mm, on a flange, with a pin-position switch"
+  color "#2f5d8a"
+  // why: a spring pushes the pin in and power pulls it out. If the power or a wire fails, it stays locked
+  // rough: overall size only
+  sketch flange_plan on xy { flange = rect(22 mm, 56 mm, corner: 3 mm) - repeat(circle(d: 5.3 mm), at: [[0, -21 mm], [0, 21 mm]]) - circle(d: 9 mm) }
+  flange = extrude(flange_plan, 5 mm)
+  sketch case_plan on xy(5 mm) { case = circle(d: 20 mm) - circle(d: 9 mm) }
+  case = extrude(case_plan, 48 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Probe lift" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 1600 g
+  designation "Sealed linear actuator, 150 mm stroke, 80 N push limit, explosion-protected"
+  color "#2f5d8a"
+  // rough: sealed linear actuator, on a bracket from the back of the track
+  sketch case_side on yz(-28 mm) { case = polygon([[2070.5 mm, -384.7 mm], [2039.9 mm, -359 mm], [1924.2 mm, -496.9 mm], [1954.8 mm, -522.6 mm]]) }
+  lift_case = extrude(case_side, 56 mm)
+  sketch bracket_side on yz(-10 mm) { bracket = polygon([[1910 mm, -234 mm], [1950 mm, -234 mm], [1985 mm, -430 mm], [1960 mm, -450 mm]]) }
+  bracket = extrude(bracket_side, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

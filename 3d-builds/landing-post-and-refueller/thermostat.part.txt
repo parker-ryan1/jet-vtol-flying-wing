@@ -1,0 +1,12 @@
+partdown 3
+part "Heat alarm switch" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 3 g
+  designation "KSD9700 thermal switch, 55 C, normally closed, 20 x 7.5 x 3.6 mm"
+  color "#d23b2f"
+  // why: opens at 55 C and sounds the alarm by itself, with no computer. A cut wire sounds it too. It touches the white body, which stays below that while both fans run
+  sketch body_plan on xy(-1.7 mm) { body = rect(7.5 mm, 20 mm) }
+  body = extrude(body_plan, 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

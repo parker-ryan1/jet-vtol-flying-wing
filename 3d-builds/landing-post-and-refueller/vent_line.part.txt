@@ -1,0 +1,10 @@
+partdown 3
+part "Tank vent and overflow line" {
+  material "PTFE" (density: 0.0022 g/mm3, modulus: 500 MPa, yield: 20 MPa)
+  bought
+  designation "PTFE tube, 6 mm outside, 4 mm inside"
+  color "#e8e8e8"
+  // why: starts at the front upper corner of the tank, the highest point both level and nose-up, and lets go under the wing, 0.76 m to the side of the nozzle. A tee at the top carries the anti-siphon valve
+  line = tube(along: [[178 mm, 534 mm, 58.2 mm], [178 mm, 534 mm, 68 mm], [240 mm, 520 mm, 40 mm], [330 mm, 470 mm, 8 mm], [760 mm, 165 mm, -5 mm], [760 mm, 165 mm, -38 mm]], d: 6 mm, wall: 1 mm, bend: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

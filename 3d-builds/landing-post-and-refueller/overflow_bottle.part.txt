@@ -1,0 +1,18 @@
+partdown 3
+part "Overflow bottle" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 500 g
+  designation "1 L clear polyamide bottle with a liquid switch and a vented lid with flame arrester"
+  color "#dfe7ee"
+  // why: anything that runs out of the wing vents ends here. The first drops trip the switch, which stops the pump
+  // rough: overall size only
+  frame low = place(origin: [-290 mm, 1000 mm, -1150 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch body_plan on low { body = circle(d: 90 mm) }
+  body = extrude(body_plan, 190 mm)
+  frame stand_at = place(origin: [-307.5 mm, 801 mm, -1150.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch stand_plan on stand_at { outline = rect(45 mm, 40 mm) }
+  stand = extrude(stand_plan, 199.5 mm)
+  drop = tube(along: [[-290 mm, 1189 mm, -1150 mm], [-290 mm, 1735 mm, -1150 mm], [-20 mm, 1775 mm, -985 mm], [-20 mm, 1800 mm, -985 mm]], d: 10 mm, bend: 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

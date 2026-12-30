@@ -1,0 +1,11 @@
+partdown 3
+part "Elevon push-rod" {
+  material "304 stainless"
+  made by saw
+  color "#c9ccd0"
+  // why: 2.5 mm, so it can't buckle under the stronger servo
+  rod = tube(along: [[639.5133 mm, -21.6674 mm, -25.3743 mm], [638.9000 mm, 46.7000 mm, -20.0000 mm]], d: 2.5 mm)
+  frame horn_end = place(origin: [639.5133 mm, -21.6674 mm, -25.3743 mm], z: [-0.008943, 0.996885, 0.078364], x: [-0.999960, -0.008971, 0.000000])
+  frame arm_end = place(origin: [638.9000 mm, 46.7000 mm, -20.0000 mm], z: [-0.008943, 0.996885, 0.078364], x: [-0.999960, -0.008971, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

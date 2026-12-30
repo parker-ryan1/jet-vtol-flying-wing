@@ -1,0 +1,11 @@
+partdown 3
+part "Servo mounting block" {
+  material "PETG"
+  made by print(walls: 4, infill: 100)
+  color "#5c6670"
+  // why: one of a pair, glued into the pocket. The servo's ears screw to them
+  sketch plan on xy(-11 mm) { block = rect(16 mm, 5.6 mm, center: [661.2 mm, 28 mm]) }
+  block = extrude(plan, 14.5 mm)
+  screw = cut(along: [[653.2 mm, 28 mm, -4 mm], [663.2 mm, 28 mm, -4 mm]], d: 1.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

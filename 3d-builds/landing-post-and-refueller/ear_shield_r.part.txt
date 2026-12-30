@@ -1,0 +1,10 @@
+partdown 3
+part "Ear pocket lining right" {
+  material "Ceramic fibre, foil faced" (density: 0.00014 g/mm3)
+  made by cut
+  color "#e6e2d6"
+  shape = import("hot_ear_shield_r.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the gimbal push-rod sways as it moves, so its hole is wider than the rod
+  rod_room = cut(along: [[69.4 mm, 84 mm, 38.4 mm], [64.6 mm, 110 mm, 36.6 mm]], d: 9 mm)
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Antenna cover" {
+  material "PETG"
+  made by print(walls: 3, infill: 15)
+  color "#c3cad1"
+  shape = import("center_front.step")
+  sketch side_plan on yz(51.5 mm) { outline = polygon([[690.5 mm, -86.3 mm], [754.3 mm, -86.3 mm], [754.3 mm, -80.3 mm], [764.7 mm, -80.3 mm], [764.7 mm, -130 mm], [690.5 mm, -130 mm]]) }
+  side_cut = cut(side_plan, outside: true)
+  sketch plan on xy { outline = rect(28.7 mm, 74 mm, center: [66.15 mm, 727.6 mm]) }
+  plan_cut = cut(plan, outside: true)
+  screw = cut(along: [[66 mm, 759.5 mm, -70 mm], [66 mm, 759.5 mm, -110 mm]], d: 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

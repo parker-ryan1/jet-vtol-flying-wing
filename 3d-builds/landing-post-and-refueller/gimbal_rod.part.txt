@@ -1,0 +1,10 @@
+partdown 3
+part "Gimbal push-rod" {
+  material "304 stainless"
+  made by saw
+  color "#c9ccd0"
+  rod = tube(along: [[68.2 mm, 72 mm, 38.6 mm], [63 mm, 146.5 mm, 35.1 mm]], d: 2 mm)
+  frame ear_end = place(origin: [68.2 mm, 72 mm, 38.6 mm], z: [-0.069553, 0.996479, -0.046814], x: [-0.997573, -0.069629, 0.000000])
+  frame arm_end = place(origin: [63 mm, 146.5 mm, 35.1 mm], z: [-0.069553, 0.996479, -0.046814], x: [-0.997573, -0.069629, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

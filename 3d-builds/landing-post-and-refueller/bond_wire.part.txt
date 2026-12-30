@@ -1,0 +1,9 @@
+partdown 3
+part "Grounding wire to the tank" {
+  material "Copper braid, sleeved" (density: 0.005 g/mm3, modulus: 20000 MPa, yield: 60 MPa)
+  bought
+  designation "4 mm2 tinned copper braid in clear sleeve, with M4 lugs"
+  color "#e8c547"
+  wire = tube(along: [[86 mm, 341 mm, -105.4 mm], [86 mm, 341 mm, -84 mm], [125 mm, 330 mm, -66 mm], [125 mm, 330 mm, -51.2 mm]], d: 3 mm, bend: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

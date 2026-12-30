@@ -1,0 +1,15 @@
+partdown 3
+part "Nozzle heat sensor" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 150 g
+  designation "24 V infrared temperature switch, stainless, 0-500 C, set to 60 C"
+  color "#2f5d8a"
+  // why: looks up at the nozzle from the post, so the probes and the pump stay locked until it is cool
+  // rough: overall size only
+  body = tube(along: [[0 mm, 1640 mm, -790 mm], [0 mm, 1661 mm, -700 mm]], d: 30 mm)
+  frame foot_at = place(origin: [0.0 mm, 1600 mm, -805.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch foot_plan on foot_at { outline = rect(40 mm, 60 mm) }
+  foot = extrude(foot_plan, 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

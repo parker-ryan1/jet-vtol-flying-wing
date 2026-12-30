@@ -1,0 +1,9 @@
+partdown 3
+part "Cooling duct" {
+  material "304 stainless"
+  made by bend then weld
+  color "#c3c8cd"
+  // why: one each side of the post. Points into the engine intake from behind and above, clear of the plane as it slides past
+  duct = tube(along: [[60 mm, 3045 mm, -1030 mm], [150 mm, 3045 mm, -1030 mm], [150 mm, 3010 mm, -420 mm], [121 mm, 2950 mm, -300 mm]], d: 75 mm, wall: 1.2 mm, bend: 45 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

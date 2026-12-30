@@ -1,0 +1,10 @@
+partdown 3
+part "Sensor plug" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 235 MPa)
+  bought
+  designation "Set screw plug, M14 x 1, ground flush"
+  color "#8b949c"
+  // why: shuts the way in to the sensor level with the beam
+  plug = tube(along: [[11 mm, 1980 mm, -230 mm], [11 mm, 1980 mm, -234 mm]], d: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

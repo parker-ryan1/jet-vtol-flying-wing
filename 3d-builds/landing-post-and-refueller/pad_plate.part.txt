@@ -1,0 +1,11 @@
+partdown 3
+part "Steel plate under the jet" {
+  material "304 stainless"
+  made by saw
+  color "#c3c8cd"
+  // why: takes the jet and any burning fuel from a failed start, which would crack bare concrete
+  // why: slopes 18 mm over its length, so spilled fuel runs into the gutter and never stands under the plane
+  sketch plate_side on yz(-600 mm) { plate = polygon([[-0.5 mm, -289 mm], [-18.5 mm, 915 mm], [-24.5 mm, 915 mm], [-6.5 mm, -289 mm]]) }
+  plate = extrude(plate_side, 1200 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

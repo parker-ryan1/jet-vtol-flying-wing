@@ -1,0 +1,13 @@
+partdown 3
+part "Tank fitting" {
+  material "6061-T6"
+  bought
+  designation "M10 x 1 hose fitting, 8 mm barb, aluminum, with bonded seal"
+  color "#c0392b"
+  // rough: overall size only
+  sketch thread_plan on xy(-1.5 mm) { thread = circle(d: 9 mm) - circle(d: 6 mm) }
+  thread = extrude(thread_plan, 5 mm)
+  sketch hex_plan on xy(2 mm) { hex = ngon(6, across: 13 mm) - circle(d: 6 mm) }
+  hex = extrude(hex_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

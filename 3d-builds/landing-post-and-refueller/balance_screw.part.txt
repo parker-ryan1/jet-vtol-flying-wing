@@ -1,0 +1,11 @@
+partdown 3
+part "Balance weight screw" {
+  material "304 stainless"
+  bought
+  designation "M2.5 x 16 countersunk screw, stainless"
+  color "#d5d9dd"
+  // rough: thread and cone not drawn
+  shank = tube(along: [[5 mm, 0, 0], [20.4 mm, 0, 0]], d: 2.05 mm)
+  head = tube(along: [[20.4 mm, 0, 0], [21.8 mm, 0, 0]], d: 4.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

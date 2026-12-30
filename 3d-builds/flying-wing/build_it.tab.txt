@@ -1,0 +1,1162 @@
+{
+ "title": "Build it",
+ "about": "What to buy, print, order and join, in order",
+ "show": "build",
+ "format": "3.156",
+ "buy": [
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "wing_01.part",
+    "wing_02.part",
+    "wing_03.part",
+    "wing_04.part",
+    "wing_05.part",
+    "wing_06.part",
+    "wing_07.part",
+    "wing_08.part",
+    "wing_09.part",
+    "wing_10.part",
+    "wing_11.part",
+    "wing_12.part",
+    "tail_end_l.part",
+    "tail_end_r.part",
+    "tail_front_l.part",
+    "tail_front_r.part",
+    "middle_rear_l.part",
+    "middle_rear_r.part",
+    "middle_front_l.part",
+    "middle_front_r.part",
+    "nose_l.part",
+    "nose_r.part",
+    "elevon_l.part",
+    "elevon_r.part",
+    "hatch_top.part",
+    "hatch_nose_low.part",
+    "hatch_valve.part"
+   ],
+   "note": "About {grams as mass} of plastic.\nThis is only the core. The glass skin gives the strength.",
+   "inputs": [
+    "material = LW-PLA-HT or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament for the small brackets",
+   "parts": [
+    "fan_mount_l.part",
+    "fan_mount_r.part",
+    "sensor_clamp.part"
+   ],
+   "note": "About {grams as mass}",
+   "inputs": [
+    "material = PETG or PA12"
+   ]
+  },
+  {
+   "name": "Glass cloth, about 163 g/m²",
+   "note": "About 5 m², one layer over the whole body and both wings, with spare"
+  },
+  {
+   "name": "High-temperature laminating epoxy (EL160 type)",
+   "note": "About 1.5 kg with hardener. Use it everywhere near the engine."
+  },
+  {
+   "name": "Carbon cloth strip, 50 mm wide",
+   "note": "About 5 m, along the spar and around the engine bay"
+  },
+  {
+   "name": "Ceramic fibre blanket, 6 mm",
+   "note": "About 0.6 m². Layer it to 10 mm around the tailpipe, and thin it to 3-4 mm at the nozzle ears.",
+   "parts": [
+    "blanket.part",
+    "pipe_wrap.part",
+    "tail_blanket.part",
+    "ear_shield_l.part",
+    "ear_shield_r.part",
+    "slot_strip_top.part",
+    "slot_strip_bottom.part",
+    "slot_strip_side.part"
+   ]
+  },
+  {
+   "name": "Stainless foil, 0.1 mm or thinner, bright",
+   "note": "About 1 m², to face the outside of every blanket"
+  },
+  {
+   "name": "Ceramic rope, 3 mm",
+   "note": "About 0.6 m, for the gap at the front of the blanket"
+  },
+  {
+   "name": "Fuel tube, 6 mm outside, 4 mm inside",
+   "note": "4 m. Keep the left and right runs the same length."
+  },
+  {
+   "name": "M6 vent tubes, 6 mm",
+   "count": 2,
+   "note": "One for each fuel tank"
+  },
+  {
+   "name": "M5 threaded rods with nuts and wide washers",
+   "count": 4,
+   "note": "To pull the nose onto the middle section"
+  },
+  {
+   "name": "M4 screws with locking nuts, stainless",
+   "note": "4 for the gimbal carrier, 8 for the longerons, and spares"
+  },
+  {
+   "name": "M5 screws, 2 short ones",
+   "note": "To hold the engine mount ring. They must stop before they touch the engine."
+  },
+  {
+   "name": "M2, M2.5 and M3 screw and insert set"
+  },
+  {
+   "name": "JCR-RC Mini 35A AM32 speed controller",
+   "count": 2,
+   "note": "It must be able to reverse the motor. Stock was low when we looked."
+  },
+  {
+   "name": "RadioMaster ER6 receiver",
+   "note": "The separate safety radio. It needs a matching ELRS transmitter."
+  },
+  {
+   "name": "Castle BEC 2.0 regulator",
+   "count": 2,
+   "note": "One for the servos, one for the safety radio and fuel valve"
+  },
+  {
+   "name": "Main radio transmitter and receiver"
+  },
+  {
+   "name": "Silicone wire, plugs and a fan timer switch",
+   "note": "Two timers, one for each fan, apart from the computer."
+  },
+  {
+   "name": "Steel or lead nose weight, about 220 g",
+   "note": "The true amount comes from the balance check."
+  },
+  {
+   "name": "CO2 fire extinguisher",
+   "count": 2
+  }
+ ],
+ "tools": [
+  "256 mm 3D printer",
+  "Sharp knife and scissors",
+  "Epoxy brushes and rollers",
+  "Metal hex keys, 1.5 to 5 mm",
+  "Small spanners",
+  "Soldering iron",
+  "Kitchen or luggage scale",
+  "Dust mask, gloves and glasses"
+ ],
+ "inputs": [
+  "600 mm <= spar.length <= 720 mm",
+  "180 mm <= spar.sleeve <= 300 mm"
+ ],
+ "before": [
+  {
+   "title": "Ask before you spend",
+   "note": "Ask JetCat about fuel suction and long nose-up running.\nAsk Festo if the valve seals suit kerosene.\nFind an experienced turbine pilot, and check the rules where you live."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "blanket.part",
+    "pipe_wrap.part",
+    "tail_blanket.part",
+    "ear_shield_l.part",
+    "ear_shield_r.part",
+    "slot_strip_top.part",
+    "slot_strip_bottom.part",
+    "slot_strip_side.part"
+   ],
+   "inputs": ["method = Cut"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the ceramic blankets",
+     "note": "Wear a dust mask, gloves and glasses.\nCut on a damp board with a sharp knife.\nGlue bright stainless foil to the outer face with high-temperature adhesive.",
+     "do": {
+      "tool": "utility_knife",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spar_frame.part",
+    "engine_mount.part",
+    "gimbal_ring.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have a machine shop mill these",
+     "note": "Send the STEP files.\nSome inside corners of the spar frame are too tight for a cutter, so ask what radius they need.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "machine",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tailpipe.part",
+    "gimbal_nozzle.part",
+    "intake.part"
+   ],
+   "inputs": ["method = Spin"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have a shop spin and weld these",
+     "note": "Measure your engine's outlet before the tailpipe is cut.\nUse 310 or 321 stainless near the exhaust.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "spin",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gimbal_carrier.part",
+    "heat_liner.part"
+   ],
+   "inputs": ["method = Form"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have a shop cut, form and weld these",
+     "note": "The carrier needs its four outside ribs, hoop and thick tabs, fully welded.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "form",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fuel_tank_l.part",
+    "fuel_tank_r.part",
+    "header_tank.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the fuel tanks welded",
+     "note": "Welded aluminium, pressure-tested by the shop.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "laser",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "weld",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "valve_bracket.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the valve bracket cut and bent",
+     "note": "From aluminium sheet.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "laser",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "bend",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leg_top_l.part",
+    "leg_top_r.part",
+    "leg_bottom_l.part",
+    "leg_bottom_r.part"
+   ],
+   "inputs": ["method = CNC router"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Have the legs cut",
+     "note": "From 8 mm foam-core carbon sheet with 1.4 mm skins. Thinner skins came out too weak in our test.\nCarbon dust is harmful, so leave this to a shop with extraction.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "cnc_router",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "longeron_top.part",
+    "longeron_bottom.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and mill the longerons",
+     "note": "From aluminium bar.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "mill",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gimbal_arm.part",
+    "elevon_arm.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and drill the servo arms",
+     "note": "Cut from aluminium sheet, or use metal arms that fit the servos at the same length.",
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "none",
+       "does": "drill",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gimbal_rod.part",
+    "elevon_rod.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the push-rods",
+     "note": "From 2 mm stainless rod. Fit a small ball end to each end.",
+     "do": {
+      "tool": "hacksaw",
+      "on": "ends"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue the middle body together",
+   "note": "Use epoxy on the flat faces.\nHold each joint with tape against a straight edge until it sets.",
+   "moves": [
+    {
+     "add": "middle_front_r",
+     "on": "middle_rear_r",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "middle_rear_l",
+     "on": "middle_rear_r",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "middle_front_l",
+     "on": "middle_front_r",
+     "from": "-x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue each wing together",
+   "note": "Work on a flat table.\nSlide the spar tube through the pieces first, without glue, to keep them in line.\nTake it out before the epoxy sets.",
+   "moves": [
+    {
+     "add": [
+      "wing_right.p01",
+      "wing_right.p02"
+     ],
+     "on": "wing_right.p12",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_right.p03",
+      "wing_right.p04"
+     ],
+     "on": "wing_right.p12",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_right.p10",
+      "wing_right.p05"
+     ],
+     "on": "wing_right.p04",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_right.p08",
+      "wing_right.p07"
+     ],
+     "on": "wing_right.p10",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_right.p06",
+      "wing_right.p09",
+      "wing_right.p11"
+     ],
+     "on": "wing_right.p08",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_left.p01",
+      "wing_left.p02"
+     ],
+     "on": "wing_left.p12",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_left.p03",
+      "wing_left.p04"
+     ],
+     "on": "wing_left.p12",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_left.p10",
+      "wing_left.p05"
+     ],
+     "on": "wing_left.p04",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_left.p08",
+      "wing_left.p07"
+     ],
+     "on": "wing_left.p10",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "wing_left.p06",
+      "wing_left.p09",
+      "wing_left.p11"
+     ],
+     "on": "wing_left.p08",
+     "from": "-x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Skin everything in glass and epoxy",
+   "note": "One layer of glass cloth over the middle, both wings, the four tail pieces, the nose, the elevons and the covers.\nAdd carbon strip along the spar and around the engine bay.\nNo carbon on the top cover: it blocks the GPS.\nWear gloves and work in fresh air. Cut the openings clear once it is hard.",
+   "show": [
+    "middle_rear_r",
+    "wing_right",
+    "wing_left"
+   ]
+  },
+  {
+   "title": "Bolt in the spar frame and longerons",
+   "note": "Slide the frame into the back of the middle section.\nBolt both longerons to it.",
+   "moves": [
+    {
+     "add": [
+      "longeron_top",
+      "longeron_bottom"
+     ],
+     "on": "spar_frame",
+     "from": "+y"
+    },
+    {
+     "add": "spar_frame",
+     "on": "middle_rear_r",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the heat liner and its blanket",
+   "note": "Wear a dust mask, gloves and glasses: the fibre is harmful to breathe.\nWrap the blanket around the liner, shiny foil outward.\nSlide both in from the back.",
+   "moves": [
+    {
+     "add": "blanket",
+     "on": "heat_liner",
+     "from": "-y"
+    },
+    {
+     "add": "heat_liner",
+     "on": "middle_rear_r",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Build the nozzle and gimbal on the bench",
+   "note": "Wrap the tailpipe.\nPin the ring in the carrier, then the nozzle in the ring.\nThe nozzle must swing freely 10° every way.",
+   "moves": [
+    {
+     "add": "pipe_wrap",
+     "on": "tailpipe",
+     "from": "+y"
+    },
+    {
+     "add": "gimbal_nozzle",
+     "on": "gimbal_ring",
+     "from": "-y"
+    },
+    {
+     "add": "gimbal_ring",
+     "on": "gimbal_carrier",
+     "from": "-y"
+    },
+    {
+     "add": "tailpipe",
+     "on": "gimbal_carrier",
+     "from": "+y"
+    },
+    {
+     "add": "tail_blanket",
+     "on": "gimbal_carrier",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the gimbal to the spar frame",
+   "note": "Four M4 screws, one through each carrier leg.\nUse locking nuts: this area shakes and gets hot.",
+   "moves": [
+    {
+     "add": "gimbal_carrier",
+     "on": "spar_frame",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the gimbal servos in the tail",
+   "note": "Put the ear blankets and servos into each tail half on the bench.\nSet the servos to their middle before you fit the arms.",
+   "moves": [
+    {
+     "add": "tail_end_r",
+     "on": "tail_front_r",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "ear_shield_r",
+     "on": "tail_end_r",
+     "from": "-x"
+    },
+    {
+     "add": "gimbal_servo_r",
+     "on": "tail_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "gimbal_arm_r",
+     "on": "gimbal_servo_r",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "tail_end_l",
+     "on": "tail_front_l",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "ear_shield_l",
+     "on": "tail_end_l",
+     "from": "+x"
+    },
+    {
+     "add": "gimbal_servo_l",
+     "on": "tail_front_l",
+     "from": "+z"
+    },
+    {
+     "add": "gimbal_arm_l",
+     "on": "gimbal_servo_l",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Close the tail around the nozzle",
+   "note": "Clip each push-rod to its nozzle ear.\nBring the two halves together and tape the seam with glass.\nYou cut that strip to service the gimbal.",
+   "moves": [
+    {
+     "add": "gimbal_rod_r",
+     "on": "gimbal_nozzle",
+     "from": "+x"
+    },
+    {
+     "add": "tail_front_r",
+     "on": "middle_rear_r",
+     "from": [
+      0.97664,
+      -0.21489,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "gimbal_rod_l",
+     "on": "gimbal_nozzle",
+     "from": "-x"
+    },
+    {
+     "add": "tail_front_l",
+     "on": "middle_rear_l",
+     "from": [
+      -0.97664,
+      -0.21489,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Slide in the engine",
+   "note": "Pinch the mount ring on the engine, clear of JetCat's own clamp mark.\nSlide both in from the front.\nFit one M5 screw from above and one from below. They must not touch the engine.",
+   "moves": [
+    {
+     "add": "engine_mount",
+     "on": "engine",
+     "from": "+y"
+    },
+    {
+     "add": "engine",
+     "on": "heat_liner",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Seal the front of the engine bay",
+   "note": "Fill the three liner slots with the blanket strips.\nPack ceramic rope into the 1 mm gap at the front.\nFit the thin disk, then a temperature probe on each side.",
+   "moves": [
+    {
+     "add": [
+      "slot_strip_top",
+      "slot_strip_bottom",
+      "slot_strip_side"
+     ],
+     "on": "heat_liner",
+     "from": "+y"
+    },
+    {
+     "add": "front_disk",
+     "on": "engine",
+     "from": "+y"
+    },
+    {
+     "add": "bay_temp_r",
+     "on": "middle_front_r",
+     "from": "+y"
+    },
+    {
+     "add": "bay_temp_l",
+     "on": "middle_front_l",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the filters, batteries and nose",
+   "note": "The filters cannot be reached later, so fit them first and always filter your fuel.\nThe batteries slide in from the back of the nose, so do not glue the nose on: you take it off to reach them.\nPull the nose on with four M5 rods.",
+   "moves": [
+    {
+     "add": "filter_r",
+     "on": "middle_front_r",
+     "from": "+y"
+    },
+    {
+     "add": "filter_l",
+     "on": "middle_front_l",
+     "from": "+y"
+    },
+    {
+     "add": "battery_r",
+     "on": "nose_r",
+     "from": "-y"
+    },
+    {
+     "add": "battery_l",
+     "on": "nose_l",
+     "from": "-y"
+    },
+    {
+     "add": "nose_l",
+     "on": "nose_r",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "nose_r",
+     "on": "middle_front_r",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the front intake",
+   "note": "Keep it stainless. Its weight balances the plane.",
+   "moves": [
+    {
+     "add": "intake",
+     "on": "nose_r",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Pressure-test and fit the fuel tanks",
+   "note": "Test each tank under water at low pressure first. No bubbles.\nPush the hose on, then slide the tank in while you pull the hose forward.\nScrew in the vent tubes from above.",
+   "moves": [
+    {
+     "add": "fuel_tank_r",
+     "on": "middle_rear_r",
+     "from": "+x"
+    },
+    {
+     "add": "fuel_tank_l",
+     "on": "middle_rear_l",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the spar tubes",
+   "note": "Glue the {spar.sleeve as length} inner tube into the root end of each spar first.\nThen push each spar into the frame and glue it.",
+   "moves": [
+    {
+     "add": "spar_r",
+     "on": "spar_frame",
+     "from": [
+      0.97664,
+      -0.21489,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "spar_l",
+     "on": "spar_frame",
+     "from": [
+      -0.97664,
+      -0.21489,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the wings",
+   "note": "Slide each wing along its spar and glue it to the body.\nCheck that both sit at the same angle.",
+   "moves": [
+    {
+     "add": "wing_right.p12",
+     "on": "middle_rear_r",
+     "from": [
+      0.97664,
+      -0.21489,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "wing_left.p12",
+     "on": "middle_rear_l",
+     "from": [
+      -0.97664,
+      -0.21489,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the elevons and their servos",
+   "note": "Tape or hinge each elevon so it swings 20° both ways.\nSet the servo to its middle before you fit the arm.",
+   "moves": [
+    {
+     "add": "elevon_r",
+     "on": "wing_right.p05",
+     "from": "-y"
+    },
+    {
+     "add": "elevon_servo_r",
+     "on": "wing_right.p05",
+     "from": "-z"
+    },
+    {
+     "add": "elevon_arm_r",
+     "on": "elevon_servo_r",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "elevon_rod_r",
+     "on": "elevon_r",
+     "from": "-z"
+    },
+    {
+     "add": "elevon_l",
+     "on": "wing_left.p05",
+     "from": "-y"
+    },
+    {
+     "add": "elevon_servo_l",
+     "on": "wing_left.p05",
+     "from": "-z"
+    },
+    {
+     "add": "elevon_arm_l",
+     "on": "elevon_servo_l",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "elevon_rod_l",
+     "on": "elevon_l",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the roll fans",
+   "note": "Drop each motor into its cup and screw it from below.\nThe propeller must turn without touching the wing.",
+   "moves": [
+    {
+     "add": "roll_motor_r",
+     "on": "fan_mount_r",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "roll_prop_r",
+     "on": "roll_motor_r",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "fan_mount_r",
+     "on": "wing_right.p08",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "roll_motor_l",
+     "on": "fan_mount_l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "roll_prop_l",
+     "on": "roll_motor_l",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "fan_mount_l",
+     "on": "wing_left.p08",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue in the four legs",
+   "note": "Sand the leg and the slot, then fill the slot with thick epoxy.\nWrap glass cloth from the leg onto the wing on both sides.\nThis joint has not been strength-tested.",
+   "moves": [
+    {
+     "add": "leg_top_r",
+     "on": "wing_right.p01",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leg_bottom_r",
+     "on": "wing_right.p01",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "leg_top_l",
+     "on": "wing_left.p01",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leg_bottom_l",
+     "on": "wing_left.p01",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the fuel valve bay",
+   "note": "Hoses run: both filters, a tee, header tank, shutoff valve, flow sensor, engine.\nThe valve servo plugs into the safety radio, not the computer.\nFit both covers.",
+   "moves": [
+    {
+     "add": [
+      "shutoff_valve",
+      "valve_servo"
+     ],
+     "on": "valve_bracket",
+     "from": "+x"
+    },
+    {
+     "add": "header_tank",
+     "on": "nose_r",
+     "from": "-z"
+    },
+    {
+     "add": "valve_bracket",
+     "on": "nose_r",
+     "from": "-z"
+    },
+    {
+     "add": "flow_sensor",
+     "on": "sensor_clamp",
+     "from": "+z"
+    },
+    {
+     "add": "sensor_clamp",
+     "on": "nose_r",
+     "from": "-z"
+    },
+    {
+     "add": "engine_box",
+     "on": "nose_l",
+     "from": "-z"
+    },
+    {
+     "add": "hatch_valve",
+     "on": "nose_r",
+     "from": "-z"
+    },
+    {
+     "add": "hatch_nose_low",
+     "on": "nose_r",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the computer and sensors",
+   "note": "Battery A runs only the engine. Battery B runs everything else.\nThe two airspeed sensors need separate data buses.\nFit the top cover last.",
+   "moves": [
+    {
+     "add": [
+      "flight_computer",
+      "airspeed_r",
+      "airspeed_l"
+     ],
+     "on": "nose_r",
+     "from": "+z"
+    },
+    {
+     "add": "gps",
+     "on": "nose_r",
+     "from": "+z"
+    },
+    {
+     "add": "pitot_r",
+     "on": "nose_r",
+     "from": "+y"
+    },
+    {
+     "add": "pitot_l",
+     "on": "nose_l",
+     "from": "+y"
+    },
+    {
+     "add": "side_range_r",
+     "on": "nose_r",
+     "from": "+x"
+    },
+    {
+     "add": "side_range_l",
+     "on": "nose_l",
+     "from": "-x"
+    },
+    {
+     "add": "tail_range",
+     "on": "tail_end_r",
+     "from": "-y"
+    },
+    {
+     "add": "hatch_top",
+     "on": "nose_r",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two cooling fans",
+   "note": "They blow inward. Add finger guards.\nWire each to a different battery, with its own fuse and timer, so one fault should not stop both.\nThey must run before the engine starts, and for at least 10 minutes after it stops.",
+   "moves": [
+    {
+     "add": "cooling_rotor_r",
+     "on": "cooling_fan_r",
+     "from": "+z"
+    },
+    {
+     "add": "cooling_fan_r",
+     "on": "middle_front_r",
+     "from": [
+      0.3746,
+      0,
+      0.9272
+     ]
+    },
+    {
+     "add": "cooling_rotor_l",
+     "on": "cooling_fan_l",
+     "from": "+z"
+    },
+    {
+     "add": "cooling_fan_l",
+     "on": "middle_front_l",
+     "from": [
+      -0.3746,
+      0,
+      0.9272
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Weigh it and find the balance point",
+   "note": "It must balance 397 to 415 mm ahead of the tail face, both empty and with full tanks.\nAdd nose weight until it does: about 220 g by our estimate.\nDo not fly it outside that range.",
+   "show": [
+    "spar_frame"
+   ]
+  },
+  {
+   "title": "Test the fuel system without the engine",
+   "note": "Pump fuel through, level and then nose-up, and look for leaks and bubbles.\nClose the valve 20 times, some with the radio switched off. The flow must stop every time.",
+   "show": [
+    "shutoff_valve",
+    "fuel_tank_r",
+    "fuel_tank_l"
+   ]
+  },
+  {
+   "title": "Run it tied down, with an expert",
+   "note": "Bring in an experienced turbine pilot. Keep people at least 30 m back, never behind it or level with the engine. The exhaust can reach about 800 °C.\nFans on first. Run 30 seconds, then 1, 2 and 5 minutes.\nStop if the body passes 50 °C anywhere.\nHover on a tether in wind under 3 m/s before any free flight, and check your local rules.",
+   "show": [
+    "engine",
+    "gimbal_nozzle"
+   ]
+  }
+ ],
+ "flexible": [
+  "blanket",
+  "tail_blanket",
+  "pipe_wrap",
+  "ear_shield_l",
+  "ear_shield_r",
+  "slot_strip_top",
+  "slot_strip_bottom",
+  "slot_strip_side",
+  "gimbal_rod_r",
+  "gimbal_rod_l"
+ ]
+}

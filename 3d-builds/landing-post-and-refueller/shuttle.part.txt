@@ -1,0 +1,27 @@
+partdown 3
+part "Shuttle" {
+  material "6061-T6"
+  made by machine
+  color "#c9791e"
+  // why: the seat the plane's rail stands on. It rides the outside of the track and only ever pushes up. Two locking pins stop it dead if a spring or a brake fails
+  frame slider = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, -140 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch cheek_side on yz(32 mm) { cheek = polygon([[0, -108 mm], [0, -152 mm], [-10 mm, -258 mm], [-68 mm, -258 mm], [-68 mm, -196 mm], [-150 mm, -172 mm], [-150 mm, -140 mm], [-50 mm, -108 mm]]) }
+  cheek_right = extrude(cheek_side, 6 mm)
+  cheek_left = mirror(cheek_right, across: yz)
+  sketch saddle_side on yz(-33 mm) { saddle = rect(24 mm, 44 mm, center: [-12 mm, -130 mm]) }
+  saddle = extrude(saddle_side, 66 mm)
+  // why: a front pad low down and rollers behind, high up, so the plane's weight in front can't tip the shuttle and jam it
+  sketch pad_side on yz(-33 mm) { front_pad = rect(16 mm, 10 mm, center: [-142 mm, -147 mm]) }
+  front_pad = extrude(pad_side, 66 mm)
+  sketch roller_side on yz(13 mm) { roller = repeat(circle(d: 20 mm), at: [[-22 mm, -244.5 mm], [-56 mm, -244.5 mm]]) }
+  rollers_right = extrude(roller_side, 20 mm)
+  rollers_left = mirror(rollers_right, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Each cheek carries a locking pin that enters the holes in the side of the track
+  pin_holes = cut(along: [[-50 mm, -37 mm, -204 mm], [50 mm, -37 mm, -204 mm]], d: 9 mm)
+  bolt_hole_1 = cut(along: [[-50 mm, -58 mm, -204 mm], [50 mm, -58 mm, -204 mm]], d: 4.2 mm)
+  bolt_hole_2 = cut(along: [[-50 mm, -16 mm, -204 mm], [50 mm, -16 mm, -204 mm]], d: 4.2 mm)
+  frame lock_r = place(origin: [38 mm, -37 mm, -204 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame lock_l = place(origin: [-38 mm, -37 mm, -204 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

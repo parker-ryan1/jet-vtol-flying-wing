@@ -1,0 +1,12 @@
+partdown 3
+part "Outside power plug" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 12 g
+  designation "XT60E panel socket with a red pull-out plug"
+  color "#d23b2f"
+  // rough: overall size only. Pull it from outside and that battery is off
+  sketch body_plan on xy(74 mm) { body = rect(8 mm, 16 mm, center: [100.6 mm, 680 mm]) }
+  body = extrude(body_plan, 21 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,27 @@
+partdown 3
+part "Tail heat shield left" {
+  material "1.4310" (density: 0.0079 g/mm3, modulus: 180000 MPa, yield: 900 MPa)
+  made by saw then bend
+  color "#b9bfc6"
+  // why: it stands 2 mm off the print, so the glow and the hot edge of the jet meet steel and the fans' air cools behind it
+  // why: a turned lip covers the print's rear edge, 3 mm behind it, so the glow of the jet can't reach the plastic either
+  sketch lip_plan on xy(-90 mm) { outline = path([-0.300 mm, -58.467 mm], line([-2.000 mm, -58.467 mm]), spline([[-14.000 mm, -63.380 mm], [-26.000 mm, -73.204 mm], [-38.000 mm, -84.983 mm], [-50.000 mm, -98.687 mm], [-62.000 mm, -113.302 mm], [-74.000 mm, -130.728 mm], [-86.000 mm, -150.885 mm], [-98.000 mm, -172.400 mm]]), line([-98.000 mm, -173.000 mm]), spline([[-86.000 mm, -151.485 mm], [-74.000 mm, -131.328 mm], [-62.000 mm, -113.902 mm], [-50.000 mm, -99.287 mm], [-38.000 mm, -85.583 mm], [-26.000 mm, -73.804 mm], [-14.000 mm, -63.980 mm], [-2.000 mm, -59.067 mm]]), line([-0.300 mm, -59.067 mm]), line([-0.300 mm, -58.467 mm])) }
+  lip = extrude(lip_plan, 180 mm)
+  lip_outside = cut(import: "skin_tail_l.step", outside: true)
+  sketch lip_room_plan on xy { outline = path([0, 10 mm], line([70.249 mm, 10 mm]), line([70.249 mm, -1.000 mm]), spline([[70.352 mm, -14.182 mm], [70.520 mm, -27.364 mm], [70.835 mm, -40.545 mm], [71.521 mm, -53.727 mm], [73.038 mm, -66.909 mm], [75.482 mm, -80.091 mm], [78.399 mm, -93.273 mm], [81.500 mm, -106.455 mm], [84.681 mm, -119.636 mm], [87.901 mm, -132.818 mm], [91.144 mm, -146.000 mm], [94.097 mm, -158.000 mm], [97.050 mm, -170.000 mm]]), line([0, -170 mm]), line([0, 10 mm])) }
+  lip_room = cut(lip_room_plan, axis: y)
+  sketch wall_plan on xy { outline = path([70.099 mm, -1.000 mm], spline([[70.202 mm, -14.182 mm], [70.370 mm, -27.364 mm], [70.685 mm, -40.545 mm], [71.371 mm, -53.727 mm], [72.888 mm, -66.909 mm], [75.332 mm, -80.091 mm], [78.249 mm, -93.273 mm], [81.350 mm, -106.455 mm], [84.531 mm, -119.636 mm], [87.751 mm, -132.818 mm], [90.994 mm, -146.000 mm], [93.947 mm, -158.000 mm], [96.900 mm, -170.000 mm]]), line([97.200 mm, -170.000 mm]), spline([[94.247 mm, -158.000 mm], [91.294 mm, -146.000 mm], [88.051 mm, -132.818 mm], [84.831 mm, -119.636 mm], [81.650 mm, -106.455 mm], [78.549 mm, -93.273 mm], [75.632 mm, -80.091 mm], [73.188 mm, -66.909 mm], [71.671 mm, -53.727 mm], [70.985 mm, -40.545 mm], [70.670 mm, -27.364 mm], [70.502 mm, -14.182 mm], [70.399 mm, -1.000 mm]]), line([70.099 mm, -1.000 mm])) }
+  wall = revolve(wall_plan, axis: y)
+  half = cut(above: yz(-0.3 mm))
+  // why: it runs 3.5 mm past the print, so the edge of the jet leaves from steel, never from plastic
+  sketch rim_plan on xy { outline = path([5.000 mm, -59.067 mm], line([-2.000 mm, -59.067 mm]), spline([[-14.000 mm, -63.980 mm], [-26.000 mm, -73.804 mm], [-38.000 mm, -85.583 mm], [-50.000 mm, -99.287 mm], [-62.000 mm, -113.902 mm], [-74.000 mm, -131.328 mm], [-86.000 mm, -151.485 mm], [-98.000 mm, -173.000 mm]]), line([-98.000 mm, -300.000 mm]), line([5.000 mm, -300.000 mm]), line([5.000 mm, -59.067 mm])) }
+  rim = cut(rim_plan)
+  sketch ear_plan on xy(41 mm) { outline = polygon([[-44 mm, 30 mm], [-85 mm, 30 mm], [-85 mm, -6 mm], [-44 mm, -6 mm]]) }
+  ear_room = cut(ear_plan, depth: 48 mm, from: -24 mm)
+  // Screw holes
+  hole_1 = cut(along: [[-32.189 mm, -20.049 mm, 60.539 mm], [-33.598 mm, -20.012 mm, 63.188 mm]], d: 3.6 mm)
+  hole_2 = cut(along: [[-32.189 mm, -20.049 mm, -60.539 mm], [-33.598 mm, -20.012 mm, -63.188 mm]], d: 3.6 mm)
+  hole_3 = cut(along: [[-68.648 mm, -26.063 mm, 0 mm], [-71.648 mm, -26.016 mm, 0 mm]], d: 3.6 mm)
+  hole_4 = cut(along: [[-78.224 mm, -100.917 mm, 0 mm], [-81.144 mm, -100.229 mm, 0 mm]], d: 3.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

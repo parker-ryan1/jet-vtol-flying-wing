@@ -1,0 +1,10 @@
+partdown 3
+part "Locking pin" {
+  material "Alloy steel 12.9" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 900 MPa)
+  made by turn
+  param reach = 13 mm in 10..100 mm "How far the pin sticks out of its flange when locked"
+  color "#d23b2f"
+  sketch pin_plan on xy(38 mm) { pin = circle(d: 8 mm) }
+  pin = extrude(pin_plan, 38 mm + reach, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,8 @@
+partdown 2
+part "Tailpipe wrap" {
+  material "Ceramic fibre, foil faced" (density: 0.00014 g/mm3)
+  made by cut
+  color "#e6e2d6"
+  shape = import("hot_pipe_wrap.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

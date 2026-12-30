@@ -1,0 +1,12 @@
+partdown 3
+part "Plane seated sensor" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 40 g
+  designation "M12 x 1 inductive sensor, same range on all metals, 6 mm, flush, 24 V, IP68, body 55 mm or shorter"
+  color "#2f5d8a"
+  // why: feels the metal rail itself, not a pin. It reads only while the plane is within about 15 mm of its parked place
+  // rough: thread not drawn
+  body = tube(along: [[11 mm, 1980 mm, -168.2 mm], [11 mm, 1980 mm, -222 mm]], d: 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

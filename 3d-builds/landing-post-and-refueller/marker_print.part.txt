@@ -1,0 +1,12 @@
+partdown 3
+part "Large marker" {
+  material "Vinyl film" (density: 0.0014 g/mm3, modulus: 1000 MPa, yield: 20 MPa)
+  bought
+  designation "Matte black vinyl, AprilTag 36h11, 400 mm"
+  color "#15181b"
+  // rough: shows the idea, not the exact code. Print the real pattern from the AprilTag set
+  // why: the big marker is read from far off, the small one when the plane is too close to see the big one whole
+  sketch ink_plan on xy(3 mm) { ink = (rect(400 mm, 400 mm, center: [-64 mm, 0]) - rect(300 mm, 300 mm, center: [-64 mm, 0])) + repeat(rect(50.4 mm, 50.4 mm), at: [[-189 mm, 125 mm], [-139 mm, 125 mm], [-139 mm, 75 mm], [-39 mm, 125 mm], [61 mm, 75 mm], [11 mm, 75 mm], [61 mm, -25 mm], [-189 mm, -25 mm], [-139 mm, -25 mm], [-189 mm, -125 mm], [-89 mm, -125 mm], [-89 mm, -75 mm], [11 mm, -125 mm]]) }
+  ink = extrude(ink_plan, 0.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

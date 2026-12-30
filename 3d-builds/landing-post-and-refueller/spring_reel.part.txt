@@ -1,0 +1,12 @@
+partdown 3
+part "Spring reel with one-way brake" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 2000 g
+  designation "Spring balancer reel with speed-limiting brake, 15 N pull, 1.4 m stroke, 5 mm stainless rope, brake rated 60 kg"
+  color "#c98a3a"
+  // rough: one of a pair. Pulls the shuttle up with a steady 15 N, and brakes only on the way down. Either reel alone can hold the whole plane
+  sketch drum_side on yz(-18 mm) { drum = circle(d: 100 mm, center: [3595 mm, -235 mm]) }
+  drum = extrude(drum_side, 36 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Precise-position antenna" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 30 g
+  designation "L1/L2 helical antenna, 27.5 x 59 mm, from the Holybro H-RTK F9P Helical set"
+  color "#1f2a33"
+  // rough: overall size only
+  body = tube(along: [[66.2 mm, 693.5 mm, -71.2 mm], [66.2 mm, 752.5 mm, -71.2 mm]], d: 27.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

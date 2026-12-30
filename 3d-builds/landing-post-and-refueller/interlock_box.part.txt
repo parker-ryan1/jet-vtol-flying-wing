@@ -1,0 +1,16 @@
+partdown 3
+part "Interlock box" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 6500 g
+  designation "IP66 steel box: safety relay with emergency stop input, contactors, fuses, 24 V 20 Ah battery and radio stop receiver"
+  color "#c9ccd0"
+  // why: wired so that a cut wire, a flat battery or a lost radio link always stops the pump and the engine
+  // rough: overall size only. It hangs on the side of the post, above and away from the fuel
+  sketch case_side on yz(-200 mm) { case = rect(300 mm, 260 mm, center: [2020 mm, -895 mm], corner: 6 mm) }
+  case = extrude(case_side, 132 mm)
+  sketch rail_side on yz(-68 mm) { rail = rect(200 mm, 100 mm, center: [2020 mm, -895 mm]) }
+  rail = extrude(rail_side, 8 mm)
+  stop_button = tube(along: [[-130 mm, 1980 mm, -1024 mm], [-130 mm, 1980 mm, -1055 mm]], d: 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

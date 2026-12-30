@@ -1,0 +1,21 @@
+partdown 3
+part "Elevon left" {
+  material "LW-PLA-HT" (density: 0.0007 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  mass 50.5 g
+  color "#c3cad1"
+  // why: the stated weight or density is the printed core, one layer of glass and epoxy, and 7.5% more for overlaps, carbon strip and joint glue
+  // Ready-cut from the one smooth outer skin, so the joints show no step or bend
+  shape = import("elevon_l_shape.step")
+  frame hinge = place(origin: [-512.3000 mm, 15.0000 mm, 2.3000 mm], z: [-0.960733, -0.276917, 0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame block_seat_1 = place(origin: [-531.0000 mm, 9.6100 mm, 2.6426 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame block_seat_2 = place(origin: [-673.0000 mm, -31.3195 mm, 5.2438 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame block_seat_3 = place(origin: [-796.0000 mm, -66.7724 mm, 7.4969 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame arm_seat_1 = place(origin: [-577.0000 mm, -3.6488 mm, 3.4852 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame arm_seat_2 = place(origin: [-712.0000 mm, -42.5606 mm, 5.9582 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame arm_seat_3 = place(origin: [-760.0000 mm, -56.3960 mm, 6.8374 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame horn_seat = place(origin: [-641.6000 mm, -22.2689 mm, 4.6686 mm], z: [0.960733, 0.276917, -0.017599], x: [-0.276960, 0.960881, -0.000000])
+  frame horn = place(origin: [-639.5133 mm, -21.6674 mm, -25.3743 mm], z: [0.008943, 0.996885, 0.078364], x: [0.999960, -0.008971, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

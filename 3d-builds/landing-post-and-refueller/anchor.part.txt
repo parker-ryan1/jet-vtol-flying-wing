@@ -1,0 +1,18 @@
+partdown 3
+part "Ground anchor" {
+  material "Alloy steel 8.8" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 640 MPa)
+  bought
+  designation "M20 x 330 threaded rod, 8.8 galvanized, set in anchor resin, with nut and washer"
+  color "#8b949c"
+  // rough: thread not drawn
+  frame ground = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch rod_plan on ground { rod = circle(d: 20 mm) }
+  rod = extrude(rod_plan, 48 mm)
+  rod_down = extrude(rod_plan, 280 mm, down: true)
+  frame plate_top = place(origin: [0, 20 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch nut_plan on plate_top { washer = circle(d: 37 mm) }
+  washer = extrude(nut_plan, 3 mm)
+  sketch hex_plan on plate_top { nut = ngon(6, across: 30 mm) }
+  nut = extrude(hex_plan, 19 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

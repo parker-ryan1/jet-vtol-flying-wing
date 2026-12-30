@@ -1,0 +1,9 @@
+partdown 3
+part "Fuel pipe to the left probe" {
+  material "304 stainless"
+  made by bend
+  color "#c98a3a"
+  // why: all pipes stay behind the shields and the post, with nothing on the ground. They fall all the way to the pump, which empties them before the engine starts
+  pipe = tube(along: [[205 mm, 1300.5 mm, -1090 mm], [205 mm, 1650 mm, -1090 mm], [30 mm, 1695 mm, -985 mm], [30 mm, 2000 mm, -985 mm]], d: 12 mm, wall: 1 mm, bend: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

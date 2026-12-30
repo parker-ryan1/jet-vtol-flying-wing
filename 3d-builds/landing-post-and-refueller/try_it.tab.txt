@@ -1,0 +1,485 @@
+{
+ "title": "Try it",
+ "about": "Launch, land back on the track, refuel from the post and go again. The plane is kept in line, and cooling is sped up",
+ "show": "world",
+ "format": "4.156",
+ "migratedFrom": "2w79q7=19b1pan",
+ "physics": 8,
+ "result": "simulated",
+ "place": "airfield",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "plane.gimbal_rod_r",
+   "plane.gimbal_rod_l",
+   "plane.gimbal_arm_r",
+   "plane.gimbal_arm_l",
+   "plane.elevon_rod_r",
+   "plane.elevon_rod_l",
+   "plane.elevon_arm_r",
+   "plane.elevon_arm_l",
+   "station.fuel_probe",
+   "station.ground_pin_r",
+   "station.ground_pin_l",
+   "station.overflow_catcher_r",
+   "station.overflow_catcher_l"
+  ]
+ },
+ "let": {
+  "kg": 20.65
+ },
+ "props": {
+  "fuel_r": {
+   "on": "plane.spar_frame",
+   "at": [
+    "145 mm",
+    "410 mm",
+    0
+   ],
+   "mass": "1206 g",
+   "shapes": [
+    {
+     "box": [
+      "60 mm",
+      "150 mm",
+      "60 mm"
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  },
+  "fuel_l": {
+   "on": "plane.spar_frame",
+   "at": [
+    "-145 mm",
+    "410 mm",
+    0
+   ],
+   "mass": "1206 g",
+   "shapes": [
+    {
+     "box": [
+      "60 mm",
+      "150 mm",
+      "60 mm"
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  },
+  "wiring": {
+   "on": "plane.spar_frame",
+   "at": [
+    "60 mm",
+    "258 mm",
+    0
+   ],
+   "mass": "830 g",
+   "shapes": [
+    {
+     "box": [
+      "10 mm",
+      "10 mm",
+      "10 mm"
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "55 deg",
+   "8 deg"
+  ],
+  "at": [
+   0,
+   "300 mm",
+   "2300 mm"
+  ],
+  "span": "4600 mm"
+ },
+ "scenes": [
+  {
+   "title": "Launch and land",
+   "duration": "30 s",
+   "expect": [],
+   "inputs": [
+    "2.2 m <= station.track.zsize <= 2.5 m"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.05 s",
+     "set": "go",
+     "to": 1,
+     "button": "Launch up the track"
+    },
+    {
+     "t": "3.6 s",
+     "for": "2.5 s",
+     "camera": {
+      "at": [
+       0,
+       "300 mm",
+       "3900 mm"
+      ],
+      "span": "6800 mm"
+     }
+    },
+    {
+     "t": "11 s",
+     "for": "0.05 s",
+     "set": "go",
+     "to": 0,
+     "button": "Land on the track"
+    },
+    {
+     "t": "17 s",
+     "for": "3 s",
+     "camera": {
+      "at": [
+       0,
+       "300 mm",
+       "2900 mm"
+      ],
+      "span": "5600 mm"
+     }
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "shuttle": {
+      "joint": "station.track_slide"
+     },
+     "rail": {
+      "joint": "lift_off"
+     },
+     "probe": {
+      "joint": "station.probe_rise"
+     }
+    },
+    "loop": {
+     "s": "smooth(shuttle, 0.01 s)",
+     "h": "smooth(shuttle + rail, 0.01 s)",
+     "vz": "smooth(rate(h), 0.03 s)",
+     "clear": "probe < 5 mm",
+     "up": "go * clear > 0.5",
+     "spool": "if(up, min(1, spool + dt / 3 s), if(down, 0, spool))",
+     "zr": "if(up * (spool >= 1) > 0.5, min(3000 mm, zr + 900 mm/s * dt), if(up, 0, max(-1000 mm, min(zr, h + 150 mm) - if(h > 2000 mm, 600 mm/s, 300 mm/s) * dt)))",
+     "down": "if(up, 0, max(down, (h < 25 mm) * (spool > 0.5)))",
+     "az": "clamp((zr - h) / 1000 mm + 1.7 * (if(up * (zr < 2999 mm) > 0.5, 0.9, if(up, 0, if(h > 2000 mm, -0.6, -0.3))) - vz / 1000 mm/s), -1.5, 2)",
+     "iz": "if((h > 25 mm) * not(down), clamp(iz + 0.1 * (zr - h) / 1 mm / 1000 * dt / 1 s, -3, 1.5), iz)",
+     "want": "if(spool < 1, spool * 0.75 * kg * 9.81 * 1 N, kg * (9.81 + az + iz) * 1 N)",
+     "tc": "clamp(want + 0.8 * (want - push), 0, 250 N) * (spool > 0)",
+     "push": "max(0, push + clamp((tc - push) / if(down, 0.6 s, 1.67 s), if(down, -250 N / 1 s, -76 N / 1 s), 76 N / 1 s) * dt)",
+     "nozzle": "nozzle + dt / 1 s * (if(push > 20 N, 600, 20) - nozzle) / if(push > 20 N, 1, 1.4)",
+     "cool": "(push < 1 N) * (h < 25 mm) * (nozzle < 60)",
+     "slidein": "probes * cool",
+     "filling": "pump * cool * (probe > 118 mm)",
+     "tank": "clamp(if(time < 0.1 s, 3, tank) - push / 1 N * 0.000053 * dt / 1 s + 0.45 * filling * dt / 1 s, 0, 3.5)",
+     "letgo": "max(up * (spool > 0.9), h > 2 mm)",
+     "free": "max(up * (spool > 0.9) * (shuttle < 1247 mm), not(up) * (h > 3 mm) * (rail < 90 mm))"
+    },
+    "outputs": [
+     {
+      "jet": "Thrust",
+      "at": [
+       "plane.gimbal_nozzle",
+       0,
+       "-20 mm",
+       0
+      ],
+      "toward": [
+       0,
+       -1,
+       0
+      ],
+      "d": "60 mm",
+      "force": "push",
+      "most": "250 N",
+      "temperature": "(20 + 680 * min(1, push / 150 N)) * 1 °C"
+     },
+     {
+      "motor": "plane.cooling_spin_r",
+      "speed": "1500 deg/s",
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "plane.cooling_spin_l",
+      "speed": "1500 deg/s",
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "plane.elevon_r_turn",
+      "to": 0,
+      "speed": "100 deg/s",
+      "most": "1 N·m"
+     },
+     {
+      "motor": "plane.elevon_l_turn",
+      "to": 0,
+      "speed": "100 deg/s",
+      "most": "1 N·m"
+     },
+     {
+      "noise": "turbine",
+      "spinSpeed": "117000 rpm * (0.3 + 0.7 * push / 1 N / 250) * (push > 1 N)",
+      "count": 12,
+      "level": "min(1, push / 200 N)"
+     },
+     {
+      "motor": "station.track_slide",
+      "to": "1250 mm",
+      "speed": "4000 mm/s",
+      "most": "35 N"
+     },
+     {
+      "motor": "station.probe_rise",
+      "to": "124 * slidein * 1 mm",
+      "speed": "130 mm/s",
+      "most": "80 N"
+     },
+     {
+      "motor": "station.hold_release",
+      "to": "11 * letgo * 1 mm",
+      "speed": "150 mm/s",
+      "most": "25 N"
+     },
+     {
+      "motor": "station.lock_r_release",
+      "to": "9.5 * free * 1 mm",
+      "speed": "150 mm/s",
+      "most": "25 N"
+     },
+     {
+      "motor": "station.lock_l_release",
+      "to": "9.5 * free * 1 mm",
+      "speed": "150 mm/s",
+      "most": "25 N"
+     }
+    ]
+   },
+   "readouts": [
+    {
+     "name": "Height above parked",
+     "signal": "h",
+     "shownAs": "length (m)"
+    },
+    {
+     "name": "Fuel in the plane (litres)",
+     "signal": "tank"
+    },
+    {
+     "name": "Nozzle heat, rough (°C)",
+     "signal": "nozzle"
+    }
+   ]
+  },
+  {
+   "title": "Refuel, launch again",
+   "duration": "30 s",
+   "expect": [],
+   "inputs": [
+    "2.2 m <= station.track.zsize <= 2.5 m"
+   ],
+   "camera": {
+    "from": [
+     "80 deg",
+     "-4 deg"
+    ],
+    "at": [
+     0,
+     "250 mm",
+     "2130 mm"
+    ],
+    "span": "1500 mm"
+   },
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "0.05 s",
+     "set": "probes",
+     "to": 1,
+     "button": "Slide the fuel probes in"
+    },
+    {
+     "t": "3 s",
+     "for": "0.05 s",
+     "set": "pump",
+     "to": 1,
+     "button": "Pump fuel"
+    },
+    {
+     "t": "8 s",
+     "for": "0.05 s",
+     "set": "pump",
+     "to": 0,
+     "button": "Stop, and drain the lines"
+    },
+    {
+     "t": "9.5 s",
+     "for": "0.05 s",
+     "set": "probes",
+     "to": 0,
+     "button": "Slide the probes out"
+    },
+    {
+     "t": "11 s",
+     "for": "1.2 s",
+     "camera": {
+      "at": [
+       0,
+       "300 mm",
+       "3500 mm"
+      ],
+      "span": "6800 mm",
+      "from": [
+       "55 deg",
+       "8 deg"
+      ]
+     }
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.05 s",
+     "set": "go",
+     "to": 1,
+     "button": "Launch again"
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "shuttle": {
+      "joint": "station.track_slide"
+     },
+     "rail": {
+      "joint": "lift_off"
+     },
+     "probe": {
+      "joint": "station.probe_rise"
+     }
+    },
+    "loop": {
+     "s": "smooth(shuttle, 0.01 s)",
+     "h": "smooth(shuttle + rail, 0.01 s)",
+     "vz": "smooth(rate(h), 0.03 s)",
+     "clear": "probe < 5 mm",
+     "up": "go * clear > 0.5",
+     "spool": "if(up, min(1, spool + dt / 3 s), if(down, 0, spool))",
+     "zr": "if(up * (spool >= 1) > 0.5, min(3000 mm, zr + 900 mm/s * dt), if(up, 0, max(-1000 mm, min(zr, h + 150 mm) - if(h > 2000 mm, 600 mm/s, 300 mm/s) * dt)))",
+     "down": "if(up, 0, max(down, (h < 25 mm) * (spool > 0.5)))",
+     "az": "clamp((zr - h) / 1000 mm + 1.7 * (if(up * (zr < 2999 mm) > 0.5, 0.9, if(up, 0, if(h > 2000 mm, -0.6, -0.3))) - vz / 1000 mm/s), -1.5, 2)",
+     "iz": "if((h > 25 mm) * not(down), clamp(iz + 0.1 * (zr - h) / 1 mm / 1000 * dt / 1 s, -3, 1.5), iz)",
+     "want": "if(spool < 1, spool * 0.75 * kg * 9.81 * 1 N, kg * (9.81 + az + iz) * 1 N)",
+     "tc": "clamp(want + 0.8 * (want - push), 0, 250 N) * (spool > 0)",
+     "push": "max(0, push + clamp((tc - push) / if(down, 0.6 s, 1.67 s), if(down, -250 N / 1 s, -76 N / 1 s), 76 N / 1 s) * dt)",
+     "nozzle": "nozzle + dt / 1 s * (if(push > 20 N, 600, 20) - nozzle) / if(push > 20 N, 1, 1.4)",
+     "cool": "(push < 1 N) * (h < 25 mm) * (nozzle < 60)",
+     "slidein": "probes * cool",
+     "filling": "pump * cool * (probe > 118 mm)",
+     "tank": "clamp(if(time < 0.1 s, 3, tank) - push / 1 N * 0.000053 * dt / 1 s + 0.45 * filling * dt / 1 s, 0, 3.5)",
+     "letgo": "max(up * (spool > 0.9), h > 2 mm)",
+     "free": "max(up * (spool > 0.9) * (shuttle < 1247 mm), not(up) * (h > 3 mm) * (rail < 90 mm))"
+    },
+    "outputs": [
+     {
+      "jet": "Thrust",
+      "at": [
+       "plane.gimbal_nozzle",
+       0,
+       "-20 mm",
+       0
+      ],
+      "toward": [
+       0,
+       -1,
+       0
+      ],
+      "d": "60 mm",
+      "force": "push",
+      "most": "250 N",
+      "temperature": "(20 + 680 * min(1, push / 150 N)) * 1 °C"
+     },
+     {
+      "motor": "plane.cooling_spin_r",
+      "speed": "1500 deg/s",
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "plane.cooling_spin_l",
+      "speed": "1500 deg/s",
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "plane.elevon_r_turn",
+      "to": 0,
+      "speed": "100 deg/s",
+      "most": "1 N·m"
+     },
+     {
+      "motor": "plane.elevon_l_turn",
+      "to": 0,
+      "speed": "100 deg/s",
+      "most": "1 N·m"
+     },
+     {
+      "noise": "turbine",
+      "spinSpeed": "117000 rpm * (0.3 + 0.7 * push / 1 N / 250) * (push > 1 N)",
+      "count": 12,
+      "level": "min(1, push / 200 N)"
+     },
+     {
+      "motor": "station.track_slide",
+      "to": "1250 mm",
+      "speed": "4000 mm/s",
+      "most": "35 N"
+     },
+     {
+      "motor": "station.probe_rise",
+      "to": "124 * slidein * 1 mm",
+      "speed": "130 mm/s",
+      "most": "80 N"
+     },
+     {
+      "motor": "station.hold_release",
+      "to": "11 * letgo * 1 mm",
+      "speed": "150 mm/s",
+      "most": "25 N"
+     },
+     {
+      "motor": "station.lock_r_release",
+      "to": "9.5 * free * 1 mm",
+      "speed": "150 mm/s",
+      "most": "25 N"
+     },
+     {
+      "motor": "station.lock_l_release",
+      "to": "9.5 * free * 1 mm",
+      "speed": "150 mm/s",
+      "most": "25 N"
+     }
+    ]
+   },
+   "readouts": [
+    {
+     "name": "Height above parked",
+     "signal": "h",
+     "shownAs": "length (m)"
+    },
+    {
+     "name": "Fuel in the plane (litres)",
+     "signal": "tank"
+    },
+    {
+     "name": "Nozzle heat, rough (°C)",
+     "signal": "nozzle"
+    }
+   ]
+  }
+ ]
+}

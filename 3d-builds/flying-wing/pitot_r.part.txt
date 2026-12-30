@@ -1,0 +1,10 @@
+partdown 2
+part "Pitot tube right" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation ""
+  mass 15 g
+  color "#8c9298"
+  shape = import("ref_pitot.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

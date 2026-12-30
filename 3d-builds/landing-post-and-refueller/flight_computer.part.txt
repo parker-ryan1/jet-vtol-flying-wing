@@ -1,0 +1,10 @@
+partdown 3
+part "Flight computer" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Holybro Pixhawk 6C Mini"
+  mass 39 g
+  color "#25404f"
+  shape = import("ref_flight_computer.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

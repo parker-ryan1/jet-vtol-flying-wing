@@ -1,0 +1,12 @@
+partdown 3
+part "Concrete footing" {
+  material "Concrete" (density: 0.0024 g/mm3, modulus: 30000 MPa, yield: 3 MPa)
+  bought
+  designation "Poured concrete, C25/30, 1.2 x 1.2 x 0.5 m, with steel mesh"
+  color "#a9a9a4"
+  // why: weighs about 1.7 tonnes, so neither a hard landing nor a gust can tip the mast
+  frame ground = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch slab_plan on ground { slab = rect(1200 mm, 1200 mm, center: [0, 895 mm]) - repeat(circle(d: 24 mm), at: grid(center: [0, 895 mm], count: [2, 2], step: [420 mm, 420 mm])) }
+  slab = extrude(slab_plan, 500 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

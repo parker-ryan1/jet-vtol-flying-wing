@@ -1,0 +1,10 @@
+partdown 2
+part "Fuel filter right" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Festo VAF-PK-4 inline filter, 50 um"
+  mass 6 g
+  color "#d9dde0"
+  shape = import("ref_fuel_filter_r.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

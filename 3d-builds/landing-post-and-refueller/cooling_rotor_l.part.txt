@@ -1,0 +1,11 @@
+partdown 3
+part "Cooling fan rotor left" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation ""
+  mass 15 g
+  color "#1f4fd1"
+  shape = import("ref_cooling_fan_l_2.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [-32.2162 mm, 588 mm, 79.7378 mm], z: [-0.374595, 0.000000, 0.927188], x: [0.000000, 1.000000, 0.000000])
+}

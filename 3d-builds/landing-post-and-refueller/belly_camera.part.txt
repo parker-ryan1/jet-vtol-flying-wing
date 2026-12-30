@@ -1,0 +1,14 @@
+partdown 3
+part "Belly camera" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 20 g
+  designation "OpenMV Cam H7 Plus, reading AprilTag markers"
+  color "#25404f"
+  // rough: overall size only
+  sketch board_plan on xy(-76 mm) { board = rect(35.6 mm, 45 mm, center: [-67 mm, 717 mm]) }
+  board = extrude(board_plan, 8 mm)
+  sketch lens_plan on xy(-76 mm) { lens = circle(d: 14 mm, center: [-67 mm, 717 mm]) }
+  lens = extrude(lens_plan, 20 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

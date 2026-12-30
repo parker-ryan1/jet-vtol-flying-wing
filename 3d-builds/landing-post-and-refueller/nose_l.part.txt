@@ -1,0 +1,27 @@
+partdown 3
+part "Nose left" {
+  material "LW-PLA-HT" (density: 8.2108e-05 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  color "#eef0f1"
+  // why: the stated weight or density is the printed core, one layer of glass and epoxy, and 7.5% more for overlaps, carbon strip and joint glue
+  shape = import("c3l.step")
+  // why: the battery now lifts straight out through its own hatch in the top skin
+  sketch pack_side on yz(-113.2 mm) { opening = polygon([[645 mm, 89.0 mm], [657 mm, 89.0 mm], [799 mm, 42.0 mm], [811 mm, 42.0 mm], [811 mm, 140 mm], [645 mm, 140 mm]]) }
+  pack_opening = cut(pack_side, depth: 25.2 mm, from: -25.2 mm)
+  sketch pack_plan on xy(-31 mm) { room = rect(25.1 mm, 142 mm, center: [-100.60 mm, 728 mm]) }
+  pack_room = cut(pack_plan, depth: 121 mm, from: -121 mm)
+  hatch_tap_1 = cut(along: [[-100.6 mm, 651 mm, 92 mm], [-100.6 mm, 651 mm, 79 mm]], d: 4 mm)
+  hatch_tap_2 = cut(along: [[-100.6 mm, 805 mm, 45 mm], [-100.6 mm, 805 mm, 33 mm]], d: 4 mm)
+  // The belly camera that looks for the marker on the mast
+  sketch camera_plan on yz(-86.5 mm) { room = polygon([[690.2 mm, -78 mm], [692.5 mm, -78 mm], [692.5 mm, -67 mm], [743 mm, -67 mm], [743 mm, -78 mm], [754 mm, -78 mm], [754 mm, -130 mm], [690.2 mm, -130 mm]]) }
+  camera_room = cut(camera_plan, depth: 38.5 mm, from: -38.5 mm)
+  camera_tap = cut(along: [[-67 mm, 748.5 mm, -80 mm], [-67 mm, 748.5 mm, -66 mm]], d: 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Room for the end stop of the battery tray
+  sketch stop_plan on xy(-31 mm) { stop_room = rect(25.10 mm, 9 mm, center: [-100.6 mm, 653.5 mm]) }
+  stop_room = cut(stop_plan, depth: 68 mm, from: -68 mm)
+  // Two more threads for the four-post valve bracket
+  valve_tap_1 = cut(along: [[-3.5 mm, 713 mm, -64 mm], [-3.5 mm, 713 mm, -59.5 mm]], d: 2.5 mm)
+  valve_tap_2 = cut(along: [[-3.5 mm, 762 mm, -64 mm], [-3.5 mm, 762 mm, -59.5 mm]], d: 2.5 mm)
+}

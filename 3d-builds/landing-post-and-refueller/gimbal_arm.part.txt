@@ -1,0 +1,12 @@
+partdown 3
+part "Gimbal servo arm" {
+  material "6061-T6"
+  made by saw then drill
+  color "#b9bfc6"
+  // why: 19.5 mm long, so 10 degrees of nozzle tilt in any direction needs under 50 degrees of servo turn
+  sketch arm_plan on xy(31.6 mm) { outline = slot(from: [82.5 mm, 146.5 mm], to: [63 mm, 146.5 mm], width: 8 mm, end_width: 4 mm) }
+  arm = extrude(arm_plan, 2.5 mm)
+  frame hub = place(origin: [82.5 mm, 146.5 mm, 34.2 mm], z: [0.000000, 0.000000, 1.000000], x: [0.000000, 1.000000, 0.000000])
+  frame tip = place(origin: [63 mm, 146.5 mm, 35.1 mm], z: [-0.069553, 0.996479, -0.046814], x: [-0.997573, -0.069629, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

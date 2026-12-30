@@ -1,0 +1,24 @@
+partdown 3
+part "Battery tray" {
+  material "PETG"
+  made by print(walls: 4, infill: 30)
+  color "#5c6670"
+  // why: a solid stop at each end and two straps hold the pack still, so a hard landing can't throw it about or pull its plug
+  sketch floor_plan on xy(-30.9 mm) { floor = rect(24.6 mm, 148.6 mm, center: [100.6 mm, 724.4 mm]) }
+  floor = extrude(floor_plan, 9.7 mm)
+  sketch back_plan on xy(-21.3 mm) { back = rect(24.6 mm, 9.4 mm, center: [100.6 mm, 654.8 mm]) }
+  back_stop = extrude(back_plan, 57 mm)
+  sketch front_plan on xy(-21.3 mm) { front = rect(24.6 mm, 2.2 mm, center: [100.6 mm, 797.6 mm]) }
+  front_stop = extrude(front_plan, 30 mm)
+  // The two straps pass under the pack here
+  sketch strap_plan on xy(-21.2 mm) { ways = repeat(rect(30 mm, 21 mm), at: [[100.6 mm, 695 mm], [100.6 mm, 765 mm]]) }
+  strap_ways = cut(strap_plan, depth: 1.4 mm)
+  // why: the lead goes through here and is tied down, so a pull on it never reaches the plug
+  sketch lead_side on xz(-640 mm) { lead = slot(from: [96 mm, 28 mm], to: [105 mm, 28 mm], width: 7 mm) }
+  lead_way = cut(lead_side)
+  sketch screw_plan on xy(-21.2 mm) { screws = repeat(circle(d: 3.4 mm), at: [[100.6 mm, 675 mm], [100.6 mm, 782 mm]]) }
+  screws = cut(screw_plan, depth: 10 mm)
+  sketch sink_plan on xy(-21.2 mm) { sinks = repeat(circle(d: 6.4 mm), at: [[100.6 mm, 675 mm], [100.6 mm, 782 mm]]) }
+  sinks = cut(sink_plan, depth: 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Roll fan mount left" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#5c6670"
+  shape = import("roll_fan_mount_l.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the motor sits down in a cup so the propeller turns inside the wing, not outside it
+  sketch cup_plan on xy(9) { outline = circle(d: 27, center: [-930, 40]) }
+  cup = extrude(cup_plan, 10, down: true)
+  sketch motor_plan on xy(14) { outline = circle(d: 21.4, center: [-930, 40]) }
+  motor_room = cut(motor_plan, depth: 12)
+  // The four M2 motor screws and the shaft end go through the floor
+  sketch screw_plan on xy(3) { screws = repeat(circle(d: 2.3), at: [[-934.24, 35.76], [-925.76, 35.76], [-934.24, 44.24], [-925.76, 44.24]]) + circle(d: 6, center: [-930, 40]) }
+  screw_holes = cut(screw_plan, depth: 6)
+  // Motor wires leave here
+  sketch wire_plan on xy(8.4) { outline = rect(7, 8, center: [-930, 28]) }
+  wire_slot = cut(wire_plan, depth: 5.4)
+}

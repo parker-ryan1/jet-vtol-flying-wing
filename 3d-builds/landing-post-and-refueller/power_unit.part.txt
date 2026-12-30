@@ -1,0 +1,12 @@
+partdown 3
+part "Fuse and fan timer" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 28 g
+  designation "40 A blade fuse holder, 2 A fan fuse 15 minute off-delay timer and fan pulse-loss alarm relay, 12 V"
+  color "#3a3f45"
+  // rough: one beside each battery. Each cooling fan has its own battery, fuse and timer, so one fault can't stop both. The relay hears the fan's own speed signal and sounds the buzzer if it stops
+  sketch side_plan on yz(79.6 mm) { body = rect(60 mm, 36 mm, center: [730 mm, 0]) }
+  body = extrude(side_plan, 7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Landing rangefinder" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Benewake TFmini-S"
+  mass 6 g
+  color "#30363c"
+  shape = import("ref_rangefinder.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

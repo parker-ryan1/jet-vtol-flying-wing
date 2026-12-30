@@ -1,0 +1,8 @@
+partdown 2
+part "Fuel valve bracket" {
+  material "6061-T6"
+  made by laser then bend
+  color "#b9bfc6"
+  shape = import("metal_valve_bracket.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

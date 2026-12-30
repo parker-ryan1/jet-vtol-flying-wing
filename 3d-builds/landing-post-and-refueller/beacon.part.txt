@@ -1,0 +1,16 @@
+partdown 3
+part "Beacon and siren" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 600 g
+  designation "24 V amber and red beacon with siren, IP65"
+  color "#e07b39"
+  // why: red means the engine may start, or fuel is moving. Stay back
+  // rough: overall size only
+  frame top = place(origin: [0 mm, 3600 mm, -895 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch base_plan on top { foot = rect(120 mm, 120 mm) }
+  foot = extrude(base_plan, 6 mm)
+  sketch lamp_plan on top { lamp = circle(d: 80 mm) }
+  lamp = extrude(lamp_plan, 150 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,9 @@
+partdown 3
+part "Front intake" {
+  material "321 stainless" (density: 0.0079 g/mm3, modulus: 193000 MPa, yield: 205 MPa)
+  made by spin then weld
+  or made by turn
+  color "#d3d6d8"
+  shape = import("metal_front_intake.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

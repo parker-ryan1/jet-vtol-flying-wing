@@ -1,0 +1,8 @@
+partdown 2
+part "Engine mount ring" {
+  material "6061-T6"
+  made by machine
+  color "#b9bfc6"
+  shape = import("metal_engine_mount.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

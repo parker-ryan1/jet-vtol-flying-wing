@@ -1,0 +1,28 @@
+partdown 2
+part "Gimbal carrier" {
+  material "321 stainless" (density: 0.0079 g/mm3, modulus: 193000 MPa, yield: 205 MPa)
+  made by form then weld
+  color "#b58a5c"
+  shape = import("hot_gimbal_carrier.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: a thin rib on the outside of each leg stops the flat legs bending
+  param rib: length = 2 in 1.5..3 "Rib thickness"
+  frame rib_plane = place(origin: [0, 0, 0], z: [-0.70710678, 0, 0.70710678], x: [0.70710678, 0, 0.70710678])
+  sketch rib_side on rib_plane {
+    web = polygon([[64.7, 98], [65.8, 98], [69, 103], [69.3, 173], [73.8, 190], [77, 201], [79, 210], [79.2, 224], [77.8, 226], [76.8, 208], [73.7, 200], [69.7, 190], [64.7, 175]])
+  }
+  web_solid = extrude(rib_side, rib, both: true)
+  webs = spin(web_solid, count: 4, about: y)
+  // why: this hoop spreads the leg loads around the ring, beside the slots for the nozzle ears
+  sketch hoop_side on xy { hoop = rect(3.5, 13, center: [62.55, 104]) }
+  hoop_band = revolve(hoop_side, axis: y)
+  // why: each leg widens toward the hoop, so its load has no sharp corner to gather at
+  frame foot_plane = place(origin: [45.043, 0, 45.043], z: [0.70710678, 0, 0.70710678], x: [0.70710678, 0, -0.70710678])
+  sketch foot_shape on foot_plane { foot = polygon([[-11, 97.5], [11, 97.5], [11, 110.5], [5, 128], [-5, 128], [-11, 110.5]]) }
+  foot_solid = extrude(foot_shape, 2.1)
+  feet = spin(foot_solid, count: 4, about: y)
+  // why: each leg is thicker where it turns into its bolt tab
+  sketch top_side on rib_plane { top_pad = polygon([[76.6, 214], [76.1, 222], [76.1, 248], [79.4, 248], [79.4, 238], [77.6, 224]]) }
+  top_solid = extrude(top_side, 10, both: true)
+  tops = spin(top_solid, count: 4, about: y)
+}

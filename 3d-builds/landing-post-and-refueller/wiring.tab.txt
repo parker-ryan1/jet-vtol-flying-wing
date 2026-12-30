@@ -1,0 +1,454 @@
+{
+ "title": "Wiring",
+ "about": "What each wire joins, on the post and in the plane",
+ "show": "model",
+ "format": "4.0",
+ "headline": "A cut wire stops it",
+ "note": "Click a row to see its wires. Lines show what joins what, not the route. Someone qualified must check and test it.",
+ "look": "back",
+ "faint": "rest",
+ "rows": [
+  {
+   "name": "Stops the engine",
+   "parts": [
+    "station.interlock_box",
+    "station.hold_body",
+    "station.lock_r_body",
+    "station.lock_l_body",
+    "station.probe_lift",
+    "station.safety_valves",
+    "station.platform",
+    "station.seated_sensor_r",
+    "station.seated_sensor_l",
+    "station.stop_box"
+   ],
+   "color": "red",
+   "value": "depends on state",
+   "note": "On the post: 3 stops, 3 pins, both seated sensors, probes home, valves shut, pipes dry, tank cap and level, platform. Any one stops the engine. From launch until the plane is seated again with its engine off, only the stops can.",
+   "zoom": true,
+   "marks": [
+    {
+     "from": [
+      "(station.hold_body.xmin + station.hold_body.xmax) / 2",
+      "(station.hold_body.ymin + station.hold_body.ymax) / 2",
+      "(station.hold_body.zmin + station.hold_body.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Rail pin in",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.lock_r_body.xmin + station.lock_r_body.xmax) / 2",
+      "(station.lock_r_body.ymin + station.lock_r_body.ymax) / 2",
+      "(station.lock_r_body.zmin + station.lock_r_body.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Shuttle pins in",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.probe_lift.xmin + station.probe_lift.xmax) / 2",
+      "(station.probe_lift.ymin + station.probe_lift.ymax) / 2",
+      "(station.probe_lift.zmin + station.probe_lift.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Probes home",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.safety_valves.xmin + station.safety_valves.xmax) / 2",
+      "(station.safety_valves.ymin + station.safety_valves.ymax) / 2",
+      "(station.safety_valves.zmin + station.safety_valves.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Valves shut, pipes dry",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.platform.xmin + station.platform.xmax) / 2",
+      "(station.platform.ymin + station.platform.ymax) / 2",
+      "(station.platform.zmin + station.platform.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Platform parked",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.post_tank.xmin + station.post_tank.xmax) / 2",
+      "(station.post_tank.ymin + station.post_tank.ymax) / 2",
+      "(station.post_tank.zmin + station.post_tank.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Cap shut, under 1 L",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.seated_sensor_r.xmin + station.seated_sensor_r.xmax) / 2",
+      "(station.seated_sensor_r.ymin + station.seated_sensor_r.ymax) / 2",
+      "(station.seated_sensor_r.zmin + station.seated_sensor_r.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Plane seated",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.stop_box.xmin + station.stop_box.xmax) / 2",
+      "(station.stop_box.ymin + station.stop_box.ymax) / 2",
+      "(station.stop_box.zmin + station.stop_box.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Low stop button",
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "name": "Launch and landing",
+   "parts": [
+    "station.seated_sensor_r",
+    "station.seated_sensor_l",
+    "station.hold_body",
+    "station.lock_r_body",
+    "station.lock_l_body",
+    "station.interlock_box"
+   ],
+   "color": "green",
+   "value": "5 states",
+   "note": "Parked, ready, launch, flying, seated. Pins pull only after the latch is proved. Flying ends only when both sensors feel the rail for 2 seconds. A broken stop wire, dead box or lost radio in flight still cuts the engine.",
+   "zoom": true
+  },
+  {
+   "name": "Stops the pump",
+   "parts": [
+    "station.fuel_pump",
+    "station.nozzle_sensor",
+    "station.overflow_bottle",
+    "station.ground_pin_r",
+    "station.ground_pin_l",
+    "station.post_tank"
+   ],
+   "color": "orange",
+   "value": "9 checks",
+   "note": "Stops, engine side off, nozzle under 60 °C, rail pin in, plane seated, probes in, grounding loop closed, tank under 33 °C, bottle and bund dry.",
+   "zoom": true,
+   "marks": [
+    {
+     "from": [
+      "(station.nozzle_sensor.xmin + station.nozzle_sensor.xmax) / 2",
+      "(station.nozzle_sensor.ymin + station.nozzle_sensor.ymax) / 2",
+      "(station.nozzle_sensor.zmin + station.nozzle_sensor.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Nozzle under 60 °C",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.ground_pin_r.xmin + station.ground_pin_r.xmax) / 2",
+      "(station.ground_pin_r.ymin + station.ground_pin_r.ymax) / 2",
+      "(station.ground_pin_r.zmin + station.ground_pin_r.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Grounding loop",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.post_tank.xmin + station.post_tank.xmax) / 2",
+      "(station.post_tank.ymin + station.post_tank.ymax) / 2",
+      "(station.post_tank.zmin + station.post_tank.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Under 33 °C",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.overflow_bottle.xmin + station.overflow_bottle.xmax) / 2",
+      "(station.overflow_bottle.ymin + station.overflow_bottle.ymax) / 2",
+      "(station.overflow_bottle.zmin + station.overflow_bottle.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Dry",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(station.fuel_pump.xmin + station.fuel_pump.xmax) / 2",
+      "(station.fuel_pump.ymin + station.fuel_pump.ymax) / 2",
+      "(station.fuel_pump.zmin + station.fuel_pump.zmax) / 2"
+     ],
+     "to": [
+      "(station.interlock_box.xmin + station.interlock_box.xmax) / 2",
+      "(station.interlock_box.ymin + station.interlock_box.ymax) / 2",
+      "(station.interlock_box.zmin + station.interlock_box.zmax) / 2"
+     ],
+     "text": "Pump power",
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "name": "Cooling blower",
+   "parts": [
+    "station.cooling_blower",
+    "station.blower_duct_r",
+    "station.blower_duct_l"
+   ],
+   "color": "blue",
+   "value": "own fuse",
+   "note": "Runs with everything else off, from the handheld panel.",
+   "zoom": true
+  },
+  {
+   "name": "Right battery",
+   "parts": [
+    "plane.battery_r",
+    "plane.arming_plug_r",
+    "plane.power_unit_r",
+    "plane.engine_box",
+    "plane.cooling_fan_r"
+   ],
+   "color": "green",
+   "value": "engine, fan",
+   "note": "Red plug, 40 A fuse, engine box. 2 A fuse and timer to the right cooling fan.",
+   "zoom": true,
+   "marks": [
+    {
+     "from": [
+      "(plane.battery_r.xmin + plane.battery_r.xmax) / 2",
+      "(plane.battery_r.ymin + plane.battery_r.ymax) / 2",
+      "(plane.battery_r.zmin + plane.battery_r.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_r.xmin + plane.power_unit_r.xmax) / 2",
+      "(plane.power_unit_r.ymin + plane.power_unit_r.ymax) / 2",
+      "(plane.power_unit_r.zmin + plane.power_unit_r.zmax) / 2"
+     ],
+     "text": "Battery",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.arming_plug_r.xmin + plane.arming_plug_r.xmax) / 2",
+      "(plane.arming_plug_r.ymin + plane.arming_plug_r.ymax) / 2",
+      "(plane.arming_plug_r.zmin + plane.arming_plug_r.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_r.xmin + plane.power_unit_r.xmax) / 2",
+      "(plane.power_unit_r.ymin + plane.power_unit_r.ymax) / 2",
+      "(plane.power_unit_r.zmin + plane.power_unit_r.zmax) / 2"
+     ],
+     "text": "Red plug",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.engine_box.xmin + plane.engine_box.xmax) / 2",
+      "(plane.engine_box.ymin + plane.engine_box.ymax) / 2",
+      "(plane.engine_box.zmin + plane.engine_box.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_r.xmin + plane.power_unit_r.xmax) / 2",
+      "(plane.power_unit_r.ymin + plane.power_unit_r.ymax) / 2",
+      "(plane.power_unit_r.zmin + plane.power_unit_r.zmax) / 2"
+     ],
+     "text": "40 A",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.cooling_fan_r.xmin + plane.cooling_fan_r.xmax) / 2",
+      "(plane.cooling_fan_r.ymin + plane.cooling_fan_r.ymax) / 2",
+      "(plane.cooling_fan_r.zmin + plane.cooling_fan_r.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_r.xmin + plane.power_unit_r.xmax) / 2",
+      "(plane.power_unit_r.ymin + plane.power_unit_r.ymax) / 2",
+      "(plane.power_unit_r.zmin + plane.power_unit_r.zmax) / 2"
+     ],
+     "text": "2 A, timer",
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "name": "Left battery",
+   "parts": [
+    "plane.battery_l",
+    "plane.arming_plug_l",
+    "plane.power_unit_l",
+    "plane.flight_computer",
+    "plane.cooling_fan_l",
+    "plane.roll_motor_r",
+    "plane.roll_motor_l"
+   ],
+   "color": "purple",
+   "value": "computer, fans",
+   "note": "Red plug, 40 A fuse, both roll fan controllers, two regulators, computer. 2 A fuse and timer to the left cooling fan.",
+   "zoom": true,
+   "marks": [
+    {
+     "from": [
+      "(plane.battery_l.xmin + plane.battery_l.xmax) / 2",
+      "(plane.battery_l.ymin + plane.battery_l.ymax) / 2",
+      "(plane.battery_l.zmin + plane.battery_l.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_l.xmin + plane.power_unit_l.xmax) / 2",
+      "(plane.power_unit_l.ymin + plane.power_unit_l.ymax) / 2",
+      "(plane.power_unit_l.zmin + plane.power_unit_l.zmax) / 2"
+     ],
+     "text": "Battery",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.arming_plug_l.xmin + plane.arming_plug_l.xmax) / 2",
+      "(plane.arming_plug_l.ymin + plane.arming_plug_l.ymax) / 2",
+      "(plane.arming_plug_l.zmin + plane.arming_plug_l.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_l.xmin + plane.power_unit_l.xmax) / 2",
+      "(plane.power_unit_l.ymin + plane.power_unit_l.ymax) / 2",
+      "(plane.power_unit_l.zmin + plane.power_unit_l.zmax) / 2"
+     ],
+     "text": "Red plug",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.flight_computer.xmin + plane.flight_computer.xmax) / 2",
+      "(plane.flight_computer.ymin + plane.flight_computer.ymax) / 2",
+      "(plane.flight_computer.zmin + plane.flight_computer.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_l.xmin + plane.power_unit_l.xmax) / 2",
+      "(plane.power_unit_l.ymin + plane.power_unit_l.ymax) / 2",
+      "(plane.power_unit_l.zmin + plane.power_unit_l.zmax) / 2"
+     ],
+     "text": "Computer",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.cooling_fan_l.xmin + plane.cooling_fan_l.xmax) / 2",
+      "(plane.cooling_fan_l.ymin + plane.cooling_fan_l.ymax) / 2",
+      "(plane.cooling_fan_l.zmin + plane.cooling_fan_l.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_l.xmin + plane.power_unit_l.xmax) / 2",
+      "(plane.power_unit_l.ymin + plane.power_unit_l.ymax) / 2",
+      "(plane.power_unit_l.zmin + plane.power_unit_l.zmax) / 2"
+     ],
+     "text": "2 A, timer",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.roll_motor_r.xmin + plane.roll_motor_r.xmax) / 2",
+      "(plane.roll_motor_r.ymin + plane.roll_motor_r.ymax) / 2",
+      "(plane.roll_motor_r.zmin + plane.roll_motor_r.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_l.xmin + plane.power_unit_l.xmax) / 2",
+      "(plane.power_unit_l.ymin + plane.power_unit_l.ymax) / 2",
+      "(plane.power_unit_l.zmin + plane.power_unit_l.zmax) / 2"
+     ],
+     "text": "Roll fan",
+     "arrow": true
+    },
+    {
+     "from": [
+      "(plane.roll_motor_l.xmin + plane.roll_motor_l.xmax) / 2",
+      "(plane.roll_motor_l.ymin + plane.roll_motor_l.ymax) / 2",
+      "(plane.roll_motor_l.zmin + plane.roll_motor_l.zmax) / 2"
+     ],
+     "to": [
+      "(plane.power_unit_l.xmin + plane.power_unit_l.xmax) / 2",
+      "(plane.power_unit_l.ymin + plane.power_unit_l.ymax) / 2",
+      "(plane.power_unit_l.zmin + plane.power_unit_l.zmax) / 2"
+     ],
+     "text": "Roll fan",
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "name": "Safety receiver",
+   "parts": [
+    "plane.shutoff_valve"
+   ],
+   "color": "yellow",
+   "value": "fuel shutoff",
+   "note": "On its own regulator. It holds the spring-shut valve open with 12 V from either battery. Lost signal or power shuts it and opens the engine's shutdown input.",
+   "zoom": true
+  },
+  {
+   "name": "Alarms",
+   "parts": [
+    "plane.heat_switch_bay",
+    "plane.heat_switch_tail"
+   ],
+   "color": "gray",
+   "value": "buzzer, lamp",
+   "note": "Two heat switches in line open at 55 °C. Each cooling fan's pulse wire goes to its own relay, fed by the other battery.",
+   "zoom": true
+  }
+ ]
+}

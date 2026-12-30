@@ -1,0 +1,10 @@
+partdown 2
+part "Fuel flow sensor" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "BIO-TECH FCH-m-POM-LC, 3 mm nozzle (optional)"
+  mass 35 g
+  color "#d8dadc"
+  shape = import("ref_fuel_flow_sensor.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

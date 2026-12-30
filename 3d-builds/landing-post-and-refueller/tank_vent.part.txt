@@ -1,0 +1,10 @@
+partdown 3
+part "Tank vent" {
+  material "304 stainless"
+  made by bend then weld
+  color "#8b949c"
+  // why: lets the tank breathe high up at the back, through a flame arrester, away from the jet and the electrics
+  pipe = tube(along: [[-60 mm, 1300.2 mm, -1250 mm], [-60 mm, 1640 mm, -1250 mm], [-60 mm, 1640 mm, -1440 mm]], d: 12 mm, wall: 1 mm, bend: 30 mm)
+  arrester = tube(along: [[-60 mm, 1640 mm, -1440 mm], [-60 mm, 1640 mm, -1500 mm]], d: 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

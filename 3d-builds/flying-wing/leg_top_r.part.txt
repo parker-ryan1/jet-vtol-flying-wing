@@ -1,0 +1,10 @@
+partdown 2
+part "Leg, top right" {
+  material "Carbon foam-core plate" (density: 0.000592 g/mm3, modulus: 36000 MPa, yield: 217 MPa)
+  made by cnc_router
+  or made by waterjet
+  color "#23262a"
+  // why: 8 mm sheet with 1.4 mm carbon skins, since thinner skins bend too much in a hard landing
+  shape = import("leg_top_r.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

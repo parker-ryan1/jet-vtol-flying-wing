@@ -1,0 +1,15 @@
+partdown 2
+part "Spar frame" {
+  material "6061-T6"
+  made by machine
+  color "#b9bfc6"
+  shape = import("metal_spar_frame.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge_r = place(origin: [512.3, 15, 10.2], z: [0.961090, -0.275877, 0.014082], x: [0.014650, 0.000000, -0.999893])
+  frame cool_hub_r = place(origin: [32.2162, 588, 79.7378], z: [0.374595, 0.000000, 0.927188], x: [0.000000, 1.000000, 0.000000])
+  frame hinge_l = place(origin: [-512.3, 15, 10.2], z: [0.961090, 0.275877, -0.014082], x: [-0.014650, 0.000000, -0.999893])
+  frame cool_hub_l = place(origin: [-32.2162, 588, 79.7378], z: [-0.374595, 0.000000, 0.927188], x: [0.000000, 1.000000, 0.000000])
+  frame gimbal_yaw_pin = place(origin: [0, 70, 0], z: [0.000000, 0.000000, 1.000000], x: [0.000000, 1.000000, 0.000000])
+  frame roll_hub_r = place(origin: [930, 40, 15], z: [0.000000, 0.000000, 1.000000], x: [0.000000, 1.000000, 0.000000])
+  frame roll_hub_l = place(origin: [-930, 40, 15], z: [0.000000, 0.000000, 1.000000], x: [0.000000, 1.000000, 0.000000])
+}

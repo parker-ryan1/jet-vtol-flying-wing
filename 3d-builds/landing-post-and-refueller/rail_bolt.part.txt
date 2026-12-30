@@ -1,0 +1,16 @@
+partdown 3
+part "Rail bolt" {
+  material "Alloy steel 12.9" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  bought
+  param long = 25 mm in 20..40 mm "Length under the head"
+  designation "ISO 4762 M5 x {long:mm} socket screw, 12.9, with thread lock"
+  color "#3a3f45"
+  // rough: thread not drawn
+  sketch shank_plan on xy(-104 mm) { shank = circle(d: 4.2 mm) }
+  shank = extrude(shank_plan, long)
+  sketch head_plan on xy(-109 mm) { head = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm)
+  sketch key_plan on xy(-106.5 mm) { key = ngon(6, across: 4 mm) }
+  key_hole = cut(key_plan, depth: 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

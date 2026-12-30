@@ -1,0 +1,12 @@
+partdown 3
+part "Sealed tank cap" {
+  material "6061-T6"
+  made by turn
+  color "#c0392b"
+  // why: this neck used to be the only vent, and spilled fuel with the nose up. Now it is shut with an O-ring
+  sketch plug_plan on xy(50 mm) { plug = circle(d: 11.9 mm, center: [145 mm, 500 mm]) }
+  plug = extrude(plug_plan, 9 mm)
+  sketch flange_plan on xy(58 mm) { flange = circle(d: 19 mm, center: [145 mm, 500 mm]) }
+  flange = extrude(flange_plan, 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

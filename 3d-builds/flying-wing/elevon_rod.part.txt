@@ -1,0 +1,10 @@
+partdown 2
+part "Elevon push-rod" {
+  material "304 stainless"
+  made by saw
+  color "#c9ccd0"
+  rod = tube(along: [[638.7, -38, -27], [638.9, 46.7, -20]], d: 2)
+  frame horn_end = place(origin: [638.7, -38, -27], z: [0.002353, 0.996600, 0.082364], x: [-0.999997, 0.002361, 0.000000])
+  frame arm_end = place(origin: [638.9, 46.7, -20], z: [0.002353, 0.996600, 0.082364], x: [-0.999997, 0.002361, 0.000000])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

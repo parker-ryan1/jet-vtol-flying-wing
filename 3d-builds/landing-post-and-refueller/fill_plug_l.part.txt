@@ -1,0 +1,12 @@
+partdown 3
+part "Fill fitting plug left" {
+  material "PETG"
+  made by print(walls: 3, infill: 20)
+  color "#c3cad1"
+  // why: cut from the body's own skin, so the belly stays smooth over the hole
+  shape = import("c2la.step")
+  sketch round_plan on xy { round = circle(d: 17.6 mm, center: [-106 mm, 356 mm]) }
+  round_cut = cut(round_plan, outside: true)
+  top = cut(above: xy(-82 mm))
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

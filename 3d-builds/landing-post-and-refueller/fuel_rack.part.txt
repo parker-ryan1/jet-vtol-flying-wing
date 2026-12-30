@@ -1,0 +1,51 @@
+partdown 3
+part "Fuel rack and bund" {
+  material "304 stainless"
+  made by laser then bend then weld
+  color "#9aa1a8"
+  // why: hangs on the back of the post. The tray under everything reaches out below the filler and holds 17 litres, over twice what the tank holds, so a leak stays in it
+  sketch arm_side on yz(48 mm) { arm = polygon([[560 mm, -955 mm], [760 mm, -955 mm], [760 mm, -1035 mm], [799 mm, -1045 mm], [799 mm, -1430 mm], [745 mm, -1430 mm]]) }
+  arm_right = extrude(arm_side, 12 mm)
+  arm_left = mirror(arm_right, across: yz)
+  sketch pad_plan on xy(-963 mm) { pad = rect(120 mm, 200 mm, center: [0, 660 mm]) - repeat(circle(d: 11 mm), at: [[0, 600 mm], [0, 750 mm]]) }
+  pad = extrude(pad_plan, 8 mm)
+  frame walls_at = place(origin: [0.0 mm, 798 mm, -1235 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch walls_plan on walls_at { outline = rect(680 mm, 390 mm, corner: 4 mm) }
+  walls = extrude(walls_plan, 80 mm)
+  frame rim = place(origin: [0 mm, 880 mm, -1235 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch hollow_plan on rim { room = rect(676 mm, 386 mm, corner: 3 mm) }
+  hollow = cut(hollow_plan, depth: 79 mm)
+  // Stands for the tank
+  frame beam_1_at = place(origin: [0.0 mm, 762 mm, -1052.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch beam_1_plan on beam_1_at { outline = rect(672 mm, 8 mm) }
+  beam_1 = extrude(beam_1_plan, 36.5 mm)
+  frame beam_2_at = place(origin: [0.0 mm, 762 mm, -1184.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch beam_2_plan on beam_2_at { outline = rect(672 mm, 8 mm) }
+  beam_2 = extrude(beam_2_plan, 36.5 mm)
+  frame beam_3_at = place(origin: [0.0 mm, 750 mm, -1426.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch beam_3_plan on beam_3_at { outline = rect(672 mm, 8 mm) }
+  beam_3 = extrude(beam_3_plan, 48.5 mm)
+  frame lip_at = place(origin: [0.0 mm, 868 mm, -1432.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch lip_plan on lip_at { outline = rect(680 mm, 7 mm) }
+  lip = extrude(lip_plan, 10 mm)
+  frame leg_a_at = place(origin: [-70.0 mm, 799 mm, -1215.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch leg_a_plan on leg_a_at { outline = rect(20 mm, 170 mm) }
+  leg_a = extrude(leg_a_plan, 241 mm)
+  frame leg_b_at = place(origin: [70.0 mm, 799 mm, -1215.0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch leg_b_plan on leg_b_at { outline = rect(20 mm, 170 mm) }
+  leg_b = extrude(leg_b_plan, 241 mm)
+  sketch light_side on yz(-90 mm) { light = rect(150 mm, 110 mm, center: [950 mm, -1215 mm], corner: 10 mm) }
+  lightening = cut(light_side, depth: 180 mm, from: -180 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the shield's two lower bolts go through this tab, so the rack, the shield and the post are one
+  sketch tab_side on yz(-60 mm) { tab = polygon([[740 mm, -1016.5 mm], [740 mm, -1011.5 mm], [925 mm, -1011.5 mm], [925 mm, -1016.5 mm]]) }
+  tab = extrude(tab_side, 120 mm)
+  sketch tab_hole_plan on xy(-1020 mm) { holes = repeat(circle(d: 8.5 mm), at: [[-35 mm, 905 mm], [35 mm, 905 mm]]) }
+  tab_holes = cut(tab_hole_plan, depth: 14 mm, from: -14 mm)
+  // Plates on top of the two legs, tapped M6 for the tank's feet
+  frame seat_at = place(origin: [0, 1034 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch seat_plan on seat_at { seats = repeat(rect(52 mm, 170 mm), at: [[-86 mm, 1215 mm], [86 mm, 1215 mm]]) }
+  seats = extrude(seat_plan, 6 mm)
+  sketch seat_tap_plan on seat_at { taps = repeat(circle(d: 5 mm), at: [[-99 mm, 1180 mm], [-99 mm, 1250 mm], [99 mm, 1180 mm], [99 mm, 1250 mm]]) }
+  seat_taps = cut(seat_tap_plan, depth: 20 mm, from: -10 mm)
+}

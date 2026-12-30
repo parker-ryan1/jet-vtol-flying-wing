@@ -1,0 +1,8 @@
+partdown 2
+part "Longeron, top" {
+  material "6061-T6"
+  made by saw then mill
+  color "#b9bfc6"
+  shape = import("metal_longeron_top.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

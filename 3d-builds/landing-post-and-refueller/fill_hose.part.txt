@@ -1,0 +1,10 @@
+partdown 3
+part "Filling hose" {
+  material "FKM fuel hose" (density: 0.0019 g/mm3, modulus: 8 MPa, yield: 8 MPa)
+  bought
+  designation "FKM fuel hose, 7 x 10 mm, with a one-way valve"
+  color "#2b2f34"
+  // why: the one-way valve stops the tank draining back if a socket leaks
+  hose = tube(along: [[61 mm, 357 mm, -110.4 mm], [61 mm, 357 mm, -86 mm], [106 mm, 356 mm, -74 mm], [106 mm, 356 mm, -58.2 mm]], d: 10 mm, wall: 1.5 mm, bend: 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

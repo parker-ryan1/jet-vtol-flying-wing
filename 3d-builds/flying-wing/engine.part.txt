@@ -1,0 +1,10 @@
+partdown 2
+part "JetCat P250-PRO-S turbojet" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "JetCat P250-PRO-S-V2 RC set, 81152-0280"
+  mass 2160 g
+  color "#8f959b"
+  shape = import("ref_turbojet_p250_pro_s.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

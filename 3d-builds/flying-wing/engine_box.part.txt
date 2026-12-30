@@ -1,0 +1,12 @@
+partdown 2
+part "JetCat interface box" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation ""
+  mass 30 g
+  color "#7a2f2f"
+  // rough: overall size only
+  sketch box_plan on xy(-87.5) { outline = rect(34, 30, center: [-78, 670], corner: 2) }
+  box = extrude(box_plan, 9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Belly rail" {
+  material "7075-T6"
+  made by machine
+  color "#b9bfc6"
+  // why: runs along the belly and slides in the mast's track. It is a T: the web passes the slot, the head stays behind it. It is also the skid for a belly landing on grass, so its front end slopes up
+  sketch web_side on yz(-2 mm) { web = polygon([[140 mm, -88.0 mm], [200 mm, -91.8 mm], [260 mm, -96.1 mm], [340 mm, -102.2 mm], [430 mm, -108.9 mm], [480 mm, -112.1 mm], [540 mm, -114.9 mm], [600 mm, -115.9 mm], [636 mm, -115.4 mm], [636 mm, -140 mm], [604 mm, -164 mm], [140 mm, -164 mm]]) }
+  web = extrude(web_side, 4 mm)
+  sketch head_side on yz(-20 mm) { head = polygon([[146 mm, -162 mm], [601 mm, -162 mm], [604 mm, -163 mm], [604 mm, -165 mm], [598 mm, -166 mm], [146 mm, -166 mm], [140 mm, -165 mm], [140 mm, -163 mm]]) }
+  head = extrude(head_side, 40 mm)
+  // why: this foot only rests against the spar frame. A pin runs through the frame there, so it can't take a bolt
+  sketch rest_side on yz(-5 mm) { rest_foot = rect(26 mm, 28 mm, center: [246 mm, -102 mm]) }
+  rest_foot = extrude(rest_side, 10 mm)
+  // why: three feet pass through slots in the skin and bolt up into the metal frame, so the printed body carries none of the load
+  sketch feet_side on yz(-7 mm) { feet = rect(38 mm, 34 mm, center: [315 mm, -105 mm]) + rect(54 mm, 35 mm, center: [452 mm, -105.5 mm]) + rect(26 mm, 36 mm, center: [618 mm, -106 mm]) }
+  feet = extrude(feet_side, 14 mm)
+  // why: the seat that stands on the shuttle
+  sketch heel_side on yz(-14 mm) { heel = rect(6 mm, 29 mm, center: [143 mm, -117.5 mm]) }
+  heel = extrude(heel_side, 28 mm)
+  sketch window_side on yz(3 mm) { window = repeat(slot(from: [-22 mm, -133 mm], to: [22 mm, -133 mm], width: 26 mm), at: [[196 mm, 0], [284 mm, 0], [372 mm, 0], [540 mm, 0]]) }
+  windows = cut(window_side, depth: 6 mm)
+  // why: each bolt goes up through the rail from below, where a long key can reach it. The wide part lets its head in
+  sketch bolt_plan on xy(-80 mm) { bolts = repeat(circle(d: 5.3 mm), at: [[0, 303 mm], [0, 327 mm], [0, 434 mm], [0, 452 mm], [0, 470 mm], [0, 611 mm], [0, 625 mm]]) }
+  bolt_holes = cut(bolt_plan, depth: 40 mm)
+  sketch head_plan on xy(-104 mm) { heads = repeat(circle(d: 9.2 mm), at: [[0, 303 mm], [0, 327 mm], [0, 434 mm], [0, 452 mm], [0, 470 mm], [0, 611 mm], [0, 625 mm]]) }
+  head_holes = cut(head_plan, depth: 70 mm)
+  // why: the hold-down pin in the mast's track goes in here and keeps the plane down until it is let go
+  sketch pin_plan on xy(-159.5 mm) { pin_hole = circle(d: 9 mm, center: [0, 210 mm]) }
+  pin_hole = cut(pin_plan, depth: 20 mm)
+  // why: one leg of the lifting sling hooks on here, well above the balance point when the nose is up
+  lift_hole = cut(along: [[-5 mm, 590 mm, -136 mm], [5 mm, 590 mm, -136 mm]], d: 8.5 mm)
+  // The two fuel socket brackets bolt on here
+  bracket_hole_1 = cut(along: [[-5 mm, 346 mm, -114.4 mm], [5 mm, 346 mm, -114.4 mm]], d: 4.3 mm)
+  bracket_hole_2 = cut(along: [[-5 mm, 369 mm, -114.4 mm], [5 mm, 369 mm, -114.4 mm]], d: 4.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

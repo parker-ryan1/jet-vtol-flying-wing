@@ -1,0 +1,10 @@
+partdown 2
+part "Battery right" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Gens Ace 3S 3300 mAh 45C LiPo"
+  mass 263 g
+  color "#2f6fb3"
+  shape = import("ref_battery_r.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

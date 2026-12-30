@@ -1,0 +1,10 @@
+partdown 2
+part "GPS and compass" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Holybro Micro M10 GPS, IST8308, no case"
+  mass 14 g
+  color "#3b4a55"
+  shape = import("ref_gps_compass.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

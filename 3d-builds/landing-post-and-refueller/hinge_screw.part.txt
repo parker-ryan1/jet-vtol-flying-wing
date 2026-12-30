@@ -1,0 +1,10 @@
+partdown 3
+part "Hinge cross screw" {
+  material "304 stainless"
+  bought
+  designation "M2.5 x 14 button screw, stainless"
+  color "#8b949c"
+  // rough: thread not drawn
+  shank = tube(along: [[30 mm, 4 mm, 0], [30 mm, -10 mm, 0]], d: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

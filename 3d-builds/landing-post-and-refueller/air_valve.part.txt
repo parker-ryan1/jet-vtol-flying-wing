@@ -1,0 +1,14 @@
+partdown 3
+part "Pipe air valve" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 180 g
+  designation "Stainless vacuum breaker with FKM seal, spring-shut, opens at 5 kPa suction, with a flame arrester"
+  color "#e8c547"
+  // why: sits at the highest point of each fuel line. A spring keeps it shut while fuel is pumped, and it lets air in when the pump sucks the line empty
+  // rough: overall size only
+  sketch block_plan on xy(-392 mm) { block = rect(26 mm, 20 mm, center: [42 mm, 2072 mm], corner: 2 mm) }
+  block = extrude(block_plan, 22 mm)
+  arrester = tube(along: [[42 mm, 2081 mm, -382 mm], [42 mm, 2130 mm, -382 mm]], d: 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

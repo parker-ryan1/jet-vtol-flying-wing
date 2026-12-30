@@ -1,0 +1,15 @@
+partdown 3
+part "Elevon balance arm" {
+  material "6061-T6"
+  made by waterjet then drill
+  color "#b9bfc6"
+  // why: holds the weight ahead of the hinge line, so the elevon has no wish to swing when the wing shakes. The weight sits in the hollow end and a screw goes right through it
+  sketch side on xy(-2 mm) {
+    bar = rect(40 mm, 8 mm, center: [-4 mm, 0])
+    cradle = circle(d: 7.0 mm, center: [18.5 mm, 0])
+    outline = bar - cradle
+  }
+  plate = extrude(side, 4 mm)
+  screw_hole = cut(along: [[2 mm, 0, 0], [18.5 mm, 0, 0]], d: 2.05 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

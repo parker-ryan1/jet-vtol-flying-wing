@@ -1,0 +1,15 @@
+partdown 3
+part "Gutter and drain pipe" {
+  material "304 stainless"
+  made by bend then weld
+  color "#9aa1a8"
+  // why: carries spilled fuel to the closed drum beside the pad. The pipe is in the slab, so there is nothing to trip on. A mesh in the pipe stops a flame following the fuel
+  sketch channel_side on yz(-600 mm) { channel = polygon([[-20 mm, 919 mm], [-20 mm, 921 mm], [-66 mm, 921 mm], [-66 mm, 959 mm], [-2 mm, 959 mm], [-2 mm, 961 mm], [-68 mm, 961 mm], [-68 mm, 919 mm]]) }
+  channel = extrude(channel_side, 1200 mm)
+  sketch end_side on yz(-602 mm) { end = rect(48 mm, 42 mm, center: [-44 mm, 940 mm]) }
+  end_1 = extrude(end_side, 2 mm)
+  end_2 = mirror(end_1, across: yz)
+  pipe = tube(along: [[601 mm, -53 mm, 940 mm], [2180 mm, -94.5 mm, 940 mm]], d: 40 mm, wall: 1.5 mm)
+  outlet_hole = cut(along: [[590 mm, -52.7 mm, 940 mm], [620 mm, -53.5 mm, 940 mm]], d: 36 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

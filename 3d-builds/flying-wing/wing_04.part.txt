@@ -1,0 +1,11 @@
+partdown 2
+part "Wing piece 4" {
+  material "LW-PLA-HT" (density: 0.0007 g/mm3, modulus: 1000 MPa, yield: 12 MPa)
+  made by print(walls: 2, infill: 3)
+  or made by print(walls: 2, infill: 3), material "PETG"
+  mass 132 g
+  color "#eef0f1"
+  // why: the stated weight is the printed core plus its glass and epoxy skin
+  shape = import("w2.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Elevon trim weight, tungsten" {
+  material "Tungsten alloy" (density: 0.0175 g/mm3, modulus: 340000 MPa, yield: 550 MPa)
+  made by saw then drill
+  color "#5a5f66"
+  param out = 42 mm in 13..42 mm "Outer end, cut shorter until the elevon balances"
+  sketch end on xy(-33 mm) { rod = circle(d: 7.0 mm, center: [18.5 mm, 0]) }
+  rod = extrude(end, out + 33 mm)
+  cross_hole = cut(along: [[10 mm, 0, 0], [26 mm, 0, 0]], d: 2.7 mm)
+  sketch sink_plan on yz(20.4 mm) { sink = circle(d: 5 mm) }
+  sink = cut(sink_plan, depth: 3 mm, from: -3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

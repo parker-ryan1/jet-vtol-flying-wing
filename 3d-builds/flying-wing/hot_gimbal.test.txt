@@ -1,0 +1,78 @@
+{
+ "title": "Hot gimbal",
+ "format": "3.156",
+ "target": 2,
+ "body": "gimbal_carrier",
+ "inputs": [
+  "engine.grams",
+  "gimbal_nozzle.ysize"
+ ],
+ "partMaterial": "321 stainless",
+ "madeFor": {
+  "loads": "source=dr9qqn828530393;axis=y;parts=05ddk,1,0 0e5qy,1,0 0ox9h,2,0 19wbm,1,0 1j768,1,0 1k9y3,1,1 1pv51,2,0 249og,1,0 29g3b,1,0 2ex46,1,0 3bm74,2,0 3r5tn,1,0 3srdi,1,0 4se0q,1,0 4vyfw,2,0 58uz6,2,0 6vlh4,1,0 7578l,1,0 787uy,1,0 78qkb,1,0 7emi6,1,1 7rxul,1,1 81vbv,1,1 82h70,2,0 8d0e7,1,1 8prdd,1,0 8trvt,1,0 agi5c,1,0 akqji,2,0 b0gvb,1,1 byr8u,1,0 c1ogq,1,1 cdwlw,1,0 ceulf,1,0 czdxp,1,1 dao1p,2,2 f4xs9,1,0 favhf,2,0 fd3m7,1,0 fmins,2,0 fmwyd,2,0 gciy1,1,1 gye6m,1,0 gz1pb,2,0 hkofn,1,0 htvj4,1,0 hv4l3,2,0 i51z7,1,0 i7r7o,1,0 iow3f,1,0 iv1p3,2,0 j0loz,2,0 jff6g,1,0 jociw,1,0 ky0ay,1,0 l64zo,1,0 lfbi6,1,1 ms2jt,2,0 n4c00,1,0 njg1h,1,0 obs9t,1,1 oxrg4,1,0 oxzdc,1,0 puum4,2,2 q0n7t,1,0 qgcrc,1,0 qxvay,1,0 r5yf5,1,0 rnq99,1,1 s0osz,1,1 tci8a,1,0 tflb6,1,0 tpnm9,1,0 tr0js,1,0 u1ivv,1,0 uq8pf,2,0 us9jj,1,0 vebaq,1,0 vhbyr,1,0 vit34,1,0 vm1pf,1,1 vo0nm,1,0 vqxrv,2,0 wzfwc,1,0 xervp,1,0 z97rw,1,0 zb3qk,1,0 zm4dk,2,0 ztqcu,2,0;1k9y3:contact=-65.1,65.1,0,65.1 -3,248,-0.3,122 -65.1,65.1,-65.1,65.1;7emi6:contact=-65.1,65.1,-59.9,59.9 -3,248,50,248 -65.1,65.1,-59.9,59.9;7rxul:contact=-65.1,65.1,-45.8,45.9 -3,248,110,248 -65.1,65.1,-45.9,45.9;81vbv:contact=-65.1,65.1,-65.1,65.1 -3,248,-3,75 -65.1,65.1,-43.6,44;8d0e7:contact=-65.1,65.1,-65.1,65.1 -3,248,112,248 -65.1,65.1,-65.1,65.1;b0gvb:contact=-65.1,65.1,50,65.1 -3,248,-1,97.5 -65.1,65.1,20.5,61.5;c1ogq:contact=-65.1,65.1,-65.1,65.1 -3,248,2,96 -65.1,65.1,-65.1,65.1;czdxp:contact=-65.1,65.1,-52,52 -3,248,62,78 -65.1,65.1,-52,52;dao1p:contact=-65.1,65.1,-65.1,61,-61,65.1 -3,248,142.5,142.5,150.5,150.5 -65.1,65.1,31.6,31.6,34.1,34.1;gciy1:contact=-65.1,65.1,-65.1,0 -3,248,-0.3,122 -65.1,65.1,-65.1,65.1;lfbi6:contact=-65.1,65.1,-65.1,65.1 -3,248,221.4,248 -65.1,65.1,-65.1,65.1;obs9t:contact=-65.1,65.1,0,65.1 -3,248,122,248 -65.1,65.1,-65.1,65.1;puum4:contact=-65.1,65.1,-65.1,62,-62,65.1 -3,248,71.9,71.9,146.6,146.6 -65.1,65.1,34.1,34.1,39.6,39.6;rnq99:contact=-65.1,65.1,-65.1,-50 -3,248,-1,97.5 -65.1,65.1,20.5,61.5;s0osz:contact=-65.1,65.1,-65.1,65.1 -3,248,112,248 -65.1,65.1,-65.1,65.1;vm1pf:contact=-65.1,65.1,-65.1,0 -3,248,122,248 -65.1,65.1,-65.1,65.1;lfbi6:material=6061-T6;vm1pf:material=LW-PLA-HT;7emi6:material=321 stainless;8d0e7:material=321 stainless;s0osz:material=Ceramic fibre, foil faced;obs9t:material=LW-PLA-HT;engine.grams=2160;gimbal_nozzle.ysize=105;gciy1:layout=34200,0,-100,60.9,0,130.1,251,130.1;1k9y3:layout=34200,0,100,60.9,0,130.1,251,130.1;7emi6:layout=29500,0,0,173,0,130.1,251,130.1;c1ogq:layout=17900,0,0,49,0,130.1,251,130.1;19wbm:layout=39300,0,0.1,461.4,0,130.1,251,130.1;81vbv:layout=14600,0,0,22.5,0.2,130.1,251,130.1;making=18s1aok;weighed=1b8xde3,qhhciq;#=1mgh91s",
+  "touches": "0=1;0:lfbi6=1;0:vm1pf=1;0:7emi6=0.73;0:8d0e7=1;0:s0osz=1;1=1;1:lfbi6=1;1:vm1pf=1;1:7emi6=0.74;1:8d0e7=1;1:s0osz=1;2=1;2:lfbi6=1;2:obs9t=1;2:7emi6=0.71;2:8d0e7=1;2:s0osz=1;3=1;3:lfbi6=1;3:obs9t=1;3:7emi6=0.73;3:8d0e7=1;3:s0osz=1;4=1;4:gciy1=0.77;4:1k9y3=0.77;4:7emi6=0.48;4:c1ogq=1;5=1;5:gciy1=0.77;5:1k9y3=0.77;5:7emi6=0.45;5:c1ogq=1",
+  "strength": "formed=form and weld;settings=1o5yncp;layers=;figures=3796256996;yield=205",
+  "answer": "source=dr9qqn828530393;axis=y;solid=769161204;strength=48200474;up=[0,1,0];asked=3765401339;seconds=17"
+ },
+ "partBox": [
+  [-65.05,-3,-65.05],
+  [65.05,248,65.05]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "allowances": [
+  {
+   "name": "at 500 °C",
+   "strength": 0.6,
+   "stiffness": 0.8
+  },
+  {
+   "name": "welds",
+   "strength": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Bolt 1",
+   "faces": [
+    "tops flat [0,1,0] from [-65.05,248,-65.05] to [-50.28,248,-50.28] 0t7z-kx01-43-1vsj-7abl-@mzld"
+   ]
+  },
+  {
+   "name": "Bolt 2",
+   "faces": [
+    "tops flat [0,1,0] from [-65.05,248,50.28] to [-50.28,248,65.05] 0t7z-bqqz-43-gvi0-7abl-@71vm"
+   ]
+  },
+  {
+   "name": "Bolt 3",
+   "faces": [
+    "tops flat [0,1,0] from [50.28,248,-65.05] to [65.05,248,-50.28] 0t7z-e7qj-43-gvi0-1vsj-@0gg0"
+   ]
+  },
+  {
+   "name": "Bolt 4",
+   "faces": [
+    "top_solid flat [0,1,0] from [50.28,248,50.28] to [65.05,248,65.05] 0t7z-lpm3-43-@vdnc"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pin top",
+   "faces": [
+    "shape hole [0,0,1] from [-2.1,67.9,59.96] to [2.1,72.1,63.4] 0t7z-bt4j-254-0zc0"
+   ],
+   "newtons": [25,-125,0],
+   "supports": false
+  },
+  {
+   "name": "Pin bottom",
+   "faces": [
+    "shape hole [0,0,1] from [-2.1,67.9,-63.4] to [2.1,72.1,-59.96] 0t7z-m3x4-254-0zc0"
+   ],
+   "newtons": [25,-125,0],
+   "supports": false
+  }
+ ]
+}

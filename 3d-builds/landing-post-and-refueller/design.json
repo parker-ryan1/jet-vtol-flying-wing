@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T18:10:00Z"
+ },
+ "title": "Jet VTOL with landing post and built-in refueller",
+ "units": "engineering",
+ "up": "y",
+ "couldInjure": true,
+ "risks": [
+  "injury",
+  "weight"
+ ],
+ "suggest": [
+  {
+   "title": "Check tail heat",
+   "about": "Estimate how hot the new tail gets by the nozzle"
+  },
+  {
+   "title": "Check wind limit",
+   "about": "How often it finds the track in wind"
+  }
+ ],
+ "safetyCheck": {"risks":["injury","weight"],"outcome":"done","at":"2026-12-27T01:23:47.936Z"}
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Roll fan motor" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "EMAX E3 1507 3600KV motor"
+  mass 41 g
+  color "#3a3f45"
+  // rough: overall size only, sits in the cup of the printed mount
+  sketch can_plan on xy(2) { outline = circle(d: 19, center: [930, 40]) }
+  can = extrude(can_plan, 12.3)
+  sketch shaft_plan on xy(14) { outline = circle(d: 5, center: [930, 40]) }
+  shaft = extrude(shaft_plan, 9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

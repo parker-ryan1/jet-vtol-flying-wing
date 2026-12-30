@@ -1,0 +1,12 @@
+partdown 3
+part "Precise-position receiver" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 49 g
+  designation "Holybro H-RTK F9P Helical, receiver board"
+  color "#25404f"
+  // rough: overall size only
+  sketch side_plan on yz(121.5 mm) { board = rect(52.7 mm, 34.8 mm, center: [716 mm, 0]) }
+  board = extrude(side_plan, 12.9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

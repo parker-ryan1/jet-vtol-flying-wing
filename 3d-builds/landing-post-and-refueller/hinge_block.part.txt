@@ -1,0 +1,17 @@
+partdown 3
+part "Elevon hinge block" {
+  material "PA12"
+  made by print(process: "SLS")
+  color "#4a5560"
+  // why: a solid block, so the hinge pin bears on 8 mm of nylon each side and not on hollow print
+  sketch side on xy(-10 mm) { block = rect(16 mm, 14 mm, center: [-1 mm, 0]) }
+  block = extrude(side, 20 mm)
+  sketch slot_side on xy(-2.2 mm) { slot = rect(20 mm, 20 mm, center: [4.2 mm, 0]) }
+  slot_room = cut(slot_side, depth: 4.4 mm, from: -4.4 mm)
+  // why: the hole stops short at one end, and a grub screw shuts the other, so the pin can't work its way out
+  sketch pin_side on xy(-8.5 mm) { pin_hole = circle(d: 3 mm) }
+  pin_hole = cut(pin_side, depth: 20 mm, from: -20 mm)
+  sketch grub_side on xy(6.6 mm) { grub_hole = circle(d: 3.4 mm) }
+  grub_hole = cut(grub_side, depth: 6 mm, from: -6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

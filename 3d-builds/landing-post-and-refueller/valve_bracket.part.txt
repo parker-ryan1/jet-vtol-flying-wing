@@ -1,0 +1,12 @@
+partdown 3
+part "Fuel valve bracket" {
+  material "6061-T6"
+  made by mill then drill
+  color "#b9bfc6"
+  // why: four posts hold the plate off the nose, so the valve can't shake on one edge
+  sketch plate_plan on xy(-91 mm) { plate = rect(36 mm, 58 mm, center: [-18 mm, 737.5 mm], corner: 3 mm) - repeat(circle(d: 3.2 mm), at: [[-32.5 mm, 713 mm], [-3.5 mm, 713 mm], [-32.5 mm, 762 mm], [-3.5 mm, 762 mm]]) - repeat(circle(d: 3.2 mm), at: [[-23 mm, 730 mm], [-13 mm, 730 mm]]) }
+  plate = extrude(plate_plan, 2.5 mm)
+  sketch post_plan on xy(-88.5 mm) { posts = repeat(circle(d: 7 mm) - circle(d: 3.2 mm), at: [[-32.5 mm, 713 mm], [-3.5 mm, 713 mm], [-32.5 mm, 762 mm], [-3.5 mm, 762 mm]]) }
+  posts = extrude(post_plan, 25.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

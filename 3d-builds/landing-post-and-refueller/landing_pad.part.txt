@@ -1,0 +1,16 @@
+partdown 3
+part "Flat landing pad" {
+  material "Concrete" (density: 0.0024 g/mm3, modulus: 30000 MPa, yield: 3 MPa)
+  bought
+  designation "Poured concrete, C25/30, 4 x 4 x 0.12 m, with steel mesh"
+  color "#b9b8b2"
+  // why: flat and clean, so the exhaust spreads out evenly and finds no grit to throw. It is level with the footing, with nothing standing in the jet
+  frame ground = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch slab_plan on ground { slab = rect(4000 mm, 4000 mm) - rect(1210 mm, 1210 mm, center: [0, 895 mm]) - circle(d: 60 mm, center: [-700 mm, 1100 mm]) }
+  slab = extrude(slab_plan, 120 mm, down: true)
+  // Room for the steel plate and the gutter
+  sketch bed_side on yz(-603 mm) { bed = polygon([[20 mm, -300 mm], [20 mm, 965 mm], [-70 mm, 965 mm], [-70 mm, 917 mm], [-26.4 mm, 917 mm], [-7 mm, -300 mm]]) }
+  bed = cut(bed_side, depth: 1206 mm, from: -1206 mm)
+  pipe_way = cut(along: [[560 mm, -52 mm, 940 mm], [2010 mm, -90 mm, 940 mm]], d: 46 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

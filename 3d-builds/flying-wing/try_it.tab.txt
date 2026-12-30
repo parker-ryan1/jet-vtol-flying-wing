@@ -1,0 +1,714 @@
+{
+ "title": "Try it",
+ "about": "Take off on the tail, hover in wind, land, and steer the nozzle",
+ "show": "world",
+ "format": "3.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": "airfield",
+ "scaleProp": false,
+ "design": {
+  "flexible": [
+   "gimbal_rod_r",
+   "gimbal_rod_l",
+   "gimbal_arm_r",
+   "gimbal_arm_l",
+   "elevon_rod_r",
+   "elevon_rod_l",
+   "elevon_arm_r",
+   "elevon_arm_l"
+  ]
+ },
+ "let": {
+  "kg": "all.grams / (1 kg as mass) + 0.83 + 0.22 + 0.000000804 * fuel"
+ },
+ "props": {
+  "fuel_r": {
+   "on": "spar_frame",
+   "at": [
+    145,
+    410,
+    0
+   ],
+   "grams": "fuel * 0.000402",
+   "shapes": [
+    {
+     "box": [
+      60,
+      150,
+      60
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  },
+  "fuel_l": {
+   "on": "spar_frame",
+   "at": [
+    -145,
+    410,
+    0
+   ],
+   "grams": "fuel * 0.000402",
+   "shapes": [
+    {
+     "box": [
+      60,
+      150,
+      60
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  },
+  "wiring": {
+   "on": "spar_frame",
+   "at": [
+    60,
+    258,
+    0
+   ],
+   "grams": 830,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      10
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  },
+  "nose_weight": {
+   "on": "spar_frame",
+   "at": [
+    0,
+    800,
+    -90
+   ],
+   "grams": 220,
+   "shapes": [
+    {
+     "box": [
+      20,
+      20,
+      8
+     ],
+     "ghost": true,
+     "color": "#d9a441"
+    }
+   ]
+  }
+ },
+ "sliders": [
+  {
+   "name": "Fuel",
+   "id": "fuel",
+   "range": [
+    "1 L",
+    "5 L"
+   ],
+   "value": "3 L",
+   "step": "0.5 L",
+   "shownAs": "volume (L)"
+  },
+  {
+   "name": "Wind",
+   "id": "wind",
+   "range": [
+    0,
+    "8 m/s"
+   ],
+   "value": "2 m/s",
+   "step": "1 m/s",
+   "shownAs": "speed (m/s)"
+  }
+ ],
+ "air": {
+  "breeze": {
+   "velocity": [
+    "-wind * 0.6",
+    "wind * 0.8",
+    0
+   ],
+   "gusts": 0.2
+  }
+ },
+ "camera": {
+  "from": [
+   30,
+   8
+  ],
+  "at": [
+   0,
+   0,
+   680
+  ],
+  "span": 3000
+ },
+ "scenes": [
+  {
+   "title": "Take off",
+   "seconds": 34,
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "1100 mm <= all.zsize <= 1220 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.5,
+     "for": 0.05,
+     "set": "go",
+     "to": 1,
+     "button": "Start and take off"
+    },
+    {
+     "t": 2.5,
+     "for": 4,
+     "camera": {
+      "at": [
+       0,
+       0,
+       2300
+      ],
+      "span": 7400
+     }
+    },
+    {
+     "t": 18,
+     "for": 0.05,
+     "set": "go",
+     "to": 0,
+     "button": "Land"
+    },
+    {
+     "t": 21,
+     "for": 6,
+     "camera": {
+      "at": [
+       0,
+       0,
+       680
+      ],
+      "span": 3000
+     }
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "lean": {
+      "tilt": "design"
+     },
+     "pos": {
+      "track": "design",
+      "from": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "loop": {
+     "z0": "if(time < 0.1, pos.z, z0)",
+     "x0": "if(time < 0.1, pos.x, x0)",
+     "y0": "if(time < 0.1, pos.y, y0)",
+     "h": "pos.z - z0",
+     "vz": "smooth(rate(h), 0.03)",
+     "ex": "pos.x - x0",
+     "ey": "pos.y - y0",
+     "vx": "smooth(rate(ex), 0.03)",
+     "vy": "smooth(rate(ey), 0.03)",
+     "run": "max(go, since(go) < 60 s) * (time > 0.1)",
+     "spool": "if(go > 0.5, min(1, spool + dt / 3), if(down, 0, spool))",
+     "zr": "if(go * (spool >= 1) > 0.5, min(3000, zr + 500 * dt), if(go > 0.5, 0, max(-300, zr - 350 * dt)))",
+     "down": "if(go > 0.5, 0, max(down, (h < 30) * (spool > 0.5)))",
+     "fly": "(h > 25) * not(down)",
+     "iz": "if(fly, clamp(iz + 0.2 * (zr - h) / 1000 * dt, -1.5, 1.5), iz)",
+     "az": "clamp((zr - h) / 1000 + 1.7 * (if(go * (zr < 2999) > 0.5, 0.5, if(go > 0.5, 0, -0.35)) - vz / 1000), -2, 2)",
+     "want": "if(spool < 1, spool * 0.8 * kg * 9.81, kg * (9.81 + az + iz))",
+     "tc": "clamp(want + 0.8 * (want - push), 0, 250) * (spool > 0)",
+     "push": "max(0, push + clamp((tc - push) / if(down, 0.6, 1.67), if(down, -250, -76), 76) * dt)",
+     "ix": "if(fly, clamp(ix + 0.06 * ex / 1000 * dt, -1.2, 1.2), 0)",
+     "iy": "if(fly, clamp(iy + 0.06 * ey / 1000 * dt, -1.2, 1.2), 0)",
+     "ra": "if(h > 200, clamp(0.45 * ex / 1000 + vx / 1000 + ix, -1.8, 1.8) * 5.84, 0)",
+     "rb": "if(h > 200, clamp(0.45 * ey / 1000 + vy / 1000 + iy, -1.8, 1.8) * 5.84, 0)",
+     "ea": "ra - lean.x",
+     "eb": "rb - lean.y",
+     "wa": "smooth(rate(lean.x), 0.02)",
+     "wb": "smooth(rate(lean.y), 0.02)",
+     "ja": "if(fly, clamp(ja + 1.6 * ea * dt, -34, 34), 0)",
+     "jb": "if(fly, clamp(jb + 1.6 * eb * dt, -34, 34), 0)",
+     "ga": "clamp(1.65 * (16 * ea - 6.5 * wa + 8 * ja) / (max(push, 60) * 0.33), -10, 10) * max(fly, not(down) * (push > 0.3 * kg * 9.81))",
+     "gb": "clamp(0.82 * (16 * eb - 6.5 * wb + 8 * jb) / (max(push, 60) * 0.33), -10, 10) * max(fly, not(down) * (push > 0.3 * kg * 9.81))",
+     "h0": "if(time < 0.1, lean.heading, h0)",
+     "tw": "lean.heading - h0",
+     "f": "if(fly, clamp(0.88 * (-5 * tw - 3.2 * smooth(rate(tw), 0.03)) * 0.01745 / 1.86, -3, 3), 0)"
+    },
+    "outputs": [
+     {
+      "jet": "Thrust",
+      "at": [
+       "gimbal_nozzle",
+       0,
+       -20,
+       0
+      ],
+      "toward": [
+       0,
+       -1,
+       0
+      ],
+      "d": 60,
+      "force": "push",
+      "most": 250,
+      "celsius": "20 + 680 * min(1, push / 150)"
+     },
+     {
+      "motor": "gimbal_yaw",
+      "to": "-1 * ga",
+      "speed": 290,
+      "most": "6 N·m"
+     },
+     {
+      "motor": "gimbal_pitch",
+      "to": "-1 * gb",
+      "speed": 290,
+      "most": "6 N·m"
+     },
+     {
+      "jet": "",
+      "at": [
+       "fan_mount_r",
+       930,
+       40,
+       15
+      ],
+      "toward": [
+       0,
+       0,
+       1
+      ],
+      "d": 76,
+      "force": "max(0, f)",
+      "most": 3,
+      "celsius": 20
+     },
+     {
+      "jet": "",
+      "at": [
+       "fan_mount_l",
+       -930,
+       40,
+       15
+      ],
+      "toward": [
+       0,
+       0,
+       -1
+      ],
+      "d": 76,
+      "force": "max(0, f)",
+      "most": 3,
+      "celsius": 20
+     },
+     {
+      "jet": "",
+      "at": [
+       "fan_mount_r",
+       930,
+       40,
+       15
+      ],
+      "toward": [
+       0,
+       0,
+       -1
+      ],
+      "d": 76,
+      "force": "max(0, -f)",
+      "most": 3,
+      "celsius": 20
+     },
+     {
+      "jet": "",
+      "at": [
+       "fan_mount_l",
+       -930,
+       40,
+       15
+      ],
+      "toward": [
+       0,
+       0,
+       1
+      ],
+      "d": 76,
+      "force": "max(0, -f)",
+      "most": 3,
+      "celsius": 20
+     },
+     {
+      "motor": "roll_spin_r",
+      "speed": "700 * f",
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "roll_spin_l",
+      "speed": "-700 * f",
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "cooling_spin_r",
+      "speed": 1500,
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "cooling_spin_l",
+      "speed": 1500,
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "elevon_r_turn",
+      "to": 0,
+      "speed": 100,
+      "most": "1 N·m"
+     },
+     {
+      "motor": "elevon_l_turn",
+      "to": 0,
+      "speed": 100,
+      "most": "1 N·m"
+     },
+     {
+      "noise": "turbine",
+      "spinSpeed": "117000 rpm * (0.3 + 0.7 * push / 250) * (push > 1)",
+      "count": 12,
+      "level": "min(1, push / 200)"
+     }
+    ]
+   },
+   "readouts": [
+    {
+     "name": "Height",
+     "signal": "h",
+     "shownAs": "length (m)"
+    },
+    {
+     "name": "Lean",
+     "tilt": "design"
+    },
+    {
+     "name": "Thrust",
+     "signal": "push",
+     "shownAs": "force (N)"
+    }
+   ]
+  },
+  {
+   "title": "Steer the nozzle",
+   "seconds": 14,
+   "dark": true,
+   "expect": [],
+   "inputs": [
+    "1100 mm <= all.zsize <= 1220 mm"
+   ],
+   "props": {
+    "fuel_r": null,
+    "fuel_l": null,
+    "wiring": null,
+    "nose_weight": null
+   },
+   "design": {
+    "flexible": [
+     "gimbal_rod_r",
+     "gimbal_rod_l",
+     "gimbal_arm_r",
+     "gimbal_arm_l",
+     "elevon_rod_r",
+     "elevon_rod_l",
+     "elevon_arm_r",
+     "elevon_arm_l"
+    ],
+    "fixed": true
+   },
+   "air": {},
+   "camera": {
+    "from": [
+     62,
+     10
+    ],
+    "at": [
+     "design",
+     0,
+     40,
+     0
+    ],
+    "span": 720
+   },
+   "sliders": [
+    {
+     "name": "Tilt",
+     "id": "tilt",
+     "range": [
+      -10,
+      10
+     ],
+     "value": 0,
+     "step": 1,
+     "unit": "°"
+    },
+    {
+     "name": "Swing",
+     "id": "swing",
+     "range": [
+      -10,
+      10
+     ],
+     "value": 0,
+     "step": 1,
+     "unit": "°"
+    },
+    {
+     "name": "Elevons",
+     "id": "flap",
+     "range": [
+      -20,
+      20
+     ],
+     "value": 0,
+     "step": 1,
+     "unit": "°"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "tail_end_l",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "tail_end_r",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "tail_front_l",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "tail_front_r",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "tail_blanket",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "blanket",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "heat_liner",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "ear_shield_l",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "ear_shield_r",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "leg_top_l",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "leg_top_r",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "leg_bottom_l",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "leg_bottom_r",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "wing_left",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "wing_right",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "gimbal_carrier",
+     "opacity": 0.35
+    },
+    {
+     "t": 0.5,
+     "for": 0.05,
+     "set": "go",
+     "to": 1,
+     "button": "Run the engine"
+    },
+    {
+     "t": 4,
+     "for": 0.05,
+     "set": "wag",
+     "to": 1,
+     "button": "Circle the nozzle"
+    },
+    {
+     "t": 10,
+     "for": 0.05,
+     "set": "wag",
+     "to": 0,
+     "button": "Stop circling"
+    },
+    {
+     "t": 12,
+     "for": 0.05,
+     "set": "go",
+     "to": 0,
+     "button": "Shut down"
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "p": {
+      "joint": "gimbal_pitch"
+     },
+     "y": {
+      "joint": "gimbal_yaw"
+     }
+    },
+    "loop": {
+     "push": "push + clamp((170 * go - push) / 1.67, -76, 76) * dt",
+     "turn": "turn + 120 * dt * (wag > 0.5)",
+     "mix": "mix + clamp((wag > 0.5) - mix, -dt, dt)",
+     "p1": "clamp(tilt + 10 * mix * sin(turn), -10, 10)",
+     "y1": "clamp(swing + 10 * mix * cos(turn), -10, 10)",
+     "side": "push * sqrt(sin(p) ^ 2 + sin(y) ^ 2)"
+    },
+    "outputs": [
+     {
+      "jet": "Thrust",
+      "at": [
+       "gimbal_nozzle",
+       0,
+       -20,
+       0
+      ],
+      "toward": [
+       0,
+       -1,
+       0
+      ],
+      "d": 60,
+      "force": "push",
+      "most": 250,
+      "celsius": "20 + 680 * min(1, push / 150)"
+     },
+     {
+      "motor": "gimbal_yaw",
+      "to": "y1",
+      "speed": 290,
+      "most": "6 N·m"
+     },
+     {
+      "motor": "gimbal_pitch",
+      "to": "p1",
+      "speed": 290,
+      "most": "6 N·m"
+     },
+     {
+      "motor": "elevon_r_turn",
+      "to": "flap",
+      "speed": 200,
+      "most": "1 N·m"
+     },
+     {
+      "motor": "elevon_l_turn",
+      "to": "flap",
+      "speed": 200,
+      "most": "1 N·m"
+     },
+     {
+      "motor": "cooling_spin_r",
+      "speed": 1500,
+      "most": "0.02 N·m"
+     },
+     {
+      "motor": "cooling_spin_l",
+      "speed": 1500,
+      "most": "0.02 N·m"
+     },
+     {
+      "noise": "turbine",
+      "spinSpeed": "117000 rpm * (0.3 + 0.7 * push / 250) * (push > 1)",
+      "count": 12,
+      "level": "min(1, push / 200)"
+     },
+     {
+      "heat": "gimbal_nozzle",
+      "celsius": "20 + 600 * push / 170"
+     }
+    ]
+   },
+   "readouts": [
+    {
+     "name": "Nozzle tilt",
+     "joint": "gimbal_pitch"
+    },
+    {
+     "name": "Nozzle swing",
+     "joint": "gimbal_yaw"
+    },
+    {
+     "name": "Side push",
+     "signal": "side",
+     "shownAs": "force (N)"
+    }
+   ]
+  }
+ ]
+}

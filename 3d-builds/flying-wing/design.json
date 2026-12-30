@@ -1,0 +1,6 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-24T11:30:00Z"},"title":"Jet VTOL flying wing","units":"engineering","up":"y","couldInjure":true,"risks":["injury"],"suggest":[
+ {"title":"Try it","about":"Take off standing on the tail"},
+ {"title":"Build it","about":"What to buy, print, weld and join"},
+ {"title":"Check heat","about":"Estimate body temperature by fan"},
+ {"title":"Check balance","about":"Weight and balance as fuel burns"},
+ {"title":"Test legs","about":"Do the legs hold a hard landing?"}],"safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-24T19:44:27.944Z"}}

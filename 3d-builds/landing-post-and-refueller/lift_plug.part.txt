@@ -1,0 +1,16 @@
+partdown 3
+part "Lifting cover" {
+  material "PETG"
+  made by print(walls: 3, infill: 30)
+  color "#d23b2f"
+  // why: fills the lifting slot flush with the skin, held by two nylon screws in the threads that the lug uses
+  shape = import("center_mid.step")
+  sketch round_plan on xy { round = slot(from: [0, 470 mm], to: [0, 512 mm], width: 13.6 mm) }
+  round_cut = cut(round_plan, outside: true)
+  low = cut(below: xy(98.2 mm))
+  screw_1 = cut(along: [[0, 470 mm, 80 mm], [0, 470 mm, 120 mm]], d: 5.3 mm)
+  screw_2 = cut(along: [[0, 512 mm, 80 mm], [0, 512 mm, 120 mm]], d: 5.3 mm)
+  head_1 = cut(along: [[0, 470 mm, 107 mm], [0, 470 mm, 120 mm]], d: 9.6 mm)
+  head_2 = cut(along: [[0, 512 mm, 108.4 mm], [0, 512 mm, 122 mm]], d: 9.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

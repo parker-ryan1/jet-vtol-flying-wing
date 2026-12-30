@@ -1,0 +1,16 @@
+partdown 3
+part "Fuel pump" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 2600 g
+  designation "24 V explosion-protected gear pump, 2 L/min, reversible, kerosene seals"
+  color "#2f5d8a"
+  // why: reverses to empty the pipes before the engine starts
+  // rough: overall size only
+  frame foot_at = place(origin: [-205.0 mm, 801 mm, -1207.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch foot_plan on foot_at { outline = rect(130 mm, 165 mm) }
+  foot = extrude(foot_plan, 29 mm)
+  motor = tube(along: [[-220 mm, 872 mm, -1290 mm], [-220 mm, 872 mm, -1180 mm]], d: 100 mm)
+  head = tube(along: [[-220 mm, 872 mm, -1180 mm], [-220 mm, 872 mm, -1120 mm]], d: 70 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

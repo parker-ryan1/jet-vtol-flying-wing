@@ -1,0 +1,16 @@
+partdown 3
+part "Elevon hinge tang" {
+  material "6061-T6"
+  made by waterjet then drill
+  color "#b9bfc6"
+  // why: slides 30 mm deep into the wing, glued, with a cross screw so it can't pull out if the glue lets go
+  sketch side on xy(-2 mm) {
+    bar = rect(42 mm, 10 mm, center: [21 mm, 0])
+    eye = circle(d: 10 mm)
+    pin_hole = circle(d: 3.1 mm)
+    outline = bar + eye - pin_hole
+  }
+  plate = extrude(side, 4 mm)
+  screw_hole = cut(along: [[30 mm, 6 mm, 0], [30 mm, -6 mm, 0]], d: 2.05 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Low stop button" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 1200 g
+  designation "Explosion-rated emergency stop, latching, two forced-opening contacts, IP66"
+  color "#e8c547"
+  // why: 1.2 m up and facing the back, so someone standing at the filler can hit it without reaching over the fuel
+  // rough: overall size only
+  sketch case_plan on xy(-1370 mm) { case = rect(80 mm, 80 mm, center: [440 mm, 1200 mm], corner: 4 mm) }
+  case = extrude(case_plan, 80 mm)
+  button = tube(along: [[440 mm, 1200 mm, -1370 mm], [440 mm, 1200 mm, -1405 mm]], d: 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

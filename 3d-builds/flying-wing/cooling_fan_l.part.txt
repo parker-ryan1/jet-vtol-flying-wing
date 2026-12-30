@@ -1,0 +1,10 @@
+partdown 2
+part "Cooling fan left" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  designation "Sanyo Denki 9GA0412P3K01, 40 x 40 x 28 mm, 12 V"
+  mass 35 g
+  color "#2b2f34"
+  shape = import("ref_cooling_fan_l.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

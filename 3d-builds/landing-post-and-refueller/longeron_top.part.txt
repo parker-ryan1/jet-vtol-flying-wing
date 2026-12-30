@@ -1,0 +1,18 @@
+partdown 3
+part "Longeron, top" {
+  material "7075-T6"
+  made by saw then mill
+  color "#b9bfc6"
+  shape = import("metal_longeron_top.step")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the lifting lug bolts on here with two M5 screws. The holes are tapped M5 right through the bar
+  // why: the sling pulls 35 mm above the bar, which bends it. So the bar is twice as deep from the engine ring to past the lug
+  sketch rib_side on yz(-6 mm) { rib = polygon([[372 mm, 87.5 mm], [402 mm, 98 mm], [526 mm, 98 mm], [526 mm, 87.5 mm]]) }
+  rib = extrude(rib_side, 12 mm)
+  sketch pad_side on yz(-7 mm) { wide = polygon([[425 mm, 78 mm], [425 mm, 98 mm], [526 mm, 98 mm], [526 mm, 78 mm]]) }
+  wide = extrude(pad_side, 14 mm)
+  // The screw that holds the engine ring comes down through here
+  ring_hole = cut(along: [[0, 452 mm, 70 mm], [0, 452 mm, 100 mm]], d: 5.3 mm)
+  lug_tap_1 = cut(along: [[0, 470 mm, 99 mm], [0, 470 mm, 76 mm]], d: 4.2 mm)
+  lug_tap_2 = cut(along: [[0, 512 mm, 99 mm], [0, 512 mm, 76 mm]], d: 4.2 mm)
+}

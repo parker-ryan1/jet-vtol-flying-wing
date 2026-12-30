@@ -1,0 +1,19 @@
+partdown 3
+part "Closed catch drum" {
+  material "Bought unit" (density: 0.0015 g/mm3)
+  bought
+  mass 4200 g
+  designation "12 L steel drum with sealed lid and flame-arrester vent, in a covered pit"
+  color "#b3261e"
+  // why: holds more than twice the plane's fuel, below ground and 2.3 m from the jet. Empty it after a failed start and after rain
+  // rough: overall size only
+  frame low = place(origin: [2300 mm, -340 mm, 940 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch drum_plan on low { drum = circle(d: 236 mm) }
+  drum = extrude(drum_plan, 285 mm)
+  frame lid_at = place(origin: [2300 mm, -8 mm, 940 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch lid_plan on lid_at { lid = rect(330 mm, 330 mm, corner: 10 mm) }
+  lid = extrude(lid_plan, 6 mm)
+  sketch neck_plan on low { neck = circle(d: 40 mm) }
+  neck = extrude(neck_plan, 334 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
